@@ -7,7 +7,14 @@ import { LOGO_CID, LOGO_PNG_BASE64 } from './logo.js'
 import { unseal } from './seal.js'
 import { fillSubject, renderBody, templateKind } from './templates.js'
 
-export type OutgoingMail = { to: string; subject: string; text: string; html: string }
+export type OutgoingMail = {
+  to: string
+  subject: string
+  text: string
+  html: string
+  /** Extra headers (an email to a contact carries List-Unsubscribe). */
+  headers?: Record<string, string>
+}
 
 /** Hands one email to the SMTP server; the seam tests replace. */
 export type Transport = (smtp: SmtpSettings & { password: string }, mail: OutgoingMail) => Promise<void>
@@ -68,8 +75,18 @@ export function createMailer(
       const saved = store.template(kind)
       const all = { org: orgName() || vars.workspace || 'your team', ...vars }
       const subject = fillSubject(saved?.subject ?? def.subject, all)
-      const { text, html } = renderBody(saved?.body ?? def.body, all, def.linkLabel)
+      const { text, html } = renderBody(saved?.body ?? def.body, all, def)
       await transport(r.smtp, { to, subject, text, html })
     },
+
+    /** Sends an email already written (a studio's email to a contact). Throws why it can't. */
+    async deliver(mail: OutgoingMail): Promise<void> {
+      const r = ready()
+      if (!r.ok) throw new Error(r.why)
+      await transport(r.smtp, mail)
+    },
+
+    /** The organization's name, for {{org}}. */
+    orgName,
   }
 }

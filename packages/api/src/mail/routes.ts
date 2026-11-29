@@ -88,7 +88,7 @@ export function mailRoutes(auth: Auth, mailer: Mailer, key: Buffer): Router {
     const p = PreviewBody.parse(req.body)
     const kind = templateKind(p.kind)
     if (!kind) throw notFound('No such email')
-    const { text, html } = renderBody(p.body, kind.sample, kind.linkLabel)
+    const { text, html } = renderBody(p.body, kind.sample, kind)
     // The preview has no attachments: the logo goes in as data.
     res.json({
       subject: fillSubject(p.subject, kind.sample),
