@@ -1,0 +1,2112 @@
+{
+  "common": {
+    "closeEsc": "Close (Esc)",
+    "copied": "Copied",
+    "running": "Running",
+    "properties": "Properties",
+    "approve": "APPROVE",
+    "review": "REVIEW",
+    "posts": "Posts",
+    "ai": "AI",
+    "delete": "Delete",
+    "jobs": "Jobs",
+    "view": "View",
+    "today": "Today",
+    "cancel": "Cancel",
+    "memory": "Memory",
+    "restarting": "Restarting…",
+    "opencodeJson": "opencode.json",
+    "files": "Files",
+    "theme": "Theme",
+    "member": "Member",
+    "name": "Name",
+    "save": "Save",
+    "format": "Format",
+    "settings": "Settings",
+    "remove": "Remove",
+    "pieces": "Pieces",
+    "studio": "Studio",
+    "role": "ROLE",
+    "noChannel": "No channel",
+    "pipeline": "PIPELINE",
+    "done": "DONE",
+    "series": "SERIES",
+    "sprint": "SPRINT",
+    "noSprint": "No sprint",
+    "stage": "STAGE",
+    "aiServerRestarted": "AI server restarted",
+    "aiServerRestartedVersion": "AI server restarted · v{version}",
+    "formatCaps": "FORMAT",
+    "channelCaps": "CHANNEL",
+    "channel": "Channel",
+    "piecesCaps": "PIECES"
+  },
+  "auth": {
+    "invitePage": {
+      "saveYourRecoveryCodes": "Save your recovery codes",
+      "thisInviteHasExpired": "This invite has expired",
+      "invitesWorkFor7": "Invites work for 7 days and only once. Ask the person who invited you for a new link.",
+      "iAlreadyHaveA": "I ALREADY HAVE A PASSKEY · SIGN IN",
+      "invitedBy": "INVITED BY",
+      "yourRole": "YOUR ROLE",
+      "youSee": "YOU SEE",
+      "note": "NOTE",
+      "yourName": "YOUR NAME",
+      "eGDana": "e.g. Dana",
+      "createAPasskeyJoin": "CREATE A PASSKEY & JOIN",
+      "noPasswordYourPhone": "No password: your phone or computer keeps a passkey and unlocks it with your face, finger or PIN. You’ll get recovery codes once you’re in.",
+      "teamMember": "Team member"
+    },
+    "loginPage": {
+      "saveYourRecoveryCodes": "Save your recovery codes",
+      "setUpKovar": "Set up Kovar",
+      "signIn": "Sign in",
+      "privateWorkspacePasskeysOnly": "Private workspace. Passkeys only: nothing to guess, nothing to phish."
+    },
+    "passkeySignIn": {
+      "useAPasskey": "[← Use a passkey]",
+      "signInWithA": "SIGN IN WITH A PASSKEY",
+      "useARecoveryCode": "[Use a recovery code]"
+    },
+    "recoveryForm": {
+      "recoveryCode": "Recovery code",
+      "eachCodeWorksOnce": "Each code works once. Add a new passkey once you’re in.",
+      "xxxxXxxxXxxxXxxx": "XXXX-XXXX-XXXX-XXXX",
+      "signIn": "Sign in"
+    },
+    "setupForm": {
+      "setupCode2": "Setup code",
+      "xxxxXxxxXxxxXxxx": "XXXX-XXXX-XXXX-XXXX",
+      "nameThisPasskey": "Name this passkey",
+      "soYouCanTell": "So you can tell your devices apart later.",
+      "eGMacbook": "e.g. MacBook",
+      "createPasskey": "Create passkey",
+      "noPasskeyYet": "Kovar has no passkey yet. The server printed a one-time <b>setup code</b> in its log when it started (valid one hour; restart it for a new one). Only someone who can read that log can claim this workspace."
+    }
+  },
+  "components": {
+    "confirmDialog": {
+      "typeTypetoconfirmToConfirm": "Type “{typeToConfirm}” to confirm",
+      "cancel": "CANCEL",
+      "confirm": "Confirm"
+    },
+    "dialog": {
+      "dismiss": "Dismiss"
+    },
+    "errorBoundary": {
+      "somethingWentWrong": "Something went wrong",
+      "thisViewHitAn": "This view hit an error. Reloading usually fixes it; your saved work is safe.",
+      "reload": "Reload"
+    },
+    "mentionTextArea": {
+      "people": "People"
+    },
+    "monthCalendar": {
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "time": "Time",
+      "allDay": "all day",
+      "timeHhMm": "Time (HH:MM)",
+      "today": "[Today]",
+      "tomorrow": "[Tomorrow]",
+      "nextMon": "[Next Mon]",
+      "allDay2": "[All day]",
+      "clear": "[Clear]",
+      "done": "[Done]"
+    },
+    "personAvatar": {
+      "ai": "@ai",
+      "meName": "@me · {name}"
+    },
+    "recoveryCodes": {
+      "ifYouLoseYour": "If you lose your passkeys, these codes are the only way back in. Each works once. Keep them somewhere safe and offline (a password manager, a printout) — they won’t be shown again.",
+      "copy": "Copy",
+      "downloadTxt": "Download .txt",
+      "iSavedThemSomewhere": "I saved them somewhere safe",
+      "iSavedMyRecovery": "I saved my recovery codes",
+      "continue": "Continue",
+      "fileHeading": "kovar recovery codes — each works once"
+    },
+    "saveStatus": {
+      "saveFailed": "Save failed",
+      "saved": "Saved",
+      "saving": "Saving…",
+      "unsaved": "Unsaved"
+    },
+    "select": {
+      "find": "Find…",
+      "filterOptions": "Filter options",
+      "noMatches": "No matches",
+      "choose": "Choose…"
+    },
+    "statusBadge": {
+      "ok": "OK",
+      "failed": "Failed",
+      "timedOut": "Timed out",
+      "skipped": "Skipped",
+      "scheduled": "Scheduled"
+    },
+    "tagInput": {
+      "removeV": "Remove {v}",
+      "addToArialabel": "Add to {ariaLabel}",
+      "add": "+ add",
+      "typeAndPressEnter": "Type and press Enter"
+    },
+    "videoPlayer": {
+      "play": "Play",
+      "pause": "Pause",
+      "timeline": "Timeline",
+      "speedRatelabel": "Speed: {rateLabel}",
+      "soundOn": "Sound on",
+      "mute": "Mute",
+      "fullScreen": "Full screen"
+    },
+    "wordmark": {
+      "kovar": "KOVAR"
+    },
+    "markdown": {
+      "linkEmbed": {
+        "youtubeVideo": "YouTube video",
+        "sound": "Sound",
+        "pdf": "PDF"
+      },
+      "markdownEditor": {
+        "file": "FILE",
+        "piece": "PIECE",
+        "people": "People",
+        "insert": "Insert",
+        "filesAndPieces": "Files and pieces"
+      },
+      "pickMenu": {
+        "move": "↑↓ move",
+        "insert": "↵ insert",
+        "escClose": "esc close"
+      },
+      "slashCommands": {
+        "text": "Text",
+        "headingLevel": "Heading {level}",
+        "hLevel": "H{level}",
+        "bulletedList": "Bulleted list",
+        "numberedList": "Numbered list",
+        "toDoList": "To-do list",
+        "quote": "Quote",
+        "code": "Code",
+        "divider": "Divider",
+        "linkAFileOr": "Link a file or piece",
+        "mentionSomeone": "Mention someone"
+      },
+      "crepeText": {
+        "placeholder": "Write here, or type / for blocks",
+        "lists": "Lists",
+        "advanced": "Advanced",
+        "image": "Image",
+        "table": "Table",
+        "math": "Math",
+        "bold": "Bold",
+        "italic": "Italic",
+        "strikethrough": "Strikethrough",
+        "inlineCode": "Inline code",
+        "inlineMath": "Inline math",
+        "link": "Link",
+        "upload": "Upload",
+        "uploadFile": "Upload file",
+        "orPasteLink": "or paste a link",
+        "confirm": "Confirm",
+        "caption": "Write a caption",
+        "pasteLink": "Paste a link…",
+        "searchLanguage": "Search language",
+        "copy": "Copy",
+        "noResult": "No result",
+        "edit": "Edit",
+        "hide": "Hide"
+      }
+    },
+    "datePicker": {
+      "noDate": "No date",
+      "date": "Date"
+    },
+    "timeline": {
+      "timeOfDuration": "{time} of {duration}"
+    }
+  },
+  "files": {
+    "properties": {
+      "propertiesInvalidYaml": "Properties · invalid YAML",
+      "properties": "Properties ",
+      "frontmatterItemscount": "· frontmatter · {count}",
+      "addProperty": " Add property",
+      "key": "key",
+      "newPropertyName": "New property name",
+      "enterToAdd": "Enter to add",
+      "invalidYamlFix": "{error} — fix it in a text editor or ask the AI."
+    },
+    "propertyValue": {
+      "fileOrFolder": "+ file or folder",
+      "add": "+ add"
+    },
+    "markdownFile": {
+      "hint": "Type <kbd>/</kbd> for blocks · <kbd>@</kbd> to mention or link a page · changes save automatically"
+    }
+  },
+  "helpers": {
+    "inboxView": {
+      "post": "POST",
+      "access": "ACCESS",
+      "kind": {
+        "approve": "APPROVE",
+        "newVersion": "NEW VERSION",
+        "post": "POST",
+        "mention": "MENTIONED YOU",
+        "sentBack": "SENT BACK",
+        "comment": "COMMENT",
+        "access": "WANTS ACCESS"
+      },
+      "now": "NOW",
+      "minutes": "{minutes} MIN",
+      "hours": "{hours} H",
+      "postAt": "POST {time}"
+    },
+    "pieceCard": {
+      "dropped": "DROPPED",
+      "waitsForYou": "WAITS FOR YOU",
+      "inReview": "IN REVIEW",
+      "newVersion": "NEW VERSION",
+      "sentBack": "SENT BACK",
+      "today": "TODAY",
+      "tomorrow": "TOMORROW",
+      "yesterday": "YESTERDAY",
+      "views24h": "{views} VIEWS · 24H",
+      "platformLive": "{platform}: live",
+      "platformToPost": "{platform}: to post",
+      "platformFailed": "{platform}: failed"
+    },
+    "pieceStatus": {
+      "dropped": "DROPPED",
+      "itLeftTheBoard": "It left the board and the calendar. Its pages stay.",
+      "putItBack": "PUT IT BACK",
+      "noStage": "NO STAGE",
+      "itsStageIsGone": "Its stage is gone: pick another one.",
+      "approveName": "APPROVE {name}",
+      "nameReviewStep": "{name} · REVIEW STEP",
+      "nameWaitsForYour": "{name} waits for your OK. Approve, or send it back with what to change.",
+      "itWaitsForA": "It waits for a reviewer’s OK.",
+      "nameNewVersionSince": "{name} · NEW VERSION SINCE {who} SENT IT BACK",
+      "seeWhatChangedThen": "See what changed, then approve or send it back again.",
+      "writeTheBriefThen": "Write the brief, then move it on when it’s ready.",
+      "beingMadeItComes": "Being made. It comes back for review when it’s ready.",
+      "approvedPostItOn": "Approved. Post it on each platform from your phone, then paste the links.",
+      "iPostedIt": "I POSTED IT",
+      "nameLiveOfPostscount": "{name} · {live} OF {total} PLATFORMS",
+      "typeNumbers": "TYPE NUMBERS",
+      "approved": "APPROVED",
+      "you": "YOU",
+      "aReviewer": "A REVIEWER",
+      "yourNote": "Your note",
+      "theirNote": "{name}’s note",
+      "sentBackBy": "{name} · SENT BACK BY {who}",
+      "sentBackByAgo": "{name} · SENT BACK BY {who} · {ago}",
+      "waitingForNewVersion": "Waiting for a new version.",
+      "waitingForNewVersionNote": "Waiting for a new version. {whose}: “{note}”",
+      "suggested": "{name} · SUGGESTED {when}",
+      "noTimeSet": "{name} · NO TIME SET",
+      "stageReview": "{name} · review",
+      "waitsForYou": "WAITS FOR YOU",
+      "inReview": "IN REVIEW",
+      "sentBack": "SENT BACK",
+      "newVersion": "NEW VERSION",
+      "youPost": "YOU POST",
+      "now": "NOW",
+      "numbersAreReadAt": "Numbers are read at {checkpoints}. You can also type them."
+    },
+    "pieceTable": {
+      "toApprove": "TO APPROVE",
+      "waitsForYou": "WAITS FOR YOU",
+      "inReview": "IN REVIEW",
+      "sentBack": "SENT BACK",
+      "approved": "APPROVED"
+    },
+    "pieceViews": {
+      "allPieces": "All pieces",
+      "toApprove": "To approve",
+      "nameChannel": "{name} channel",
+      "format": {
+        "video": "Videos",
+        "image": "Images",
+        "carousel": "Carousels",
+        "audio": "Audio"
+      }
+    },
+    "studio": {
+      "videos": "Videos",
+      "shortsReelsLongVideos": "Shorts, reels, long videos",
+      "brief": "Brief",
+      "script": "Script",
+      "imagesCarousels": "Images & carousels",
+      "postsCarouselsThumbnails": "Posts, carousels, thumbnails",
+      "carousels": "Carousels",
+      "slides": "Slides",
+      "audio": "Audio",
+      "podcastsVoiceNotes": "Podcasts, voice notes",
+      "episodes": "Episodes",
+      "showNotes": "Show notes",
+      "text": "Text",
+      "threadsNewslettersArticles": "Threads, newsletters, articles",
+      "draft": "Draft",
+      "role": {
+        "owner": "Owner",
+        "producer": "Producer",
+        "reviewer": "Reviewer",
+        "viewer": "Viewer",
+        "agent": "Agent (AI, Claude Code)"
+      },
+      "platform": {
+        "podcast": "Podcast",
+        "blog": "Blog"
+      },
+      "stageKind": {
+        "idea": "New pieces start here",
+        "make": "Work",
+        "post": "Ready to post",
+        "live": "Posted"
+      },
+      "someone": "Someone",
+      "event": {
+        "created": "{who} created it",
+        "comment": "{who}: {text}",
+        "approved": "{who} approved {stage}",
+        "sentBack": "{who} sent it back to {stage}: {text}",
+        "stage": "{who} moved it to {stage}",
+        "number": "It got number {number} on {channel}",
+        "posted": "{who} posted it",
+        "dropped": "{who} dropped it",
+        "droppedWhy": "{who} dropped it: {text}",
+        "restored": "{who} put it back"
+      },
+      "templates": {
+        "videoBrief": "# {title}\n\n## Idea\n\n## Sources\n",
+        "videoScript": "## Hook\n\n## Body\n\n## End\n",
+        "carouselBrief": "# {title}\n\n## Idea\n",
+        "audioBrief": "# {title}\n\n## Guests\n\n## Topics\n",
+        "draft": "# {title}\n"
+      }
+    },
+    "dates": {
+      "months": {
+        "january": "January",
+        "february": "February",
+        "march": "March",
+        "april": "April",
+        "may": "May",
+        "june": "June",
+        "july": "July",
+        "august": "August",
+        "september": "September",
+        "october": "October",
+        "november": "November",
+        "december": "December"
+      },
+      "monthsShort": {
+        "jan": "Jan",
+        "feb": "Feb",
+        "mar": "Mar",
+        "apr": "Apr",
+        "may": "May",
+        "jun": "Jun",
+        "jul": "Jul",
+        "aug": "Aug",
+        "sep": "Sep",
+        "oct": "Oct",
+        "nov": "Nov",
+        "dec": "Dec"
+      },
+      "weekdaysShort": {
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat"
+      },
+      "now": "Now",
+      "minutesAgo": "{minutes} min ago",
+      "hoursAgo": "{hours} h ago",
+      "yesterday": "Yesterday",
+      "todayAt": "Today {time}",
+      "tomorrowAt": "Tomorrow {time}"
+    },
+    "libraryView": {
+      "files": {
+        "one": "{number} FILE",
+        "other": "{number} FILES"
+      },
+      "today": "TODAY",
+      "yesterday": "YESTERDAY"
+    },
+    "members": {
+      "never": "Never",
+      "now": "Now",
+      "minutesAgo": "{minutes} min ago",
+      "hoursAgo": "{hours} h ago",
+      "daysAgo": "{days} d ago",
+      "none": "None"
+    },
+    "upload": {
+      "tooBig": "This file is bigger than the upload limit",
+      "failedStatus": "Upload failed ({status})",
+      "connectionDropped": "Upload failed: the connection dropped"
+    },
+    "invite": {
+      "studioRole": {
+        "owner": "Owner: you run the studio",
+        "producer": "Producer: you make pieces and move them along",
+        "reviewer": "Reviewer: you approve or send back",
+        "viewer": "Viewer: you see the work and comment"
+      },
+      "admin": "Admin: you run kovar and every studio",
+      "member": "Member: an owner adds you to studios",
+      "join": "Join {name}",
+      "theTeam": "the team",
+      "everyChannel": "Every channel, until an owner limits it",
+      "namesAnd": "{names} and {last}",
+      "channelsOnly": {
+        "one": "The {names} channel only",
+        "other": "The {names} channels only"
+      }
+    },
+    "studioPlan": {
+      "rangeADay": "{min}–{max} a day",
+      "aDay": "{n} a day"
+    },
+    "studioStats": {
+      "checkpoint24": "24 h",
+      "checkpoint72": "3 days",
+      "checkpoint168": "7 days",
+      "hours": "{hours} h"
+    },
+    "auth": {
+      "cancelled": "Cancelled, or the passkey prompt timed out.",
+      "alreadyHasPasskey": "This device already has a passkey for Kovar.",
+      "browser": "Browser",
+      "browserOnOs": "{browser} on {os}"
+    }
+  },
+  "home": {
+    "home": {
+      "startAWorkspace": "Start a workspace",
+      "lede": "A workspace is a <b>folder</b> the AI works in. Make it a studio, then plan, make and track everything your team posts."
+    },
+    "newWorkspaceForm": {
+      "workspaceNameFolder": "Workspace name (folder)",
+      "eGPersonal": "e.g. personal",
+      "createWorkspace": "Create workspace"
+    }
+  },
+  "hooks": {
+    "useRunJob": {
+      "startingOpeningTheSession": "Starting… opening the session",
+      "stillQueuedAfter30": "Still queued after 30 s: is the scheduler running?"
+    },
+    "useVoiceCall": {
+      "kovarCanTUse": "kovar can't use the microphone. Allow it in the browser."
+    }
+  },
+  "jobs": {
+    "jobCard": {
+      "cronSchedule": "cron {schedule} · ",
+      "on": "On",
+      "off": "Off",
+      "nameEnabled": "{name} enabled",
+      "invalidJobFileError": "Invalid job file: {error}",
+      "nextRuns": "Next runs",
+      "nextRun": "Next run",
+      "done": "— done",
+      "none": "None",
+      "lastRun": "Last run",
+      "neverRun": "Never run",
+      "contextNotify": "Context · notify",
+      "wholeWorkspace": "Whole workspace",
+      "runningSinceHhmm": "Running since {hhmm}",
+      "watchItRun": " Watch it run",
+      "retry": "Retry",
+      "runNow": "Run now",
+      "deleteName": "Delete {name}?",
+      "theJobFileAnd": "The job file and its run history are removed. This cannot be undone.",
+      "deleteJob": "Delete job",
+      "failedSession": "[Failed session ↗]",
+      "lastSession": "[Last session ↗]",
+      "notify": {
+        "always": "Always notify",
+        "failure": "Only on failure",
+        "never": "Never notify"
+      },
+      "jobEnabled": "Job enabled",
+      "jobPaused": "Job paused",
+      "deleted": "Deleted {name}"
+    },
+    "jobsView": {
+      "jobs": "JOBS",
+      "failedToday": "Failed today",
+      "jobsJobscount": "Jobs · {count}",
+      "runHistory": "Run history",
+      "newJobInChat": " New job in chat",
+      "noJobsYet": "No jobs yet",
+      "askInChatE": "Ask in chat, e.g. “every morning at 9, update the studio numbers”, or “every Monday, answer my mentions in the studio”.",
+      "lede": "The AI runs these on its own. Create or change one by <b>asking in chat</b>."
+    },
+    "runHistory": {
+      "runHistory": "Run history",
+      "job": "Job",
+      "allJobs": "All jobs",
+      "all": "all",
+      "range": "Range",
+      "last7Days": "Last 7 days",
+      "last30Days": "Last 30 days",
+      "allTime": "All time",
+      "time": "Time",
+      "status": "Status",
+      "trigger": "Trigger",
+      "duration": "Duration",
+      "summary": "Summary",
+      "actions": "Actions",
+      "now": "Now",
+      "working": "Working…",
+      "openSession": "[Open session ↗]",
+      "noRunsInThis": "No runs in this range."
+    },
+    "helpers": {
+      "days": {
+        "sun": "Sundays",
+        "mon": "Mondays",
+        "tue": "Tuesdays",
+        "wed": "Wednesdays",
+        "thu": "Thursdays",
+        "fri": "Fridays",
+        "sat": "Saturdays"
+      },
+      "onceAt": "Once · {at}",
+      "cron": "cron {schedule}",
+      "everyDay": "Every day {time}",
+      "weekdays": "Weekdays {time}",
+      "onDays": "{days} {time}"
+    }
+  },
+  "memory": {
+    "memoryList": {
+      "empty": "Empty",
+      "deleteTitle": "Delete {title}",
+      "nothingMatches": "Nothing matches.",
+      "nothingYetTheAi": "Nothing yet. The AI adds memories as it learns, or add one.",
+      "add": "Add"
+    },
+    "memoryPanel": {
+      "newMemory": "New memory",
+      "memoryTitle": "Memory: {title}",
+      "memory": "Memory / ",
+      "new": "New",
+      "deleteMemory": "Delete memory",
+      "eGCommitMessage": "e.g. Commit message style",
+      "titleFileName": "Title (file name)",
+      "properties": "Properties ",
+      "frontmatter": "· frontmatter",
+      "type": "type",
+      "noType": "No type",
+      "about": "about",
+      "description": "description",
+      "oneLineWhatThis": "One line: what this is about",
+      "scope": "scope",
+      "everyWorkspaceEveryChat": "Every workspace, every chat",
+      "chatsAndJobsIn": "Chats and jobs in this workspace",
+      "pinned": "pinned",
+      "pinned2": "Pinned",
+      "fullTextInEvery": "Full text in every prompt",
+      "onlyTheTitleAnd": "Only the title and line are in the prompt",
+      "updatedLocalestring": "Updated {date}",
+      "saveMemory": "Save memory",
+      "hint": "Type <kbd>/</kbd> for blocks · write it the way you'd brief someone: the AI reads it as is",
+      "keys": "<kbd>⌘↵</kbd> save · <kbd>Esc</kbd> cancel"
+    },
+    "memoryView": {
+      "deleteThisMemory": "Delete this memory?",
+      "deleteMemory": "Delete memory",
+      "deletedTitle": "Deleted “{title}”",
+      "memory": "MEMORY",
+      "type": "Type",
+      "all": "All",
+      "labelS": "{label}s",
+      "searchMemories": "Search memories…",
+      "searchMemories2": "Search memories",
+      "newMemory": " New memory",
+      "wsKovarMemory": "{ws}/.kovar/memory",
+      "kovarMemory": ".kovar/memory",
+      "deleteBody": "The AI stops knowing <b>{title}</b>. Its file <file>{file}</file> is deleted.",
+      "lede": "What the AI knows about <b>you</b> and <b>how you work</b>. It reads this in every chat and job, and saves what it learns — tell it “remember…”, or write it yourself."
+    },
+    "promptPreview": {
+      "whatTheAiSees": "What the AI sees",
+      "whatTheAiSees2": "What the AI sees ",
+      "addedToEveryPrompt": "· added to every prompt in {ws}",
+      "loading": "Loading…"
+    },
+    "helpers": {
+      "rule": "Rule",
+      "anInstructionToFollow": "An instruction to follow",
+      "preference": "Preference",
+      "whatYouLike": "What you like",
+      "habit": "Habit",
+      "howYouUsuallyWork": "How you usually work",
+      "fact": "Fact",
+      "contextWorthKnowing": "Context worth knowing",
+      "everywhere": "Everywhere",
+      "onlyIn": "Only in {ws}"
+    }
+  },
+  "opencode": {
+    "health": {
+      "vVersion": " · v{version}",
+      "checking": "Checking",
+      "unreachable": "Unreachable",
+      "restart": "Restart"
+    },
+    "kindSection": {
+      "createdOneN": "Created {one} “{n}”",
+      "docs": "[Docs ↗]",
+      "kovar": "kovar",
+      "edited": "edited",
+      "filescountFiles": "+{count} files",
+      "inOpencodeJson": "in opencode.json",
+      "noLowercaseYet": "No {kind} yet.",
+      "eGReleaseNotes": "e.g. release-notes",
+      "eGReviewer": "e.g. reviewer",
+      "eGWriteChangelog": "e.g. write-changelog",
+      "newOneName": "New {one} name",
+      "lowercaseLettersDigitsAnd": "Lowercase letters, digits and dashes · Enter to create",
+      "newOne": " New {one}"
+    },
+    "library": {
+      "opencode": "OpenCode",
+      "config2": "Config",
+      "modelsProvidersMcpServers": "models · providers · MCP servers · permissions",
+      "theAiServerS": "The AI server’s settings. Kovar keeps its own MCP server and job agent in it.",
+      "edit": "Edit →",
+      "lede": "The AI’s setup in one folder: its <b>config</b>, <b>agents</b>, <b>commands</b> and <b>skills</b>. Every chat and job runs with it."
+    },
+    "libraryFile": {
+      "changedOnDisk": "Changed on disk",
+      "thisFileChangedSince": "This file changed since you opened it. Load that version? Your edits here are discarded.",
+      "loadLatest": "Load latest",
+      "deleteSkill": "Delete skill?",
+      "deleteFile": "Delete file?",
+      "thisDeletesWhatThe": "This deletes {what}. The AI no longer sees it after the next restart.",
+      "resetToKovarS": "Reset to Kovar’s version?",
+      "resetSkill": "Reset skill",
+      "skillReset": "Skill reset",
+      "resetToKovarS2": "Reset to Kovar’s version",
+      "deleteSkill2": "Delete skill",
+      "resetSkillBody": "Your changes to the skill “{name}” are replaced by the version that ships with Kovar.",
+      "theSkillAndFiles": "the skill “{name}” and all its files",
+      "quotedPath": "“{path}”"
+    },
+    "opencodeBar": {
+      "opencode": "OPENCODE"
+    },
+    "restartBanner": {
+      "savedTheAiServer": "Saved. The AI server picks up agents, commands and skills when it starts.",
+      "restartAiServer": "Restart AI server"
+    },
+    "skillFiles": {
+      "skillFiles": "Skill files",
+      "referenceMd": "reference.md",
+      "newFileName": "New file name",
+      "addFile": " Add file"
+    },
+    "kinds": {
+      "agents": "Agents",
+      "specialisedAssistantsFrontmatterDescript": "Specialised assistants. Frontmatter: description, mode (primary · subagent · all), model, tools, permission. The page is the system prompt.",
+      "commands": "Commands",
+      "reusablePromptsYouRun": "Reusable prompts you run as /name in the chat. Frontmatter: description, agent, model. $ARGUMENTS is replaced by what you type after the command.",
+      "skills": "Skills",
+      "knowHowTheAi": "Know-how the AI loads when a task matches its description. A skill is a folder: SKILL.md (name, description) plus any files it refers to."
+    }
+  },
+  "settings": {
+    "chatAppearance": {
+      "aiChatAppearance": "AI chat appearance",
+      "thisBrowserOpencodeS": "This browser · opencode’s own settings",
+      "chatTheme": "Chat theme",
+      "default": "default",
+      "lightDark": "Light / dark",
+      "matchKovarSTheme": "Match Kovar's theme",
+      "matchKovarTheme": "Match Kovar ({theme})",
+      "chatLightOrDark": "Chat light or dark",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark",
+      "fontSize": "Font size",
+      "chatFontSize": "Chat font size",
+      "nPx": "{n} px",
+      "panels": "Panels",
+      "sounds": "Sounds",
+      "chatSounds": "Chat sounds",
+      "agentPermissionAndError": "Agent, permission and error sounds",
+      "more": "More",
+      "openTheChatOnce": "Open the chat once in this browser (⌘J) — then its font size, panels and sounds appear here.",
+      "changesReloadTheChat": "Changes reload the chat. What you change inside the chat itself is kept.",
+      "resetToKovarDefaults": "Reset to Kovar defaults",
+      "chatBackToKovar": "Chat back to Kovar defaults · Matrix, matching Kovar",
+      "panel": {
+        "fileTree": "File tree",
+        "navigation": "Navigation",
+        "search": "Search",
+        "status": "Status bar",
+        "terminal": "Terminal",
+        "reasoning": "Reasoning summaries"
+      }
+    },
+    "inviteForm": {
+      "inviteEmailedToValue1": "Invite emailed to {email}",
+      "admin": "Admin",
+      "inviteRole": "Invite role",
+      "to": "to",
+      "workspaceTheyJoin": "Workspace they join",
+      "as": "as",
+      "theirRoleInThe": "Their role in the studio",
+      "email": "Email",
+      "theInviteIsEmailed": "The invite is emailed to them.",
+      "setUpSettingsMail": "Set up Settings › Mail to email it; or share the link.",
+      "doguYourdomainCom": "dogu@yourdomain.com",
+      "greetsThemAndFills": "Greets them, and fills their name in",
+      "dogu": "Dogu",
+      "aNoteInThe": "A note in the email (optional)",
+      "sendInvite": "Send invite",
+      "createInviteLink": "Create invite link"
+    },
+    "inviteLink": {
+      "emailedToEmailYou": "Emailed to {email}. You can also share this link (until {until}):",
+      "theEmailDidnT": "The email didn’t go out: {sendError}",
+      "shareThisLinkIt": "Share this link (it works once, until {until}):",
+      "copyLink": "Copy link",
+      "done": "Done"
+    },
+    "mailSection": {
+      "sending": "Sending",
+      "ready": "Ready",
+      "notSetUp": "Not set up",
+      "emails": "Emails",
+      "whatKovarSends": "What kovar sends",
+      "yourWords": "Your words",
+      "kovarSWords": "kovar’s words",
+      "edit": "[Edit]"
+    },
+    "mailTemplatePanel": {
+      "templateSaved": "Template saved",
+      "useKovarSWords": "Use kovar’s words again?",
+      "yourVersionOfThis": "Your version of this email is replaced by kovar’s original.",
+      "useKovarSWords2": "Use kovar’s words",
+      "emailLabel": "Email: {label}",
+      "mailLabel": "Mail / {label}",
+      "subject": "Subject",
+      "body": "Body",
+      "aBlankLineStarts": "A blank line starts a new paragraph. {{link}} on its own line becomes a button.",
+      "placeholders": "Placeholders",
+      "previewSampleValues": "Preview · sample values",
+      "subject2": "Subject:",
+      "labelPreview": "{label} preview"
+    },
+    "opencodeConfig": {
+      "notSavedErr": "Not saved — {err}",
+      "opencodeJsonSavedRestart": "opencode.json saved — restart the AI server to apply",
+      "configChangedOnDisk": "Config changed on disk",
+      "someoneOrOpencodeAt": "Someone (or opencode at start-up) changed opencode.json since you opened it. Load that version? Your edits here are discarded.",
+      "loadLatest": "Load latest",
+      "saveAndRestart": "Save and restart?",
+      "youHaveUnsavedChanges": "You have unsaved changes. Save them first so the AI server restarts with them.",
+      "saveAndRestart2": "Save and restart",
+      "aiServerConfig": "AI server config",
+      "aiServerOpencodeJson": "AI server · opencode.json",
+      "vVersion": " · v{version}",
+      "checking": "Checking",
+      "unreachable": "Unreachable",
+      "modelsProvidersMcpServers": "Models, providers, MCP servers, plugins, agents and permissions. ",
+      "docs": "[Docs ↗]",
+      "notCreatedYet": " · not created yet",
+      "revert": "Revert",
+      "save": "Save ",
+      "restartAiServer": "Restart AI server",
+      "jsonErrorInvalid": "JSON error · {invalid}",
+      "kovarEntries": "Kovar adds its own <mono>kovar-jobs</mono> MCP server and <mono>job</mono> agent every time the AI server starts, so keep those entries. Saving doesn’t change the running server — Restart applies it."
+    },
+    "orgCard": {
+      "organizationSaved": "Organization saved",
+      "organization": "Organization",
+      "whoYourEmailsCome": "Who your emails come from",
+      "invitesSayJoinThe": "Invites say “join the … team on Kovar”. Without a name, they use the studio’s.",
+      "namePlaceholder": "e.g. Acme Studio",
+      "organizationName": "Organization name"
+    },
+    "passkeyRow": {
+      "addedAgo": "added {ago} · ",
+      "usedAgo": "used {ago}",
+      "neverUsed": "never used",
+      "remove": "[Remove]"
+    },
+    "pendingInvites": {
+      "sentAgainToValue1": "Sent again to {email}",
+      "revokeTheInviteFor": "Revoke the invite for {who}?",
+      "itsLinkStopsWorking": "Its link stops working.",
+      "revoke": "Revoke",
+      "waitingToJoin": "Waiting to join",
+      "untilDay": " · until {day}",
+      "emailedDay": "emailed {day}",
+      "linkOnly": "link only",
+      "sendAgain": "Send again",
+      "newLink": "New link",
+      "revoke2": "[Revoke]",
+      "someoneLinkOnly": "Someone (link only)",
+      "admin": "Admin",
+      "member": "member"
+    },
+    "securityPanel": {
+      "newRecoveryCodes": "New recovery codes",
+      "shownOnce": "Shown once",
+      "security": "Security",
+      "passkeysSessionsRecovery": "Passkeys · sessions · recovery",
+      "passkeys": "Passkeys",
+      "removeName": "Remove “{name}”?",
+      "thatDeviceWillNo": "That device will no longer sign in to Kovar.",
+      "removePasskey": "Remove passkey",
+      "nameEGIphone": "Name, e.g. iPhone or YubiKey",
+      "newPasskeyName": "New passkey name",
+      "addPasskey": "Add passkey",
+      "addOnePerDevice": "Add one per device (or a security key) so losing one never locks you out.",
+      "signedInBrowsers": "Signed-in browsers",
+      "signOutEverywhereElse": "Sign out everywhere else",
+      "leftLeft": " ({left} left)",
+      "signOut": "Sign out",
+      "passkeyRemoved": "Passkey removed",
+      "passkeyAdded": "Passkey added",
+      "otherBrowsersSignedOut": "Other browsers signed out",
+      "signedOut": "Signed out"
+    },
+    "sessionRow": {
+      "thisDevice": "this device",
+      "ipActiveAgo": "{ip} · active {ago}",
+      "signOut": "[Sign out]"
+    },
+    "settingsView": {
+      "general": "General",
+      "howKovarLooksIn": "How Kovar looks in this browser.",
+      "team": "Team",
+      "whoIsInThe": "Who is in the team, their role, and invites.",
+      "mail": "Mail",
+      "howKovarSendsEmail": "How kovar sends email, and the emails it sends.",
+      "security": "Security",
+      "yourPasskeysRecoveryCodes": "Your passkeys, recovery codes and signed-in devices.",
+      "howTheAiIs": "How the AI is set up: its server config, agents, commands and skills.",
+      "settings": "SETTINGS",
+      "aiServer": "AI server",
+      "opencodeJsonAgentsCommands": "opencode.json · agents · commands · skills",
+      "theConfigEveryChat": "The config every chat and job runs with, and the AI’s agents, commands and skills, live on the OpenCode page.",
+      "openOpencode": "Open OpenCode →",
+      "appearance": "Appearance",
+      "thisBrowser": "This browser",
+      "followTheSystemOr": "Follow the system, or pick one.",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "smtpForm": {
+      "emailSettingsSaved": "Email settings saved",
+      "testSentToSentto": "Test sent to {sentTo}",
+      "smtpServer": "SMTP server",
+      "port": "Port",
+      "n465Or2465Encrypted": "465 or 2465: encrypted",
+      "username": "Username",
+      "password": "Password",
+      "savedAndKeptSealed": "Saved, and kept sealed: it is never shown again.",
+      "saved": "•••••••• saved",
+      "change": "[Change]",
+      "newPassword": "New password",
+      "sendFrom": "Send from",
+      "kovarYourdomainCom": "kovar@yourdomain.com",
+      "senderName": "Sender name",
+      "sendATestTo": "Send a test to…",
+      "sendATestEmail": "Send a test email to",
+      "sendTest": "Send test",
+      "serverHelp": "Your email provider’s SMTP host",
+      "serverPlaceholder": "smtp.example.com",
+      "usernameHelp": "The username your provider gives with its SMTP settings",
+      "passwordHelp": "Your provider’s SMTP password, or an API key allowed to send email. Stored sealed, never shown again.",
+      "fromHelp": "An address on a domain your provider lets you send from"
+    },
+    "usersPanel": {
+      "admin": "Admin",
+      "viewer": "Viewer",
+      "removeName": "Remove {name}?",
+      "theyWillLoseAccess": "They will lose access and all their sessions will end.",
+      "userRemoved": "User removed",
+      "failedToRemoveUser": "Failed to remove user",
+      "nameIsNowRole": "{name} is now {role}",
+      "failedToChangeRole": "Failed to change role",
+      "you": " (you)",
+      "owner": "Owner",
+      "roleForName": "Role for {name}",
+      "team": "Team",
+      "value1Members": "{count} members",
+      "members": "Members",
+      "inviteSomeone": "Invite someone"
+    },
+    "languageCard": {
+      "language": "Language",
+      "followTheBrowser": "Follow the browser, or pick one. The page reloads in the new language.",
+      "browser": "Browser ({language})"
+    }
+  },
+  "shell": {
+    "accountMenu": {
+      "accountLabel": "Account — {label}",
+      "signOut": "Sign out",
+      "me": "Me",
+      "theme": {
+        "system": "system",
+        "light": "light",
+        "dark": "dark"
+      }
+    },
+    "chatDock": {
+      "aiChat": "AI chat",
+      "aiWs": "AI · {ws}",
+      "whatMainIsShowing": "What Main is showing",
+      "contextLabel": "Context: {label}",
+      "removeContext": "Remove context",
+      "exitFullScreenChat": "Exit full screen chat (Esc)",
+      "fullScreenChatJ": "Full screen chat (⌘⇧J)",
+      "popOutChat": "Pop out chat",
+      "collapseChatJ": "Collapse chat (⌘J)",
+      "aiChatName": "AI chat – {name}",
+      "connected": "Connected",
+      "connecting": "Connecting…",
+      "escToReturn": "Esc to return",
+      "dragDividerDoubleClick": "Drag divider · double-click to reset 45%",
+      "aiChatCollapsed": "AI chat (collapsed)",
+      "openAiChatJ": "Open AI chat (⌘J)",
+      "aiServerConnected": "AI server connected",
+      "aiServerConnecting": "AI server connecting"
+    },
+    "commandPalette": {
+      "askAiQuery": "Ask AI \"{query}\"…",
+      "askAi": "Ask AI…",
+      "newPiece": "New piece…",
+      "scheduleAnAiJob": "Schedule an AI job…",
+      "toggleSplitChat": "Toggle split chat",
+      "commandPalette": "Command palette",
+      "searchOrCommand": "Search or command",
+      "searchPiecesPagesJobs": "Search pieces, pages, jobs… or type a command",
+      "esc": "Esc",
+      "move": "↑↓ move",
+      "open": "↵ open",
+      "openBeside": "⌥↵ open beside",
+      "askAi2": "⌘↵ ask AI",
+      "library": "Library",
+      "pages": "Pages",
+      "commands": "Commands"
+    },
+    "dockDivider": {
+      "resizeChatPanel": "Resize chat panel"
+    },
+    "layout": {
+      "mainView": "Main view",
+      "closeSplit": "[Close split]"
+    },
+    "notifications": {
+      "aiRuns": "AI runs",
+      "noRunsYet": "No runs yet.",
+      "allRuns": "[All runs ↗]",
+      "notifications": "Notifications",
+      "notificationsUnread": "Notifications, {unread} unread"
+    },
+    "paneDivider": {
+      "resizePanes": "Resize panes"
+    },
+    "paneHeader": {
+      "selected": "Selected"
+    },
+    "paneRouter": {
+      "nothingToShowHere": "Nothing to show here."
+    },
+    "sidebar": {
+      "workspaceNavigation": "Workspace navigation",
+      "workspace": "WORKSPACE",
+      "inbox": "Inbox",
+      "dashboard": "Dashboard",
+      "calendar": "Calendar",
+      "sprints": "Sprints",
+      "library": "Library",
+      "startAStudio": "Start a studio",
+      "views": "Views",
+      "views2": "VIEWS",
+      "chat": "Chat",
+      "runs": "Runs",
+      "skillsAgents": "Skills & agents",
+      "channels": "Channels",
+      "formats": "Formats",
+      "studioChannels": {
+        "one": "STUDIO · {count} CHANNEL",
+        "other": "STUDIO · {count} CHANNELS"
+      },
+      "failed": "{failed} failed"
+    },
+    "splitPane": {
+      "makeThisTheMain": "Make this the main view",
+      "closePane": "Close pane",
+      "splitPane": "Split pane: {title}",
+      "view": "view"
+    },
+    "tabBar": {
+      "mainSections": "Main sections",
+      "calendar": "Calendar",
+      "chat": "Chat",
+      "moreSectionsAndFiles": "More sections and files",
+      "more": "More"
+    },
+    "topBar": {
+      "widenTheSidebar": "Widen the sidebar (⌘\\)",
+      "collapseTheSidebar": "Collapse the sidebar (⌘\\)",
+      "searchPiecesFilesPages": "Search pieces, files, pages… or type a command",
+      "searchOrRunA": "Search or run a command (⌘K)",
+      "runningRunning": "{running} running",
+      "idle": "Idle",
+      "nextNextlabel": "next {nextLabel}",
+      "aiStatusClose": "AI status — close chat",
+      "aiStatusOpen": "AI status — open chat"
+    },
+    "workspaceSwitcher": {
+      "wsSwitchWorkspace": "{ws}: switch workspace",
+      "workspaces": "Workspaces",
+      "workspaceName": "workspace name",
+      "newWorkspaceName": "New workspace name",
+      "create": "Create",
+      "newWorkspace": "New workspace…"
+    },
+    "helpers": {
+      "opencode": "OpenCode",
+      "studio": {
+        "inbox": "Inbox",
+        "dashboard": "Dashboard",
+        "settings": "Studio settings",
+        "library": "Library",
+        "calendar": "Post calendar",
+        "sprints": "Sprints"
+      }
+    }
+  },
+  "studio": {
+    "agentCard": {
+      "can": "CAN",
+      "never": "NEVER",
+      "access": "ACCESS"
+    },
+    "agentsSettings": {
+      "aNewTokenFor": "A new token for {name}?",
+      "theOldTokenStops": "The old token stops working at once: paste the new command on that computer.",
+      "makeANewToken": "Make a new token",
+      "revokeTheKeyOf": "Revoke the key of {keyName}?",
+      "itStopsWorkingAt": "It stops working at once. Its pieces, pages and comments stay.",
+      "revoke": "Revoke",
+      "builtInOpencodeAi": "BUILT IN · OPENCODE · @AI",
+      "findAndReadPieces": "Find and read pieces, draft ideas and briefs, comment, read numbers and the calendar",
+      "approveMoveAPiece": "Approve, move a piece past a review step, post anywhere",
+      "allChannels": "All channels",
+      "openChat": "OPEN CHAT",
+      "activity": "ACTIVITY →",
+      "readAndWritePages": "Read and write pages, move a piece to Production and back to review, upload videos through a one-time link, comment",
+      "approveAReviewStep": "Approve a review step, change settings, post anywhere",
+      "newToken": "NEW TOKEN",
+      "revoke2": "REVOKE",
+      "uppercaseAgentMaker": "{name} · AGENT · MAKER",
+      "newToken2": "New token",
+      "iCopiedIt": "I COPIED IT",
+      "copyItNowIt": "Copy it now: it is shown only once.",
+      "theOldTokenFor": " The old token for this agent has already stopped working.",
+      "copy": "COPY",
+      "whereItRuns": "Where it runs",
+      "handle": "Handle",
+      "howItSignsAnd": "How it signs and is mentioned",
+      "makeAKey": "Make a key",
+      "mcpOverHttps": "MCP OVER HTTPS · @{handle}",
+      "defaultName": "Claude Code · Mac",
+      "used": "USED {ago}",
+      "notUsedYet": "NOT USED YET",
+      "kovarAiChat": "Kovar AI · chat",
+      "on": "ON",
+      "assistant": "Agent · Assistant",
+      "maker": "Agent · Maker",
+      "runIt": "Run it in a terminal on that computer, with the path of your kovar folder: it gives Claude Code the studio tools, and it can do only what the Agent · Maker role allows. Behind Cloudflare Access, also add <code>--env CF_ACCESS_CLIENT_ID=… --env CF_ACCESS_CLIENT_SECRET=…</code> (a service token)."
+    },
+    "calendarAgenda": {
+      "freeFree": " · {free} free",
+      "nothingPlanned": "Nothing planned"
+    },
+    "calendarView": {
+      "calendar": "CALENDAR",
+      "postingCalendar": "Posting calendar",
+      "giveAPieceIts": "Give a piece its time on its page (Post at). Times are suggestions: posting stays yours.",
+      "oneRowPerChannel": "One row per channel. Each day shows its target as slots; drag a ready piece into a free one to give it a time. Posting stays yours.",
+      "previousWeek": "Previous week",
+      "previousMonth": "Previous month",
+      "backToToday": "Back to today",
+      "nextWeek": "Next week",
+      "nextMonth": "Next month",
+      "month": "MONTH",
+      "week": "WEEK",
+      "freeSlot": "FREE SLOT",
+      "more": " more",
+      "readyNoTimeYet": "Ready, no time yet",
+      "readyNoTimeYet2": "READY · NO TIME YET · {count}",
+      "piecesReadyToPost": "Pieces ready to post without a time show here.",
+      "timesAreSuggestionsWritten": "Times are suggestions written to the piece: you still post by hand."
+    },
+    "channelEditor": {
+      "removeTheChannelName": "Remove the channel “{name}”?",
+      "itsPiecesStayWithout": "Its pieces stay, without a channel. Its running numbers are forgotten.",
+      "removeChannel": "Remove channel",
+      "addChannel": "Add channel"
+    },
+    "channelForm": {
+      "englishArabicMain": "English, Arabic, Main…",
+      "writing": "Writing",
+      "writingDirection": "Writing direction",
+      "leftToRight": "Left to right",
+      "rightToLeft": "Right to left",
+      "whatItSAbout": "What it's about · required",
+      "theTopicTheAngle": "The topic, the angle, what makes it different. The AI reads this before suggesting anything.",
+      "realCrimeCasesNobody": "Real crime cases nobody remembers, told in under a minute, with the evidence on screen.",
+      "forWhom": "For whom",
+      "curious1834True": "Curious 18–34, true-crime fans",
+      "language": "Language",
+      "english": "English",
+      "voice": "Voice",
+      "toneAndStyleWords": "Tone and style; words to use or avoid.",
+      "calmFactualNoGore": "Calm, factual, no gore",
+      "pillars": "Pillars",
+      "addPillar": "Add pillar",
+      "coldCasesHeists": "Cold cases, heists…",
+      "theFewThemesIt": "The few themes it keeps coming back to. Optional, up to 8.",
+      "platforms": "Platforms",
+      "addPlatform": "Add platform",
+      "youtubeTiktok": "youtube, tiktok…",
+      "whereItsPiecesAre": "Where its pieces are posted. You post them yourself, then paste the links.",
+      "piecesADay": "Pieces a day",
+      "atLeast": "At least",
+      "min": "min",
+      "to": "to",
+      "atMost": "At most",
+      "max": "max",
+      "aGoalOptional": "A goal, optional.",
+      "runningNumber": "Running number",
+      "nextPiecePreview": "Next piece: {preview}",
+      "optionalWriteNWhere": "Optional. Write {n} where the number goes, e.g. CASE #{n}.",
+      "caseN": "CASE #{n}"
+    },
+    "channelPace": {
+      "namePostsPerDay": "{name}: posts per day",
+      "noDailyGoal": "No daily goal",
+      "postedThisWeekGoal": "posted this week · goal {goal}",
+      "postedThisWeek": "posted this week",
+      "postsPerDayLast": "Posts per day, last 14 days",
+      "daylabelCPosted": "{dayLabel}: {c} posted"
+    },
+    "channelsSettings": {
+      "aChannelIsOne": "A channel is one audience, in one language, posted on one or more platforms. What it's about, for whom and in what voice is what the AI works from.",
+      "addAChannel": " Add a channel"
+    },
+    "connectionsSettings": {
+      "readOnly": "READ ONLY",
+      "kovarReads": "KOVAR READS",
+      "videoStatsViewsLikes": "Video stats (views, likes, follows) for each post, a day and two days after it went live.",
+      "kovarNeverUses": "KOVAR NEVER USES",
+      "when": "WHEN",
+      "accountsPerChannel": "Accounts per channel",
+      "platform": "PLATFORM",
+      "howAPostIs": "HOW A POST IS FOUND",
+      "status": "STATUS",
+      "byTheLinkPasted": "By the link pasted on “I posted it”",
+      "reading": "READING",
+      "aPostIsMatched": "A post is matched by the link you paste on “I posted it”: no other account access is needed.",
+      "s3VideosImages": "S3 · videos & images",
+      "connected": "CONNECTED",
+      "notSet": "NOT SET",
+      "bucketValue1PrivateUploads": "Bucket {bucket}, private. Uploads go straight to it through one-time links kovar hands out.",
+      "filesAreKeptOn": "Files are kept on this server. Set KOVAR_S3_BUCKET to keep them in S3.",
+      "linksToPlayLast": "LINKS TO PLAY LAST UP TO 12 H",
+      "agentsClaudeCodeAnd": "Agents · Claude Code and others",
+      "noneYet": "NONE YET",
+      "workThroughKovarS": "Work through kovar’s MCP with a key of their own, as members with their own role.",
+      "lastCallUppercase": "LAST CALL {when}",
+      "noCallYet": "NO CALL YET",
+      "keys": {
+        "one": "{count} KEY",
+        "other": "{count} KEYS"
+      },
+      "numbersGlyph": "123",
+      "realNumbers": "Real numbers · read by agents",
+      "readByAnAgent": "READ BY KOVAR’S AI OR AN AGENT, WITH ANY ANALYTICS TOOL IT CAN USE · ASK IT TO “UPDATE THE STUDIO NUMBERS”",
+      "anyToolSPublish": "Any tool’s publish, draft, reply or upload actions: nothing can post through kovar.",
+      "eachPostAtCheckpoints": "Each post at {checkpoints} after you pasted its link. A number typed by hand is kept and marked as yours."
+    },
+    "dashboardView": {
+      "dashboard": "DASHBOARD",
+      "dashboard2": "Dashboard",
+      "dashboards": "Dashboards",
+      "growth": "GROWTH",
+      "timeRange": "Time range",
+      "lastRDays": "Last {r} days",
+      "postedToday": "POSTED TODAY",
+      "noDailyGoalSet": "NO DAILY GOAL SET",
+      "toApprove": "TO APPROVE",
+      "nothingWaits": "NOTHING WAITS",
+      "views24HAvg": "VIEWS · 24 H AVG",
+      "last10Pieces": "LAST 10 PIECES",
+      "followsRangeDays": "FOLLOWS · {range} DAYS",
+      "nameViewsAt24": "{name} · views at 24 h by day",
+      "topPiecesViewsAt": "Top pieces · views at 24 h",
+      "noViewsYetThey": "No views yet: they come a day after a post goes live.",
+      "bySeriesPiecesLive": "By series · pieces live, average views",
+      "noSeriesHasViews": "No series has views yet.",
+      "reviewStep": "REVIEW STEP",
+      "sprint": "SPRINT · ",
+      "leftDaysLeft": "{left} DAYS LEFT",
+      "startsStarts": "STARTS {starts}",
+      "localestringOfLocalestring2Uppercase": "{value} OF {target} {label}",
+      "goalBy": "GOAL {goal} BY {when}",
+      "lastDays": "LAST {range} DAYS",
+      "numbersAreReadBy": "Numbers are what was typed on each piece, or read by an agent with an analytics tool, at {checkpoints}. kovar never reads the platforms itself."
+    },
+    "fileAside": {
+      "deleteName": "Delete “{name}”?",
+      "itIsDeletedFor": "It is deleted for everyone, and pages that show it lose it. This can’t be undone.",
+      "deleteFile": "Delete file",
+      "fileName": "File: {name}",
+      "doc": "DOC",
+      "file": "FILE",
+      "uploadedBy": "UPLOADED BY",
+      "when": "WHEN",
+      "size": "SIZE",
+      "usedIn": "USED IN",
+      "noPiece": "No piece",
+      "folder": "FOLDER",
+      "noFolder": "No folder",
+      "stored": "STORED",
+      "inTheStudioBucket": "In the studio bucket",
+      "onThisServer": "On this server",
+      "download": "DOWNLOAD",
+      "addToAPiece": "Add to a piece",
+      "onAPiece": "ON A PIECE",
+      "addToPiece": "ADD TO PIECE",
+      "moveToAFolder": "Move to a folder",
+      "move": "MOVE",
+      "delete": "DELETE…"
+    },
+    "inboxDetail": {
+      "aPiece": "A piece",
+      "noCutYet": "NO CUT YET",
+      "whatUppercaseSaid": "WHAT {name} SAID",
+      "whatItSays": "WHAT IT SAYS",
+      "sendBack": "SEND BACK…",
+      "setTheirChannels": "SET THEIR CHANNELS →",
+      "postIt": "POST IT →",
+      "openPiece": "OPEN PIECE →",
+      "readItMarkIt": "Read it? Mark it Done and it moves to the Done tab.",
+      "doneWithItIt": "Done with it? It leaves Needs you once you decide; nothing to clear by hand."
+    },
+    "inboxView": {
+      "inbox": "INBOX",
+      "inbox2": "Inbox",
+      "filter": "Filter",
+      "needsYouWaitingcount": "NEEDS YOU · {count}",
+      "all": "ALL",
+      "nothingNeedsYou": "Nothing needs you",
+      "noScriptToApprove": "No script to approve, nothing to post, no one waiting on you. The next one shows up here.",
+      "nothingClearedInThe": "Nothing cleared in the last 30 days.",
+      "selected": "Selected",
+      "allCaughtUp": "All caught up.",
+      "piecesStillMovingMaking": " Pieces still moving: {making} being made."
+    },
+    "libraryFilters": {
+      "all": "ALL",
+      "video": "VIDEO",
+      "image": "IMAGE",
+      "audio": "AUDIO",
+      "docs": "DOCS",
+      "name": "NAME",
+      "kind": "Kind",
+      "uploadedBy": "Uploaded by",
+      "byUppercase": "BY · {name}",
+      "anyone": "Anyone",
+      "onAPiece": "On a piece",
+      "onAPieceOr": "On a piece or not",
+      "onNoPiece": "On no piece",
+      "order": "Order",
+      "newestFirst": "Newest first",
+      "oldestFirst": "Oldest first",
+      "byName": "By name",
+      "biggestFirst": "Biggest first",
+      "piece": {
+        "any": "IN A PIECE",
+        "yes": "ON A PIECE",
+        "no": "ON NO PIECE"
+      },
+      "sort": {
+        "newest": "NEWEST",
+        "oldest": "OLDEST",
+        "size": "BIGGEST"
+      }
+    },
+    "libraryGrid": {
+      "more": " more…"
+    },
+    "libraryView": {
+      "noLibrary": "No library",
+      "allFiles": "All files",
+      "onPieces": "On pieces",
+      "library": "LIBRARY",
+      "searchFiles": "Search files",
+      "folder": "+ FOLDER",
+      "upload": " UPLOAD",
+      "folders": "Folders",
+      "removeTheFolderName": "Remove the folder {name}",
+      "folderName": "Folder name",
+      "dropFilesHereOr": "Drop files here, or upload",
+      "noFilesHere": "No files here",
+      "logosStickersFontsMusic": "Logos, stickers, fonts, music, voice samples, raw footage. ",
+      "videosGoStraightTo": "Videos go straight to the studio bucket; nothing is kept on this server.",
+      "theyAreKeptOn": "They are kept on this server until a studio bucket is set up.",
+      "nothingMatchesTheseChips": "Nothing matches these chips and this search.",
+      "chooseFiles": "CHOOSE FILES"
+    },
+    "memberRow": {
+      "kovarRole": "Kovar {role}",
+      "nameSRole": "{name}'s role",
+      "moreForName": "More for {name}",
+      "seesNoneTickedEvery": "SEES (NONE TICKED: EVERY CHANNEL)",
+      "removeFromTheStudio": "Remove from the studio",
+      "everything": "Everything"
+    },
+    "membersSettings": {
+      "removeNameFromThe": "Remove {name} from the studio?",
+      "theyKeepTheirKovar": "They keep their kovar account, but no longer see this studio.",
+      "person": "PERSON",
+      "sees": "SEES",
+      "passkeys": "PASSKEYS",
+      "lastSeen": "LAST SEEN",
+      "pendingInvite": "PENDING INVITE",
+      "linkExpiresInMax": " · link expires in {max} days",
+      "copyLink": "COPY LINK",
+      "makesANewLink": "Makes a new link (the old one stops working) and copies it",
+      "sentAgainAndThe": "Sent again, and the new link is copied",
+      "newLinkCopied": "New link copied",
+      "revoke": "REVOKE",
+      "someoneAlreadyInKovar": "Someone already in kovar",
+      "addSomeoneAlreadyIn": "Add someone already in kovar…",
+      "theirRole": "Their role",
+      "addToTheStudio": "Add to the studio"
+    },
+    "newPiecePanel": {
+      "newPiece": "New piece",
+      "newPiece2": "NEW PIECE",
+      "addASeriesIn": "Add a series in Studio settings first: a new piece takes its key and pages from it.",
+      "title": "TITLE",
+      "whatItSAbout": "What it's about",
+      "keyAlreadyHasThis": "{key} already has this title ({stageNameOf}). ",
+      "openIt": "Open it",
+      "fromTheSeries": " · from the series",
+      "nameFromSeries": "{name} (from series)",
+      "noChannelYet": "No channel yet",
+      "sprint": "Sprint",
+      "startsWithFromThe": "STARTS WITH · FROM THE {key} TEMPLATES",
+      "toCreateEscTo": "⌘↵ TO CREATE · ESC TO CLOSE",
+      "createPiece": "CREATE PIECE",
+      "pagesHint": "{pages}. Type @ to mention someone: they see it in their Inbox.",
+      "firstPage": "{name} (your text goes on top)"
+    },
+    "pageEditor": {
+      "editedByNameofAgo": "Edited by {nameOf} · {ago}",
+      "nameofChangedThisPage": "{nameOf} changed this page while you were typing.",
+      "yourTextIsnT": "Your text isn't saved yet. Keep yours (it replaces theirs) or take theirs.",
+      "keepMine": "Keep mine",
+      "takeTheirs": "Take theirs",
+      "emptyPage": "Empty page"
+    },
+    "pageTabs": {
+      "removeThePageName": "Remove the page “{name}”?",
+      "itsTextIsDeleted": "Its text is deleted for everyone.",
+      "removePage": "Remove page",
+      "pageName": "Page name",
+      "pages": "Pages",
+      "doubleClickToRename": "Double-click to rename",
+      "removeName": "Remove {name}",
+      "page": " Page"
+    },
+    "phoneToday": {
+      "dayDayTotal": "DAY {day}/{total}",
+      "nextNext": "NEXT {next}",
+      "needsYouItemscount": "NEEDS YOU · {count}",
+      "nothingWaitsForYou": "Nothing waits for you. New reviews, posts and mentions land here."
+    },
+    "pieceBanner": {
+      "sendBack": "SEND BACK…"
+    },
+    "pieceComment": {
+      "sentItBackTo": "sent it back to {str}",
+      "removeThisComment": "Remove this comment",
+      "you": "You"
+    },
+    "pieceFigure": {
+      "noCutYet": "No cut yet",
+      "dropTheVideoHere": "Drop the video here, or add it.",
+      "addTheVideo": "Add the video",
+      "whichCut": "Which cut",
+      "cutName": "CUT · {name}",
+      "fromS3": "FROM S3",
+      "onTheServer": "ON THE SERVER"
+    },
+    "pieceFilesList": {
+      "filesFilescount": "FILES · {count}",
+      "add": "+ ADD",
+      "dropFilesHereFootage": "Drop files here: footage, cuts, covers."
+    },
+    "pieceLog": {
+      "commentsAndDecisions": "Comments and decisions",
+      "commentsDecisions": "Comments & decisions",
+      "commentAtTimecodePaused": "COMMENT AT {timecode} · PAUSED FRAME",
+      "comment": "COMMENT",
+      "whatShouldChangeHere": "What should change here? @ to mention",
+      "comment2": "Comment"
+    },
+    "pieceNoAccess": {
+      "noAccess": "NO ACCESS",
+      "yourRoleLetsYou": "Your role lets you see {sees}. Ask for access and the studio’s owners get it in their Inbox; this page shows the piece once they add the channel.",
+      "asked": "ASKED",
+      "askForAccess": "ASK FOR ACCESS",
+      "backToMyPieces": "BACK TO MY PIECES",
+      "noChannelYet": "no channel yet",
+      "channelsOnly": {
+        "one": "the {names} channel only",
+        "other": "the {names} channels only"
+      },
+      "and": " and "
+    },
+    "piecePipeline": {
+      "pipeline": "Pipeline"
+    },
+    "piecePosts": {
+      "postsYouPostBy": "POSTS · YOU POST BY HAND",
+      "close": "CLOSE",
+      "iPostedIt": "I POSTED IT →",
+      "state": {
+        "live": "LIVE",
+        "todo": "TO POST",
+        "failed": "FAILED",
+        "gone": "TAKEN DOWN"
+      },
+      "viewsAt": "{views} · {hours} H"
+    },
+    "pieceProps": {
+      "dropKey": "Drop {key}?",
+      "itLeavesTheBoard": "It leaves the board. Its pages stay, and you can put it back from its page.",
+      "dropIt": "Drop it",
+      "stage": "Stage",
+      "number": "NUMBER",
+      "givenAtName": "Given at {name}",
+      "sprint": "Sprint",
+      "madeBy": "MADE BY",
+      "postAt": "POST AT",
+      "postAt2": "Post at",
+      "noTimeYet": "No time yet",
+      "dropThisPiece": "[Drop this piece]"
+    },
+    "pieceView": {
+      "pieces": "← Pieces",
+      "thisPieceIsGone": "This piece is gone",
+      "title": "Title",
+      "previousPiece": "Previous piece",
+      "nextPiece": "Next piece",
+      "aboutThisPiece": "About this piece"
+    },
+    "pieceViewTabs": {
+      "savedViews": "Saved views",
+      "removeView": "[Remove view]",
+      "removeTheViewName": "Remove the view {name}",
+      "view": "+ VIEW",
+      "filterThePiecesFirst": "Filter the pieces first, then save that as a view",
+      "saveThisFilterAs": "Save this filter as a view",
+      "nameThisView": "Name this view",
+      "nameOfTheNew": "Name of the new view",
+      "filter": "FILTER",
+      "everyChannel": "Every channel",
+      "everyFormat": "Every format",
+      "stage": "Stage",
+      "everyStage": "Every stage",
+      "onlyWhatWaitsFor": "Only what waits for a review",
+      "showDroppedPieces": "Show dropped pieces",
+      "clearTheFilter": "[Clear the filter]",
+      "group": "GROUP · ",
+      "stageChannel": "STAGE / CHANNEL",
+      "stageAndChannel": "Stage and channel",
+      "stageOnly": "Stage only"
+    },
+    "piecesBoard": {
+      "aReviewStepApprove": "A review step: approve or send back",
+      "add": "+ ADD",
+      "next": "NEXT {number}"
+    },
+    "piecesEmpty": {
+      "noPiecesYet": "NO PIECES YET",
+      "yourStudioIsReady": "Your studio is ready. Start with one idea.",
+      "aPieceIsOne": "A piece is one thing you will post: a video, an image, a carousel. It moves through your pipeline ({road}) and shows here.",
+      "newPiece": "+ NEW PIECE",
+      "adjustThePipeline": "ADJUST THE PIPELINE",
+      "orAskTheAi": "or ask the AI: “give me 10 ideas",
+      "forSeries": " for {series}"
+    },
+    "piecesSelectionBar": {
+      "theyLeaveTheBoard": "They leave the board and the calendar. You can bring each one back from its page.",
+      "drop": "Drop",
+      "idscountSelected": "{count} selected",
+      "idscountSelected2": "{count} SELECTED",
+      "drop2": "DROP",
+      "clearSelection": "Clear selection",
+      "droppedReason": "Dropped from the pieces table",
+      "dropPieces": {
+        "one": "Drop {count} piece?",
+        "other": "Drop {count} pieces?"
+      }
+    },
+    "piecesTable": {
+      "key": "KEY",
+      "no": "NO.",
+      "title": "TITLE",
+      "postAt": "POST AT",
+      "platforms": "PLATFORMS",
+      "views24h": "VIEWS 24H",
+      "follows24h": "FOLLOWS 24H",
+      "noPiecesHere": "No pieces here.",
+      "select": "Select",
+      "selectKey": "Select {key}"
+    },
+    "piecesView": {
+      "stage": "stage",
+      "everyVideoImageCarousel": "Every video, image, carousel or post your studio makes, from idea to live.",
+      "newPiece": " NEW PIECE",
+      "noSeriesYetA": "No series yet. A series is a kind of piece you make again and again: add one in Studio settings."
+    },
+    "piecesViewSwitch": {
+      "board": "BOARD",
+      "table": "TABLE",
+      "calendar": "CALENDAR"
+    },
+    "pipelineSettings": {
+      "for": "FOR",
+      "doneBy": "DONE BY",
+      "numbers": "NUMBERS",
+      "stageName": "Stage name",
+      "whatThisStageIs": "What this stage is for",
+      "whoDoesValue1": "Who does {stage}",
+      "youClaudeCode": "You, Claude Code…",
+      "review": "Review",
+      "yes": "Yes",
+      "no": "No",
+      "sendBackTo": "Send back to",
+      "backStaysHere": "Back: stays here",
+      "backToName": "Back to {name}",
+      "numbers2": "Numbers",
+      "here": "Here",
+      "moveNameUp": "Move {name} up",
+      "moveNameDown": "Move {name} down",
+      "removeName": "Remove {name}",
+      "addStage": "+ ADD STAGE",
+      "aNumberingStageGives": "A numbering stage gives a piece its channel’s next running number.",
+      "undoChanges": "Undo changes",
+      "savePipeline": "Save pipeline",
+      "oneStageMustBe": "One stage must be where new pieces start."
+    },
+    "postLinks": {
+      "postLinks": "Post links",
+      "filtercountPostscountLive": "{live}/{total} live",
+      "httpsPasteTheLink": "https://… (paste the link once it's posted)",
+      "iPostedIt": "I posted it",
+      "notPostedYet": "Not posted yet",
+      "numbersPlatformlabel": "Numbers · {platformLabel}",
+      "views": " views",
+      "likes": " likes",
+      "typed": "typed",
+      "noneYetAnAgent": "None yet: an agent reads them, or type them."
+    },
+    "postNumbersForm": {
+      "after": "After",
+      "views": "Views",
+      "likes": "Likes",
+      "follows": "Follows"
+    },
+    "rolesSettings": {
+      "seePiecesPagesVideos": "See pieces, pages, videos",
+      "createWriteMoveUpload": "Create, write, move, upload, drop",
+      "approveOrSendBack": "Approve or send back a review step",
+      "comment2": "Comment",
+      "postingNumbers": "POSTING & NUMBERS",
+      "markPostedPasteLinks": "Mark posted, paste links",
+      "typeOrRefreshNumbers": "Type or refresh numbers",
+      "studio": "STUDIO",
+      "channelsSeriesPipelineSprints": "Channels, series, pipeline, sprints",
+      "membersRolesAgents": "Members, roles, agents",
+      "yes": " YES",
+      "no": "— NO",
+      "theOwnerCanFixed": " THE OWNER CAN, FIXED",
+      "always": "ALWAYS",
+      "permission": "PERMISSION",
+      "agent": "AGENT",
+      "keys": "KEYS",
+      "no2": "no",
+      "yes2": "yes",
+      "alwaysTrueWhateverThe": "ALWAYS TRUE, WHATEVER THE ROLE",
+      "nobodyAndNothingCan": "Nobody and nothing can post, schedule or log into a social account from kovar: there is no such action.",
+      "aReviewStepNeeds": "A review step needs a person: an agent’s “approve” is refused.",
+      "everyChangeIsIn": "Every change is in the piece’s activity: who, what, when, from the web, the phone or an agent."
+    },
+    "sendBackModal": {
+      "sendItBack": "Send it back",
+      "cancel": "CANCEL",
+      "sendBack": "SEND BACK",
+      "backTo": "Back to",
+      "whatToChangeRequired": "WHAT TO CHANGE · REQUIRED",
+      "includeMyCommentsOn": "Include my comments on the video",
+      "thePieceShowsSent": "The piece shows “Sent back” until a new version arrives.",
+      "newVersion": "A new version, with your note",
+      "fixedAgain": "Fixed and made again, with your note",
+      "startOver": "Start over from the brief",
+      "changeFirst": "The {stage} needs to change first",
+      "includeComments": {
+        "one": "Include my {count} comment on the video ({times})",
+        "other": "Include my {count} comments on the video ({times})"
+      }
+    },
+    "seriesEditor": {
+      "brief": "Brief",
+      "removeTheSeriesName": "Remove the series “{name}”?",
+      "onlyASeriesWithout": "Only a series without pieces can be removed.",
+      "removeSeries": "Remove series",
+      "key": "Key",
+      "videoCarouselAudio": "video, carousel, audio…",
+      "aNewPieceStarts": "A new piece starts with",
+      "pageName": "Page name",
+      "removeThePageName": "Remove the page {name}",
+      "nameTemplate": "{name} template",
+      "markdownTitleBecomesThe": "Markdown; {title} becomes the piece's title",
+      "page": " Page",
+      "addSeries": "Add series",
+      "piecesExample": "Pieces: {key}-1, {key}-2…",
+      "keyPlaceholder": "KEY"
+    },
+    "seriesSettings": {
+      "startsWith": "Starts with ",
+      "brief": "BRIEF",
+      "edit": "[EDIT]",
+      "addASeries": " Add a series",
+      "channelKey": "{channel} · KEY {key}",
+      "anyChannel": "ANY CHANNEL"
+    },
+    "sprintEndModal": {
+      "endTheSprint": "End the sprint",
+      "notYet": "NOT YET",
+      "endMoveMove": "END & MOVE {move}",
+      "endTheSprint2": "END THE SPRINT",
+      "piecesLive": "PIECES LIVE",
+      "notFinished": "NOT FINISHED",
+      "untickToLeaveWithout": " · UNTICK TO LEAVE WITHOUT A SPRINT",
+      "moveToUppercase": "MOVE TO “{sprint}”",
+      "leaveWithoutASprint": "LEAVE WITHOUT A SPRINT",
+      "moveTo": "Move to",
+      "toName": "To {name}",
+      "toNoSprint": "To no sprint",
+      "theSprintKeepsIts": "The sprint keeps its numbers for the dashboard. Nothing is deleted."
+    },
+    "sprintPanel": {
+      "deleteTheSprintName": "Delete the sprint “{name}”?",
+      "itsPiecesStayIn": "Its pieces stay, in no sprint. Its typed progress is lost.",
+      "deleteSprint": "Delete sprint",
+      "sprintName": "Sprint: {name}",
+      "newSprint": "New sprint",
+      "editSprint": "Edit sprint",
+      "n10kFollowers": "10k followers",
+      "starts": "Starts",
+      "ends": "Ends",
+      "goal": "Goal",
+      "whatThisSprintIs": "What this sprint is for, in a sentence.",
+      "n10000FollowersOn": "10,000 followers on at least one channel",
+      "targetNumber": "Target number",
+      "optionalYouTypeThe": "Optional. You type the progress.",
+      "counting": "Counting",
+      "followers": "followers",
+      "createSprint": "Create sprint"
+    },
+    "sprintPieces": {
+      "piecesInThisSprint": "Pieces in this sprint",
+      "piecesInThisSprint2": "Pieces in this sprint · {count}",
+      "addAPieceTo": "Add a piece to this sprint",
+      "addAPiece": "Add a piece…",
+      "endTheSprint": "END THE SPRINT…",
+      "whenTheSprintEnds": "When the sprint ends, unfinished pieces move to the next one; you pick which.",
+      "endedWith": {
+        "one": "This sprint ended with {count} unfinished piece.",
+        "other": "This sprint ended with {count} unfinished pieces."
+      }
+    },
+    "sprintPill": {
+      "sprintGoal": "SPRINT · {goal}",
+      "today": " today",
+      "dayOf": {
+        "one": "Day {day} of {total} · {count} day left",
+        "other": "Day {day} of {total} · {count} days left"
+      }
+    },
+    "sprintProgress": {
+      "progress": "Progress",
+      "youTypeTheUppercase": "YOU TYPE THE {label}",
+      "lastMonthday": " · LAST: {monthDay}",
+      "labelByDay": "{label} by day",
+      "dayValue1NotYet": "Day {day}: not yet",
+      "dayValue1LocalestringLabel": "Day {day}: {value} {label}",
+      "goalLineLocalestring": "GOAL LINE · {target}",
+      "todaySLabel": "Today's {label}",
+      "soFar": "{label} so far",
+      "soFarGoal": "{label} so far against the goal line"
+    },
+    "sprintsView": {
+      "sprints": "SPRINTS",
+      "sprints2": "Sprints",
+      "edit": "EDIT",
+      "newSprint": "+ NEW SPRINT",
+      "ofLocalestringUppercase": "OF {target} {label}",
+      "postedThisSprint": "POSTED THIS SPRINT",
+      "targetUppercase": "TARGET {label}",
+      "noDailyGoalSet": "NO DAILY GOAL SET",
+      "hitsAbove100kViews": "HITS ABOVE 100K VIEWS",
+      "viewsAt24H": "VIEWS AT 24 H",
+      "labelGoal": "{label} · GOAL {target}",
+      "phase": {
+        "now": "Now",
+        "next": "Next",
+        "past": "Done"
+      },
+      "clockNow": "SPRINT · DAY {day} OF {total} · {left} DAYS LEFT",
+      "clockNext": "STARTS {day} · {total} DAYS",
+      "clockPast": "ENDED {day}",
+      "goalBy": "Goal: {goal} by {day}.",
+      "paceNeeded": " Pace needed from today: about {pace} a day.",
+      "whatIsASprint": "A sprint is a goal over a few weeks (“10,000 followers by December 26”) with the pieces made for it.",
+      "progress": "PROGRESS",
+      "count": "count"
+    },
+    "storageInfo": {
+      "storage": "Storage",
+      "storage2": "STORAGE",
+      "pagesLists": "Pages & lists",
+      "inKovarSDatabase": "In kovar’s database, shared by the web, the phone and the AI",
+      "videosImages": "Videos & images",
+      "onThisServerS": "On this server’s disk (set KOVAR_S3_BUCKET to keep them in S3)",
+      "posting": "Posting",
+      "neverByKovarYou": "Never by kovar: you post, then paste the links",
+      "bucket": "S3 bucket <b>{bucket}</b> · private · links last up to 12 h"
+    },
+    "studioInvite": {
+      "makesPiecesPostsPlans": "Makes pieces, posts, plans",
+      "approvesOrSendsBack": "Approves or sends back",
+      "seesComments": "Sees, comments",
+      "runsTheStudioAnd": "Runs the studio and its settings",
+      "inviteEmailedToValue1": "Invite emailed to {email}",
+      "linkCopied": "Link copied",
+      "uppercaseMembers": "{role} · MEMBERS",
+      "inviteSomeone": "Invite someone",
+      "sendInvite": "SEND INVITE",
+      "createTheLink": "CREATE THE LINK",
+      "sees": "SEES",
+      "everything": "Everything",
+      "nameChannel": "{name} channel",
+      "inviteLinkOneUse": "INVITE LINK · ONE USE · EXPIRES IN 7 DAYS",
+      "emailedToUppercase": "EMAILED TO {email} · ",
+      "copyLink": "COPY LINK",
+      "theEmailDidnT": "The email didn’t go out: {sendError}",
+      "sendTheLinkYourself": "Send the link yourself (message, mail) if it wasn’t emailed. Whoever opens it first joins with these rights; you can change them any time.",
+      "emailOptional": "Email · optional",
+      "emailedToThemWhen": "Emailed to them when Settings › Mail is set up.",
+      "nameYourdomainCom": "name@yourdomain.com",
+      "nameOptional": "Name · optional",
+      "greetsThemAndFills": "Greets them, and fills their name in",
+      "dana": "Dana"
+    },
+    "studioNameForm": {
+      "studioName": "Studio name",
+      "rename": "Rename"
+    },
+    "studioNoAccess": {
+      "noAccessStudio": "NO ACCESS · STUDIO",
+      "youReInKovar": "You’re in kovar, but not in this studio yet",
+      "askAnOwnerOr": "Ask an owner or admin to add you in Studio settings › Members. Once they do, this page shows the studio."
+    },
+    "studioSettings": {
+      "studio": "STUDIO",
+      "itsNameAndWhere": "Its name, and where its things are kept.",
+      "channels": "CHANNELS",
+      "channels2": "Channels",
+      "whereTheStudioPosts": "Where the studio posts: each channel’s platforms, language, daily goal and running number.",
+      "pipeline": "Pipeline",
+      "theStagesEveryPiece": "The stages every piece goes through. A review stage waits for a person: approve moves it on, send back returns it to the stage you pick, with your note.",
+      "seriesFormats": "SERIES & FORMATS",
+      "seriesFormats2": "Series & formats",
+      "aSeriesIsA": "A series is a kind of piece your studio makes again and again: its channel, its format and the pages a new one starts with.",
+      "members": "MEMBERS",
+      "members2": "Members",
+      "peopleSignInWith": "People sign in with a passkey. Each has one role, and can be limited to some channels.",
+      "roles": "ROLES",
+      "rolesPermissions": "Roles & permissions",
+      "whatEachRoleMay": "What each role may do. A member limited to some channels only ever sees and acts on those.",
+      "connections": "CONNECTIONS",
+      "connections2": "Connections",
+      "whereRealNumbersFiles": "Where real numbers, files and agents come from. Every connection here is read-only toward the social platforms.",
+      "storage": "STORAGE",
+      "storage2": "Storage",
+      "whereTheStudioS": "Where the studio’s pages, files and posts live.",
+      "settings": "SETTINGS",
+      "invite": " INVITE",
+      "onlyTheStudioS": "Only the studio's owners add members and set roles.",
+      "agents": "Agents",
+      "aiThatWorksIn": "AI that works in the studio through kovar’s MCP, like a member with its own role. No agent can post: kovar has no posting tool."
+    },
+    "studioSetup": {
+      "newStudio": "NEW STUDIO",
+      "steps": "Steps",
+      "startAStudio": "Start a studio",
+      "onePlaceForEverything": "One place for everything your team makes and posts.",
+      "studioName": "Studio name",
+      "whatDoYouMake": "What do you make? Pick one or more",
+      "everyStudioStartsWith": "Every studio starts with this pipeline: Idea → Script (review) → Production → Final check (review) → To post → Live. You can change its stages and reviews later.",
+      "yourChannels": "Your channels",
+      "aChannelIsOne": "A channel is one audience, in one language, posted on one or more platforms. Say what each is about: the team and the AI start from it.",
+      "removeThisChannel": "Remove this channel",
+      "anotherChannel": "+ ANOTHER CHANNEL",
+      "yourSeries": "Your series",
+      "aSeriesIsA": "A series is a kind of piece you make again and again. Its key names its pieces (VID-1, VID-2…), and a new piece starts with its pages.",
+      "key": "Key",
+      "n18LettersOr": "1–8 letters or digits",
+      "whereFilesAreKept": "Where files are kept",
+      "pagesCommentsAndLists": "Pages, comments and lists live in kovar’s database. Videos and pictures go to the studio bucket when one is set up (KOVAR_S3_BUCKET), else to this server.",
+      "inviteYourTeam": "Invite your team",
+      "eachPersonGetsA": "Each person gets a link (by email when mail is set up) and joins with a passkey, straight into this studio with the role you pick. You can also do it later in Settings › Members.",
+      "back": "← BACK",
+      "channelN": "Channel {n}",
+      "startsWith": "Starts with {pages}",
+      "stepOf": "STEP {step} OF {total} · YOU CAN CHANGE ALL OF IT LATER",
+      "stepName": {
+        "name": "Name & what you make",
+        "channels": "Channels",
+        "series": "Series & templates",
+        "storage": "Storage",
+        "invite": "Invite your team"
+      },
+      "stepWord": {
+        "name": "NAME",
+        "channels": "CHANNELS",
+        "series": "SERIES",
+        "storage": "STORAGE",
+        "invite": "INVITE"
+      },
+      "mainChannel": "Main",
+      "openTheStudio": "OPEN THE STUDIO →",
+      "createTheStudio": "CREATE THE STUDIO →",
+      "nextStep": "NEXT · {step} →"
+    },
+    "tableColumns": {
+      "columnsShown": "COLUMNS · {shown}"
+    },
+    "uploadProgress": {
+      "uploading": "Uploading",
+      "saving": "SAVING",
+      "uploadingPct": "UPLOADING · {pct}%"
+    },
+    "viewsChart": {
+      "localestringViews": "{views} VIEWS",
+      "titleLocalestringViewsOver": "{title}: {views} views over {days} days",
+      "monthdayLocalestringViews": "{day}: {views} views"
+    },
+    "fileCard": {
+      "kind": {
+        "video": "VIDEO",
+        "image": "IMAGE",
+        "audio": "AUDIO",
+        "doc": "DOC",
+        "file": "FILE"
+      }
+    }
+  },
+  "voice": {
+    "talkHero": {
+      "talkToKovar": "Talk to kovar",
+      "kovarLiveVoice": "kovar · live voice",
+      "askWhatSWaiting": "Ask what’s waiting, open any piece out loud, or send an agent to research, write hooks and fill briefs while you keep talking.",
+      "thingsToSay": "Things to say",
+      "hangUp": "Hang up (⌘⇧.)",
+      "talkToKovar2": "Talk to kovar (⌘⇧.)"
+    },
+    "voiceBuddy": {
+      "voiceCallWithKovar": "Voice call with kovar",
+      "close": "Close",
+      "hangUpEsc": "Hang up · Esc",
+      "status": {
+        "opening": "Opening the mic",
+        "connecting": "Connecting",
+        "listening": "Listening",
+        "thinking": "Thinking",
+        "speaking": "Speaking",
+        "closed": "Call ended"
+      }
+    },
+    "voiceCall": {
+      "hangUp": "Hang up (⌘⇧.)",
+      "talkToKovar": "Talk to kovar (⌘⇧.)"
+    },
+    "helpers": {
+      "hungUpAfterTwo": "Hung up after two minutes of silence.",
+      "tool": {
+        "studioOverview": "Looking at the studio",
+        "findPieces": "Finding pieces",
+        "readPiece": "Reading a piece",
+        "openPage": "Opening a page",
+        "memoryRead": "Reading memory",
+        "memorySave": "Saving to memory",
+        "webSearch": "Searching the web",
+        "sendAgent": "Starting an agent",
+        "tellAgent": "Telling an agent",
+        "stopAgent": "Stopping an agent",
+        "listAgents": "Checking agents",
+        "agentReport": "Reading a report"
+      },
+      "examples": {
+        "waiting": "What’s waiting on me?",
+        "openNext": "Open the next piece in Final check",
+        "sendAgent": "Send an agent: three hooks for BIX-7",
+        "remember": "Remember: numbers first in every hook"
+      },
+      "headline": {
+        "wakingUp": "Waking up",
+        "theStudio": "the studio…",
+        "allEars": "I’m all ears.",
+        "goOn": "Go on.",
+        "onIt": "On it.",
+        "oneSec": "One sec…",
+        "heres": "Here’s",
+        "theThing": "the thing.",
+        "justSayIt": "Just say it.",
+        "makesItHappen": "kovar makes it happen."
+      },
+      "tapToTalk": "Tap to talk",
+      "connecting": "Connecting…",
+      "tapToHangUp": "Tap to hang up"
+    }
+  },
+  "server": {
+    "notFound": "Not found",
+    "unknownHost": "Unknown host",
+    "cloudflareAccessIsRequired": "Cloudflare Access is required",
+    "crossSiteRequestRefused": "Cross-site request refused",
+    "crossOriginRequestRefused": "Cross-origin request refused",
+    "signInRequired": "Sign in required",
+    "notSignedIn": "Not signed in",
+    "ownerAccessRequired": "Owner access required",
+    "tooManyAttemptsTry": "Too many attempts, try again later",
+    "confirmWithYourPasskey": "Confirm with your passkey first",
+    "kovarIsAlreadySet": "kovar is already set up",
+    "startAgainTheSetup": "Start again: the setup expired",
+    "startAgainTheSign": "Start again: the sign-in expired",
+    "pickTheWorkspaceThey": "Pick the workspace they join",
+    "notAStudioYet": "{workspace} isn't a studio yet: start its studio first",
+    "unknownChannel": "Unknown channel",
+    "thatInviteIsGone": "That invite is gone",
+    "inviteInvalid": "This invite code is invalid or expired",
+    "missingInviteCode": "Missing invite code",
+    "startAgainTheRegistration": "Start again: the registration expired",
+    "userNotFound": "User not found",
+    "cannotRemoveYourself": "Cannot remove yourself",
+    "startAgainAddingThe": "Start again: adding the passkey expired",
+    "thePasskeyCouldNot": "The passkey could not be verified",
+    "cannotRemoveTheLast": "Cannot remove the last passkey",
+    "aiNotConfigured": "The AI server is not configured",
+    "unauthorized": "Unauthorized",
+    "testWhereTo": "Where to? Add your email in Settings › Team, or type an address",
+    "testFailed": "The test didn’t go out: {detail}",
+    "noSuchEmail": "No such email",
+    "internalError": "Internal error",
+    "notValidJson": "Not valid JSON: {detail}",
+    "theConfigChangedOn": "The config changed on disk since you opened it",
+    "aiNotSupervised": "The AI server did not restart: it is not running under kovar’s supervisor. Restart it once by hand (pnpm dev:opencode, or redeploy).",
+    "aiDidNotComeBack": "The AI server stopped but did not come back within a minute — check its logs",
+    "skillMdIsMissing": "SKILL.md is missing",
+    "notAnAgentCommand": "Not an agent, command or skill file: {rel}",
+    "noSuchFile": "No such file: {rel}",
+    "theFileChangedOn": "The file changed on disk since you opened it",
+    "onlyAWholeSkill": "Only a whole skill folder can be deleted",
+    "useLowercaseLettersDigits": "Use lowercase letters, digits and dashes, e.g. \"code-review\"",
+    "nameExists": "\"{name}\" already exists",
+    "notAKovarSkill": "\"{name}\" is not a kovar skill",
+    "aiServerUnreachable": "AI server unreachable: {detail}",
+    "movingAPieceTo": "Moving a piece to {name} is for people: they post it",
+    "needsReviewFirst": "{name} needs a person's review first: move it there and say so",
+    "thisWorkspaceIsNot": "This workspace is not a studio yet",
+    "keyNotForStudio": "This key doesn't open this studio",
+    "youAreNotA": "You are not a member of this studio",
+    "roleCannot": "Your role ({role}) can't do that here",
+    "unknownPiece": "Unknown piece",
+    "thisPieceIsIn": "This piece is in the {channel} channel",
+    "theBucketAnswered": "The bucket answered {status}",
+    "badFileKey": "Bad file key",
+    "thisFileIsBigger": "This file is bigger than the upload limit",
+    "unknownFile": "Unknown file",
+    "unknownFolder": "Unknown folder",
+    "filesGoToThe": "Files go to the bucket",
+    "alreadyUploaded": "Already uploaded",
+    "fileDidNotArrive": "The file didn't arrive: upload it again",
+    "stillUploading": "Still uploading",
+    "notALink": "{platform}: not a link",
+    "theLinkMustStart": "{platform}: the link must start with https://",
+    "notPlatformLink": "{platform}: that isn't a {platform} link",
+    "onlyAnOwnerOr": "Only an owner or admin can start a studio",
+    "thisWorkspaceIsAlready": "This workspace is already a studio",
+    "theKeyIsAlready": "The key {key} is already used",
+    "unknownSeries": "Unknown series",
+    "thisSeriesHasPieces": "This series has pieces: it can only be renamed",
+    "unknownSprint": "Unknown sprint",
+    "youAlreadySeeThis": "You already see this piece",
+    "unknownPage": "Unknown page",
+    "aPieceKeepsAt": "A piece keeps at least one page",
+    "unknownComment": "Unknown comment",
+    "onlyItsWriterCan": "Only its writer can remove a comment",
+    "channelNotOn": "This channel doesn't post on {platform}",
+    "unknownPost": "Unknown post",
+    "postNotLive": "This post isn't live yet",
+    "unknownItem": "Unknown item",
+    "unknownPerson": "Unknown person",
+    "ownsEveryStudio": "{name} is a kovar {role}: they own every studio",
+    "notAMember": "Not a member",
+    "handleTaken": "@{handle} is a member's handle: pick another",
+    "unknownKey": "Unknown key",
+    "unknownWorkspace": "Unknown workspace \"{name}\"",
+    "unknownThing": "Unknown {what} \"{file}\"",
+    "invalidJobName": "Invalid job name: {name}",
+    "jobNotFound": "Job \"{name}\" not found",
+    "unknownMemory": "Unknown memory \"{name}\"",
+    "aMemoryCalledAlready": "A memory called \"{name}\" already exists",
+    "voiceClosed": "The voice call closed (code {code})",
+    "voiceKeptDropping": "The voice call kept dropping",
+    "voiceNeedsKey": "The voice needs a Gemini key: add GEMINI_API_KEY to kovar’s .env and restart it.",
+    "aiHandleTaken": "@ai is kovar’s own AI: pick another"
+  }
+}

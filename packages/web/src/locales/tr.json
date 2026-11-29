@@ -1,0 +1,2112 @@
+{
+  "common": {
+    "closeEsc": "Kapat (Esc)",
+    "copied": "Kopyalandı",
+    "running": "Çalışıyor",
+    "properties": "Özellikler",
+    "approve": "ONAYLA",
+    "review": "İNCELEME",
+    "posts": "Gönderiler",
+    "ai": "YZ",
+    "delete": "Sil",
+    "jobs": "Görevler",
+    "view": "Görünüm",
+    "today": "Bugün",
+    "cancel": "İptal",
+    "memory": "Hafıza",
+    "restarting": "Yeniden başlatılıyor…",
+    "opencodeJson": "opencode.json",
+    "files": "Dosyalar",
+    "theme": "Tema",
+    "member": "Üye",
+    "name": "Ad",
+    "save": "Kaydet",
+    "format": "Biçimlendir",
+    "settings": "Ayarlar",
+    "remove": "Kaldır",
+    "pieces": "Parçalar",
+    "studio": "Stüdyo",
+    "role": "ROL",
+    "noChannel": "Kanal yok",
+    "pipeline": "SÜREÇ",
+    "done": "TAMAM",
+    "series": "SERİ",
+    "sprint": "SPRINT",
+    "noSprint": "Sprint yok",
+    "stage": "AŞAMA",
+    "aiServerRestarted": "YZ sunucusu yeniden başlatıldı",
+    "aiServerRestartedVersion": "YZ sunucusu yeniden başlatıldı · v{version}",
+    "formatCaps": "BİÇİM",
+    "channelCaps": "KANAL",
+    "channel": "Kanal",
+    "piecesCaps": "PARÇALAR"
+  },
+  "auth": {
+    "invitePage": {
+      "saveYourRecoveryCodes": "Kurtarma kodlarınızı kaydedin",
+      "thisInviteHasExpired": "Bu davetin süresi doldu",
+      "invitesWorkFor7": "Davetler 7 gün ve yalnızca bir kez geçerlidir. Sizi davet eden kişiden yeni bir bağlantı isteyin.",
+      "iAlreadyHaveA": "ZATEN GEÇİŞ ANAHTARIM VAR · GİRİŞ YAP",
+      "invitedBy": "DAVET EDEN",
+      "yourRole": "ROLÜNÜZ",
+      "youSee": "GÖRDÜKLERİNİZ",
+      "note": "NOT",
+      "yourName": "ADINIZ",
+      "eGDana": "ör. Dana",
+      "createAPasskeyJoin": "GEÇİŞ ANAHTARI OLUŞTUR VE KATIL",
+      "noPasswordYourPhone": "Parola yok: telefonunuz veya bilgisayarınız bir geçiş anahtarı saklar ve onu yüzünüz, parmağınız ya da PIN’inizle açar. İçeri girdiğinizde kurtarma kodları alırsınız.",
+      "teamMember": "Ekip üyesi"
+    },
+    "loginPage": {
+      "saveYourRecoveryCodes": "Kurtarma kodlarınızı kaydedin",
+      "setUpKovar": "Kovar’ı kur",
+      "signIn": "Giriş yap",
+      "privateWorkspacePasskeysOnly": "Özel çalışma alanı. Yalnızca geçiş anahtarları: tahmin edilecek ya da oltalanacak bir şey yok."
+    },
+    "passkeySignIn": {
+      "useAPasskey": "[← Geçiş anahtarı kullan]",
+      "signInWithA": "GEÇİŞ ANAHTARIYLA GİRİŞ YAP",
+      "useARecoveryCode": "[Kurtarma kodu kullan]"
+    },
+    "recoveryForm": {
+      "recoveryCode": "Kurtarma kodu",
+      "eachCodeWorksOnce": "Her kod bir kez çalışır. İçeri girince yeni bir geçiş anahtarı ekleyin.",
+      "xxxxXxxxXxxxXxxx": "XXXX-XXXX-XXXX-XXXX",
+      "signIn": "Giriş yap"
+    },
+    "setupForm": {
+      "setupCode2": "Kurulum kodu",
+      "xxxxXxxxXxxxXxxx": "XXXX-XXXX-XXXX-XXXX",
+      "nameThisPasskey": "Bu geçiş anahtarına ad verin",
+      "soYouCanTell": "Cihazlarınızı sonra ayırt edebilmeniz için.",
+      "eGMacbook": "ör. MacBook",
+      "createPasskey": "Geçiş anahtarı oluştur",
+      "noPasskeyYet": "Kovar’ın henüz geçiş anahtarı yok. Sunucu başlarken günlüğüne tek kullanımlık bir <b>kurulum kodu</b> yazdı (bir saat geçerli; yenisi için sunucuyu yeniden başlatın). Bu çalışma alanını yalnızca o günlüğü okuyabilen biri sahiplenebilir."
+    }
+  },
+  "components": {
+    "confirmDialog": {
+      "typeTypetoconfirmToConfirm": "Onaylamak için “{typeToConfirm}” yazın",
+      "cancel": "İPTAL",
+      "confirm": "Onayla"
+    },
+    "dialog": {
+      "dismiss": "Kapat"
+    },
+    "errorBoundary": {
+      "somethingWentWrong": "Bir şeyler ters gitti",
+      "thisViewHitAn": "Bu görünümde bir hata oluştu. Yeniden yüklemek genellikle düzeltir; kaydedilmiş işiniz güvende.",
+      "reload": "Yeniden yükle"
+    },
+    "mentionTextArea": {
+      "people": "Kişiler"
+    },
+    "monthCalendar": {
+      "previousMonth": "Önceki ay",
+      "nextMonth": "Sonraki ay",
+      "time": "Saat",
+      "allDay": "tüm gün",
+      "timeHhMm": "Saat (SS:DD)",
+      "today": "[Bugün]",
+      "tomorrow": "[Yarın]",
+      "nextMon": "[Gelecek Pzt]",
+      "allDay2": "[Tüm gün]",
+      "clear": "[Temizle]",
+      "done": "[Tamam]"
+    },
+    "personAvatar": {
+      "ai": "@ai",
+      "meName": "@ben · {name}"
+    },
+    "recoveryCodes": {
+      "ifYouLoseYour": "Geçiş anahtarlarınızı kaybederseniz geri dönmenin tek yolu bu kodlardır. Her biri bir kez çalışır. Onları güvenli ve çevrimdışı bir yerde saklayın (bir parola yöneticisi, bir çıktı) — bir daha gösterilmeyecekler.",
+      "copy": "Kopyala",
+      "downloadTxt": ".txt indir",
+      "iSavedThemSomewhere": "Onları güvenli bir yere kaydettim",
+      "iSavedMyRecovery": "Kurtarma kodlarımı kaydettim",
+      "continue": "Devam",
+      "fileHeading": "kovar kurtarma kodları — her biri bir kez çalışır"
+    },
+    "saveStatus": {
+      "saveFailed": "Kaydedilemedi",
+      "saved": "Kaydedildi",
+      "saving": "Kaydediliyor…",
+      "unsaved": "Kaydedilmedi"
+    },
+    "select": {
+      "find": "Bul…",
+      "filterOptions": "Seçenekleri süz",
+      "noMatches": "Eşleşme yok",
+      "choose": "Seç…"
+    },
+    "statusBadge": {
+      "ok": "Tamam",
+      "failed": "Başarısız",
+      "timedOut": "Zaman aşımı",
+      "skipped": "Atlandı",
+      "scheduled": "Planlandı"
+    },
+    "tagInput": {
+      "removeV": "{v} kaldır",
+      "addToArialabel": "{ariaLabel} öğesine ekle",
+      "add": "+ ekle",
+      "typeAndPressEnter": "Yazın ve Enter’a basın"
+    },
+    "videoPlayer": {
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "timeline": "Zaman çizelgesi",
+      "speedRatelabel": "Hız: {rateLabel}",
+      "soundOn": "Sesi aç",
+      "mute": "Sesi kapat",
+      "fullScreen": "Tam ekran"
+    },
+    "wordmark": {
+      "kovar": "KOVAR"
+    },
+    "markdown": {
+      "linkEmbed": {
+        "youtubeVideo": "YouTube videosu",
+        "sound": "Ses",
+        "pdf": "PDF"
+      },
+      "markdownEditor": {
+        "file": "DOSYA",
+        "piece": "PARÇA",
+        "people": "Kişiler",
+        "insert": "Ekle",
+        "filesAndPieces": "Dosyalar ve parçalar"
+      },
+      "pickMenu": {
+        "move": "↑↓ gezin",
+        "insert": "↵ ekle",
+        "escClose": "esc kapat"
+      },
+      "slashCommands": {
+        "text": "Metin",
+        "headingLevel": "Başlık {level}",
+        "hLevel": "H{level}",
+        "bulletedList": "Madde işaretli liste",
+        "numberedList": "Numaralı liste",
+        "toDoList": "Yapılacaklar listesi",
+        "quote": "Alıntı",
+        "code": "Kod",
+        "divider": "Ayırıcı",
+        "linkAFileOr": "Dosya veya parça bağla",
+        "mentionSomeone": "Birinden bahset"
+      },
+      "crepeText": {
+        "placeholder": "Buraya yazın ya da bloklar için / yazın",
+        "lists": "Listeler",
+        "advanced": "Gelişmiş",
+        "image": "Görsel",
+        "table": "Tablo",
+        "math": "Matematik",
+        "bold": "Kalın",
+        "italic": "İtalik",
+        "strikethrough": "Üstü çizili",
+        "inlineCode": "Satır içi kod",
+        "inlineMath": "Satır içi matematik",
+        "link": "Bağlantı",
+        "upload": "Yükle",
+        "uploadFile": "Dosya yükle",
+        "orPasteLink": "ya da bir bağlantı yapıştırın",
+        "confirm": "Onayla",
+        "caption": "Açıklama yazın",
+        "pasteLink": "Bir bağlantı yapıştırın…",
+        "searchLanguage": "Dil ara",
+        "copy": "Kopyala",
+        "noResult": "Sonuç yok",
+        "edit": "Düzenle",
+        "hide": "Gizle"
+      }
+    },
+    "datePicker": {
+      "noDate": "Tarih yok",
+      "date": "Tarih"
+    },
+    "timeline": {
+      "timeOfDuration": "{time} / {duration}"
+    }
+  },
+  "files": {
+    "properties": {
+      "propertiesInvalidYaml": "Özellikler · geçersiz YAML",
+      "properties": "Özellikler ",
+      "frontmatterItemscount": "· ön bilgi · {count}",
+      "addProperty": " Özellik ekle",
+      "key": "anahtar",
+      "newPropertyName": "Yeni özelliğin adı",
+      "enterToAdd": "Eklemek için Enter",
+      "invalidYamlFix": "{error} — bir metin düzenleyicide düzeltin ya da YZ’ye sorun."
+    },
+    "propertyValue": {
+      "fileOrFolder": "+ dosya veya klasör",
+      "add": "+ ekle"
+    },
+    "markdownFile": {
+      "hint": "Bloklar için <kbd>/</kbd> yazın · bahsetmek ya da sayfa bağlamak için <kbd>@</kbd> · değişiklikler otomatik kaydedilir"
+    }
+  },
+  "helpers": {
+    "inboxView": {
+      "post": "PAYLAŞ",
+      "access": "ERİŞİM",
+      "kind": {
+        "approve": "ONAYLA",
+        "newVersion": "YENİ SÜRÜM",
+        "post": "PAYLAŞ",
+        "mention": "SİZDEN BAHSETTİ",
+        "sentBack": "GERİ GÖNDERİLDİ",
+        "comment": "YORUM",
+        "access": "ERİŞİM İSTİYOR"
+      },
+      "now": "ŞİMDİ",
+      "minutes": "{minutes} DK",
+      "hours": "{hours} SA",
+      "postAt": "PAYLAŞ {time}"
+    },
+    "pieceCard": {
+      "dropped": "BIRAKILDI",
+      "waitsForYou": "SİZİ BEKLİYOR",
+      "inReview": "İNCELEMEDE",
+      "newVersion": "YENİ SÜRÜM",
+      "sentBack": "GERİ GÖNDERİLDİ",
+      "today": "BUGÜN",
+      "tomorrow": "YARIN",
+      "yesterday": "DÜN",
+      "views24h": "{views} İZLENME · 24 SA",
+      "platformLive": "{platform}: yayında",
+      "platformToPost": "{platform}: paylaşılacak",
+      "platformFailed": "{platform}: başarısız"
+    },
+    "pieceStatus": {
+      "dropped": "BIRAKILDI",
+      "itLeftTheBoard": "Panodan ve takvimden çıktı. Sayfaları duruyor.",
+      "putItBack": "GERİ AL",
+      "noStage": "AŞAMA YOK",
+      "itsStageIsGone": "Aşaması artık yok: başka birini seçin.",
+      "approveName": "{name} ONAYLA",
+      "nameReviewStep": "{name} · İNCELEME AŞAMASI",
+      "nameWaitsForYour": "{name} onayınızı bekliyor. Onaylayın ya da neyin değişeceğini yazıp geri gönderin.",
+      "itWaitsForA": "Bir inceleyicinin onayını bekliyor.",
+      "nameNewVersionSince": "{name} · {who} GERİ GÖNDERDİKTEN SONRA YENİ SÜRÜM",
+      "seeWhatChangedThen": "Neyin değiştiğine bakın, sonra onaylayın ya da yeniden geri gönderin.",
+      "writeTheBriefThen": "Özeti yazın, hazır olunca ilerletin.",
+      "beingMadeItComes": "Yapılıyor. Hazır olunca incelemeye geri gelir.",
+      "approvedPostItOn": "Onaylandı. Telefonunuzdan her platformda paylaşın, sonra bağlantıları yapıştırın.",
+      "iPostedIt": "PAYLAŞTIM",
+      "nameLiveOfPostscount": "{name} · {total} PLATFORMDAN {live}",
+      "typeNumbers": "RAKAMLARI GİR",
+      "approved": "ONAYLANDI",
+      "you": "SİZ",
+      "aReviewer": "BİR İNCELEYİCİ",
+      "yourNote": "Notunuz",
+      "theirNote": "{name} notu",
+      "sentBackBy": "{name} · {who} GERİ GÖNDERDİ",
+      "sentBackByAgo": "{name} · {who} GERİ GÖNDERDİ · {ago}",
+      "waitingForNewVersion": "Yeni bir sürüm bekleniyor.",
+      "waitingForNewVersionNote": "Yeni bir sürüm bekleniyor. {whose}: “{note}”",
+      "suggested": "{name} · ÖNERİLEN {when}",
+      "noTimeSet": "{name} · SAAT BELİRLENMEDİ",
+      "stageReview": "{name} · inceleme",
+      "waitsForYou": "SİZİ BEKLİYOR",
+      "inReview": "İNCELEMEDE",
+      "sentBack": "GERİ GÖNDERİLDİ",
+      "newVersion": "YENİ SÜRÜM",
+      "youPost": "PAYLAŞIM SİZDE",
+      "now": "ŞİMDİ",
+      "numbersAreReadAt": "Rakamlar {checkpoints} noktalarında okunur. Siz de yazabilirsiniz."
+    },
+    "pieceTable": {
+      "toApprove": "ONAY BEKLEYEN",
+      "waitsForYou": "SİZİ BEKLİYOR",
+      "inReview": "İNCELEMEDE",
+      "sentBack": "GERİ GÖNDERİLDİ",
+      "approved": "ONAYLANDI"
+    },
+    "pieceViews": {
+      "allPieces": "Tüm parçalar",
+      "toApprove": "Onay bekleyen",
+      "nameChannel": "{name} kanalı",
+      "format": {
+        "video": "Videolar",
+        "image": "Görseller",
+        "carousel": "Karuseller",
+        "audio": "Ses"
+      }
+    },
+    "studio": {
+      "videos": "Videolar",
+      "shortsReelsLongVideos": "Shorts, reels, uzun videolar",
+      "brief": "Özet",
+      "script": "Senaryo",
+      "imagesCarousels": "Görseller ve karuseller",
+      "postsCarouselsThumbnails": "Gönderiler, karuseller, küçük resimler",
+      "carousels": "Karuseller",
+      "slides": "Slaytlar",
+      "audio": "Ses",
+      "podcastsVoiceNotes": "Podcast’ler, sesli notlar",
+      "episodes": "Bölümler",
+      "showNotes": "Bölüm notları",
+      "text": "Metin",
+      "threadsNewslettersArticles": "Diziler, bültenler, makaleler",
+      "draft": "Taslak",
+      "role": {
+        "owner": "Sahip",
+        "producer": "Yapımcı",
+        "reviewer": "İnceleyici",
+        "viewer": "İzleyici",
+        "agent": "Ajan (YZ, Claude Code)"
+      },
+      "platform": {
+        "podcast": "Podcast",
+        "blog": "Blog"
+      },
+      "stageKind": {
+        "idea": "Yeni parçalar burada başlar",
+        "make": "Çalışma",
+        "post": "Paylaşıma hazır",
+        "live": "Paylaşıldı"
+      },
+      "someone": "Biri",
+      "event": {
+        "created": "{who} oluşturdu",
+        "comment": "{who}: {text}",
+        "approved": "{who} {stage} aşamasını onayladı",
+        "sentBack": "{who} {stage} aşamasına geri gönderdi: {text}",
+        "stage": "{who} {stage} aşamasına taşıdı",
+        "number": "{channel} kanalında {number} numarasını aldı",
+        "posted": "{who} paylaştı",
+        "dropped": "{who} bıraktı",
+        "droppedWhy": "{who} bıraktı: {text}",
+        "restored": "{who} geri aldı"
+      },
+      "templates": {
+        "videoBrief": "# {title}\n\n## Fikir\n\n## Kaynaklar\n",
+        "videoScript": "## Kanca\n\n## Gövde\n\n## Kapanış\n",
+        "carouselBrief": "# {title}\n\n## Fikir\n",
+        "audioBrief": "# {title}\n\n## Konuklar\n\n## Konular\n",
+        "draft": "# {title}\n"
+      }
+    },
+    "dates": {
+      "months": {
+        "january": "Ocak",
+        "february": "Şubat",
+        "march": "Mart",
+        "april": "Nisan",
+        "may": "Mayıs",
+        "june": "Haziran",
+        "july": "Temmuz",
+        "august": "Ağustos",
+        "september": "Eylül",
+        "october": "Ekim",
+        "november": "Kasım",
+        "december": "Aralık"
+      },
+      "monthsShort": {
+        "jan": "Oca",
+        "feb": "Şub",
+        "mar": "Mar",
+        "apr": "Nis",
+        "may": "May",
+        "jun": "Haz",
+        "jul": "Tem",
+        "aug": "Ağu",
+        "sep": "Eyl",
+        "oct": "Eki",
+        "nov": "Kas",
+        "dec": "Ara"
+      },
+      "weekdaysShort": {
+        "sun": "Paz",
+        "mon": "Pzt",
+        "tue": "Sal",
+        "wed": "Çar",
+        "thu": "Per",
+        "fri": "Cum",
+        "sat": "Cmt"
+      },
+      "now": "Şimdi",
+      "minutesAgo": "{minutes} dk önce",
+      "hoursAgo": "{hours} sa önce",
+      "yesterday": "Dün",
+      "todayAt": "Bugün {time}",
+      "tomorrowAt": "Yarın {time}"
+    },
+    "libraryView": {
+      "files": {
+        "one": "{number} DOSYA",
+        "other": "{number} DOSYA"
+      },
+      "today": "BUGÜN",
+      "yesterday": "DÜN"
+    },
+    "members": {
+      "never": "Hiç",
+      "now": "Şimdi",
+      "minutesAgo": "{minutes} dk önce",
+      "hoursAgo": "{hours} sa önce",
+      "daysAgo": "{days} gün önce",
+      "none": "Yok"
+    },
+    "upload": {
+      "tooBig": "Bu dosya yükleme sınırından büyük",
+      "failedStatus": "Yükleme başarısız ({status})",
+      "connectionDropped": "Yükleme başarısız: bağlantı koptu"
+    },
+    "invite": {
+      "studioRole": {
+        "owner": "Sahip: stüdyoyu siz yönetirsiniz",
+        "producer": "Yapımcı: parçaları yapar ve ilerletirsiniz",
+        "reviewer": "İnceleyici: onaylar veya geri gönderirsiniz",
+        "viewer": "İzleyici: işi görür ve yorum yaparsınız"
+      },
+      "admin": "Yönetici: kovar’ı ve tüm stüdyoları yönetirsiniz",
+      "member": "Üye: bir sahip sizi stüdyolara ekler",
+      "join": "{name} ekibine katıl",
+      "theTeam": "ekip",
+      "everyChannel": "Bir sahip sınırlayana kadar tüm kanallar",
+      "namesAnd": "{names} ve {last}",
+      "channelsOnly": {
+        "one": "Yalnızca {names} kanalı",
+        "other": "Yalnızca {names} kanalları"
+      }
+    },
+    "studioPlan": {
+      "rangeADay": "Günde {min}–{max}",
+      "aDay": "Günde {n}"
+    },
+    "studioStats": {
+      "checkpoint24": "24 sa",
+      "checkpoint72": "3 gün",
+      "checkpoint168": "7 gün",
+      "hours": "{hours} sa"
+    },
+    "auth": {
+      "cancelled": "İptal edildi ya da geçiş anahtarı isteğinin süresi doldu.",
+      "alreadyHasPasskey": "Bu cihazda Kovar için zaten bir geçiş anahtarı var.",
+      "browser": "Tarayıcı",
+      "browserOnOs": "{os} üzerinde {browser}"
+    }
+  },
+  "home": {
+    "home": {
+      "startAWorkspace": "Bir çalışma alanı başlatın",
+      "lede": "Çalışma alanı, YZ’nin içinde çalıştığı bir <b>klasördür</b>. Onu bir stüdyoya dönüştürün; ekibinizin paylaştığı her şeyi planlayın, üretin ve takip edin."
+    },
+    "newWorkspaceForm": {
+      "workspaceNameFolder": "Çalışma alanı adı (klasör)",
+      "eGPersonal": "ör. kişisel",
+      "createWorkspace": "Çalışma alanı oluştur"
+    }
+  },
+  "hooks": {
+    "useRunJob": {
+      "startingOpeningTheSession": "Başlatılıyor… oturum açılıyor",
+      "stillQueuedAfter30": "30 sn sonra hâlâ sırada: zamanlayıcı çalışıyor mu?"
+    },
+    "useVoiceCall": {
+      "kovarCanTUse": "kovar mikrofonu kullanamıyor. Tarayıcıda izin verin."
+    }
+  },
+  "jobs": {
+    "jobCard": {
+      "cronSchedule": "cron {schedule} · ",
+      "on": "Açık",
+      "off": "Kapalı",
+      "nameEnabled": "{name} etkin",
+      "invalidJobFileError": "Geçersiz görev dosyası: {error}",
+      "nextRuns": "Sonraki çalıştırmalar",
+      "nextRun": "Sonraki çalıştırma",
+      "done": "— tamamlandı",
+      "none": "Yok",
+      "lastRun": "Son çalıştırma",
+      "neverRun": "Hiç çalışmadı",
+      "contextNotify": "Bağlam · bildirim",
+      "wholeWorkspace": "Tüm çalışma alanı",
+      "runningSinceHhmm": "{hhmm} saatinden beri çalışıyor",
+      "watchItRun": " Çalışmasını izle",
+      "retry": "Yeniden dene",
+      "runNow": "Şimdi çalıştır",
+      "deleteName": "{name} silinsin mi?",
+      "theJobFileAnd": "Görev dosyası ve çalıştırma geçmişi silinir. Bu geri alınamaz.",
+      "deleteJob": "Görevi sil",
+      "failedSession": "[Başarısız oturum ↗]",
+      "lastSession": "[Son oturum ↗]",
+      "notify": {
+        "always": "Her zaman bildir",
+        "failure": "Yalnızca başarısızlıkta",
+        "never": "Asla bildirme"
+      },
+      "jobEnabled": "Görev etkinleştirildi",
+      "jobPaused": "Görev duraklatıldı",
+      "deleted": "{name} silindi"
+    },
+    "jobsView": {
+      "jobs": "GÖREVLER",
+      "failedToday": "Bugün başarısız",
+      "jobsJobscount": "Görevler · {count}",
+      "runHistory": "Çalıştırma geçmişi",
+      "newJobInChat": " Sohbette yeni görev",
+      "noJobsYet": "Henüz görev yok",
+      "askInChatE": "Sohbette isteyin, ör. “her sabah 9’da stüdyo rakamlarını güncelle” ya da “her pazartesi stüdyodaki bahsetmelerime yanıt ver”.",
+      "lede": "YZ bunları kendi çalıştırır. Birini oluşturmak ya da değiştirmek için <b>sohbette isteyin</b>."
+    },
+    "runHistory": {
+      "runHistory": "Çalıştırma geçmişi",
+      "job": "Görev",
+      "allJobs": "Tüm görevler",
+      "all": "tümü",
+      "range": "Aralık",
+      "last7Days": "Son 7 gün",
+      "last30Days": "Son 30 gün",
+      "allTime": "Tüm zamanlar",
+      "time": "Zaman",
+      "status": "Durum",
+      "trigger": "Tetikleyici",
+      "duration": "Süre",
+      "summary": "Özet",
+      "actions": "İşlemler",
+      "now": "Şimdi",
+      "working": "Çalışıyor…",
+      "openSession": "[Oturumu aç ↗]",
+      "noRunsInThis": "Bu aralıkta çalıştırma yok."
+    },
+    "helpers": {
+      "days": {
+        "sun": "Pazar günleri",
+        "mon": "Pazartesi günleri",
+        "tue": "Salı günleri",
+        "wed": "Çarşamba günleri",
+        "thu": "Perşembe günleri",
+        "fri": "Cuma günleri",
+        "sat": "Cumartesi günleri"
+      },
+      "onceAt": "Bir kez · {at}",
+      "cron": "cron {schedule}",
+      "everyDay": "Her gün {time}",
+      "weekdays": "Hafta içi {time}",
+      "onDays": "{days} {time}"
+    }
+  },
+  "memory": {
+    "memoryList": {
+      "empty": "Boş",
+      "deleteTitle": "{title} sil",
+      "nothingMatches": "Eşleşen yok.",
+      "nothingYetTheAi": "Henüz bir şey yok. YZ öğrendikçe anı ekler, ya da siz ekleyin.",
+      "add": "Ekle"
+    },
+    "memoryPanel": {
+      "newMemory": "Yeni anı",
+      "memoryTitle": "Hafıza: {title}",
+      "memory": "Hafıza / ",
+      "new": "Yeni",
+      "deleteMemory": "Anıyı sil",
+      "eGCommitMessage": "ör. Commit mesajı üslubu",
+      "titleFileName": "Başlık (dosya adı)",
+      "properties": "Özellikler ",
+      "frontmatter": "· ön bilgi",
+      "type": "tür",
+      "noType": "Tür yok",
+      "about": "konu",
+      "description": "açıklama",
+      "oneLineWhatThis": "Tek satır: bu ne hakkında",
+      "scope": "kapsam",
+      "everyWorkspaceEveryChat": "Her çalışma alanı, her sohbet",
+      "chatsAndJobsIn": "Bu çalışma alanındaki sohbetler ve görevler",
+      "pinned": "sabit",
+      "pinned2": "Sabitlendi",
+      "fullTextInEvery": "Her istemde tam metin",
+      "onlyTheTitleAnd": "İstemde yalnızca başlık ve satır var",
+      "updatedLocalestring": "Güncellendi: {date}",
+      "saveMemory": "Anıyı kaydet",
+      "hint": "Bloklar için <kbd>/</kbd> yazın · birine anlatır gibi yazın: YZ olduğu gibi okur",
+      "keys": "<kbd>⌘↵</kbd> kaydet · <kbd>Esc</kbd> iptal"
+    },
+    "memoryView": {
+      "deleteThisMemory": "Bu anı silinsin mi?",
+      "deleteMemory": "Anıyı sil",
+      "deletedTitle": "“{title}” silindi",
+      "memory": "HAFIZA",
+      "type": "Tür",
+      "all": "Tümü",
+      "labelS": "{label}",
+      "searchMemories": "Hafızada ara…",
+      "searchMemories2": "Hafızada ara",
+      "newMemory": " Yeni anı",
+      "wsKovarMemory": "{ws}/.kovar/memory",
+      "kovarMemory": ".kovar/memory",
+      "deleteBody": "YZ artık <b>{title}</b> bilgisini bilmez. Dosyası <file>{file}</file> silinir.",
+      "lede": "YZ’nin <b>sizin</b> ve <b>nasıl çalıştığınız</b> hakkında bildikleri. Bunu her sohbette ve görevde okur, öğrendiklerini kaydeder — ona “hatırla…” deyin ya da kendiniz yazın."
+    },
+    "promptPreview": {
+      "whatTheAiSees": "YZ’nin gördüğü",
+      "whatTheAiSees2": "YZ’nin gördüğü ",
+      "addedToEveryPrompt": "· {ws} içindeki her isteme eklenir",
+      "loading": "Yükleniyor…"
+    },
+    "helpers": {
+      "rule": "Kural",
+      "anInstructionToFollow": "Uyulacak bir talimat",
+      "preference": "Tercih",
+      "whatYouLike": "Sevdikleriniz",
+      "habit": "Alışkanlık",
+      "howYouUsuallyWork": "Genelde nasıl çalıştığınız",
+      "fact": "Bilgi",
+      "contextWorthKnowing": "Bilinmeye değer bağlam",
+      "everywhere": "Her yerde",
+      "onlyIn": "Yalnızca {ws} içinde"
+    }
+  },
+  "opencode": {
+    "health": {
+      "vVersion": " · v{version}",
+      "checking": "Denetleniyor",
+      "unreachable": "Ulaşılamıyor",
+      "restart": "Yeniden başlat"
+    },
+    "kindSection": {
+      "createdOneN": "{one} “{n}” oluşturuldu",
+      "docs": "[Belgeler ↗]",
+      "kovar": "kovar",
+      "edited": "düzenlendi",
+      "filescountFiles": "+{count} dosya",
+      "inOpencodeJson": "opencode.json içinde",
+      "noLowercaseYet": "Henüz {kind} yok.",
+      "eGReleaseNotes": "ör. release-notes",
+      "eGReviewer": "ör. reviewer",
+      "eGWriteChangelog": "ör. write-changelog",
+      "newOneName": "Yeni {one} adı",
+      "lowercaseLettersDigitsAnd": "Küçük harf, rakam ve tire · oluşturmak için Enter",
+      "newOne": " Yeni {one}"
+    },
+    "library": {
+      "opencode": "OpenCode",
+      "config2": "Yapılandırma",
+      "modelsProvidersMcpServers": "modeller · sağlayıcılar · MCP sunucuları · izinler",
+      "theAiServerS": "YZ sunucusunun ayarları. Kovar kendi MCP sunucusunu ve görev ajanını burada tutar.",
+      "edit": "Düzenle →",
+      "lede": "YZ’nin kurulumu tek klasörde: <b>yapılandırması</b>, <b>ajanları</b>, <b>komutları</b> ve <b>becerileri</b>. Her sohbet ve görev bununla çalışır."
+    },
+    "libraryFile": {
+      "changedOnDisk": "Diskte değişti",
+      "thisFileChangedSince": "Bu dosya siz açtığınızdan beri değişti. O sürüm yüklensin mi? Buradaki düzenlemeleriniz silinir.",
+      "loadLatest": "En yenisini yükle",
+      "deleteSkill": "Beceri silinsin mi?",
+      "deleteFile": "Dosya silinsin mi?",
+      "thisDeletesWhatThe": "Bu, {what} öğesini siler. YZ bir sonraki yeniden başlatmadan sonra onu görmez.",
+      "resetToKovarS": "Kovar’ın sürümüne dönülsün mü?",
+      "resetSkill": "Beceriyi sıfırla",
+      "skillReset": "Beceri sıfırlandı",
+      "resetToKovarS2": "Kovar’ın sürümüne dön",
+      "deleteSkill2": "Beceriyi sil",
+      "resetSkillBody": "“{name}” becerisindeki değişiklikleriniz Kovar ile gelen sürümle değiştirilir.",
+      "theSkillAndFiles": "“{name}” becerisi ve tüm dosyaları",
+      "quotedPath": "“{path}”"
+    },
+    "opencodeBar": {
+      "opencode": "OPENCODE"
+    },
+    "restartBanner": {
+      "savedTheAiServer": "Kaydedildi. YZ sunucusu ajanları, komutları ve becerileri başlarken yükler.",
+      "restartAiServer": "YZ sunucusunu yeniden başlat"
+    },
+    "skillFiles": {
+      "skillFiles": "Beceri dosyaları",
+      "referenceMd": "reference.md",
+      "newFileName": "Yeni dosya adı",
+      "addFile": " Dosya ekle"
+    },
+    "kinds": {
+      "agents": "Ajanlar",
+      "specialisedAssistantsFrontmatterDescript": "Uzmanlaşmış asistanlar. Ön bilgi: description, mode (primary · subagent · all), model, tools, permission. Sayfa, sistem istemidir.",
+      "commands": "Komutlar",
+      "reusablePromptsYouRun": "Sohbette /ad olarak çalıştırdığınız yeniden kullanılabilir istemler. Ön bilgi: description, agent, model. $ARGUMENTS, komuttan sonra yazdığınızla değiştirilir.",
+      "skills": "Beceriler",
+      "knowHowTheAi": "Bir görev açıklamasıyla eşleştiğinde YZ’nin yüklediği bilgi birikimi. Beceri bir klasördür: SKILL.md (name, description) ve atıf yaptığı dosyalar."
+    }
+  },
+  "settings": {
+    "chatAppearance": {
+      "aiChatAppearance": "YZ sohbet görünümü",
+      "thisBrowserOpencodeS": "Bu tarayıcı · opencode’un kendi ayarları",
+      "chatTheme": "Sohbet teması",
+      "default": "varsayılan",
+      "lightDark": "Açık / koyu",
+      "matchKovarSTheme": "Kovar’ın temasına uy",
+      "matchKovarTheme": "Kovar’a uy ({theme})",
+      "chatLightOrDark": "Sohbet açık veya koyu",
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu",
+      "fontSize": "Yazı boyutu",
+      "chatFontSize": "Sohbet yazı boyutu",
+      "nPx": "{n} px",
+      "panels": "Paneller",
+      "sounds": "Sesler",
+      "chatSounds": "Sohbet sesleri",
+      "agentPermissionAndError": "Ajan, izin ve hata sesleri",
+      "more": "Daha fazla",
+      "openTheChatOnce": "Sohbeti bu tarayıcıda bir kez açın (⌘J) — sonra yazı boyutu, panelleri ve sesleri burada görünür.",
+      "changesReloadTheChat": "Değişiklikler sohbeti yeniden yükler. Sohbetin içinde değiştirdikleriniz korunur.",
+      "resetToKovarDefaults": "Kovar varsayılanlarına dön",
+      "chatBackToKovar": "Sohbet Kovar varsayılanlarına döndü · Matrix, Kovar’a uygun",
+      "panel": {
+        "fileTree": "Dosya ağacı",
+        "navigation": "Gezinme",
+        "search": "Arama",
+        "status": "Durum çubuğu",
+        "terminal": "Terminal",
+        "reasoning": "Akıl yürütme özetleri"
+      }
+    },
+    "inviteForm": {
+      "inviteEmailedToValue1": "Davet {email} adresine gönderildi",
+      "admin": "Yönetici",
+      "inviteRole": "Davet rolü",
+      "to": "→",
+      "workspaceTheyJoin": "Katılacağı çalışma alanı",
+      "as": "rolüyle",
+      "theirRoleInThe": "Stüdyodaki rolü",
+      "email": "E-posta",
+      "theInviteIsEmailed": "Davet ona e-postayla gönderilir.",
+      "setUpSettingsMail": "E-postayla göndermek için Ayarlar › E-posta’yı kurun ya da bağlantıyı paylaşın.",
+      "doguYourdomainCom": "dogu@alanadiniz.com",
+      "greetsThemAndFills": "Onu selamlar ve adını doldurur",
+      "dogu": "Dogu",
+      "aNoteInThe": "E-postaya bir not (isteğe bağlı)",
+      "sendInvite": "Daveti gönder",
+      "createInviteLink": "Davet bağlantısı oluştur"
+    },
+    "inviteLink": {
+      "emailedToEmailYou": "{email} adresine gönderildi. Bu bağlantıyı da paylaşabilirsiniz ({until} tarihine kadar):",
+      "theEmailDidnT": "E-posta gitmedi: {sendError}",
+      "shareThisLinkIt": "Bu bağlantıyı paylaşın (bir kez çalışır, {until} tarihine kadar):",
+      "copyLink": "Bağlantıyı kopyala",
+      "done": "Tamam"
+    },
+    "mailSection": {
+      "sending": "Gönderim",
+      "ready": "Hazır",
+      "notSetUp": "Kurulmadı",
+      "emails": "E-postalar",
+      "whatKovarSends": "kovar’ın gönderdikleri",
+      "yourWords": "Sizin sözleriniz",
+      "kovarSWords": "kovar’ın sözleri",
+      "edit": "[Düzenle]"
+    },
+    "mailTemplatePanel": {
+      "templateSaved": "Şablon kaydedildi",
+      "useKovarSWords": "kovar’ın sözlerine dönülsün mü?",
+      "yourVersionOfThis": "Bu e-postanın sizin sürümünüz kovar’ın orijinaliyle değiştirilir.",
+      "useKovarSWords2": "kovar’ın sözlerini kullan",
+      "emailLabel": "E-posta: {label}",
+      "mailLabel": "E-posta / {label}",
+      "subject": "Konu",
+      "body": "Gövde",
+      "aBlankLineStarts": "Boş bir satır yeni paragraf başlatır. Tek başına bir satırdaki {{link}} bir düğmeye dönüşür.",
+      "placeholders": "Yer tutucular",
+      "previewSampleValues": "Önizleme · örnek değerler",
+      "subject2": "Konu:",
+      "labelPreview": "{label} önizlemesi"
+    },
+    "opencodeConfig": {
+      "notSavedErr": "Kaydedilmedi — {err}",
+      "opencodeJsonSavedRestart": "opencode.json kaydedildi — uygulamak için YZ sunucusunu yeniden başlatın",
+      "configChangedOnDisk": "Yapılandırma diskte değişti",
+      "someoneOrOpencodeAt": "Biri (ya da açılışta opencode) siz açtığınızdan beri opencode.json’ı değiştirdi. O sürüm yüklensin mi? Buradaki düzenlemeleriniz silinir.",
+      "loadLatest": "En yenisini yükle",
+      "saveAndRestart": "Kaydedip yeniden başlatılsın mı?",
+      "youHaveUnsavedChanges": "Kaydedilmemiş değişiklikleriniz var. YZ sunucusu onlarla başlasın diye önce kaydedin.",
+      "saveAndRestart2": "Kaydet ve yeniden başlat",
+      "aiServerConfig": "YZ sunucusu yapılandırması",
+      "aiServerOpencodeJson": "YZ sunucusu · opencode.json",
+      "vVersion": " · v{version}",
+      "checking": "Denetleniyor",
+      "unreachable": "Ulaşılamıyor",
+      "modelsProvidersMcpServers": "Modeller, sağlayıcılar, MCP sunucuları, eklentiler, ajanlar ve izinler. ",
+      "docs": "[Belgeler ↗]",
+      "notCreatedYet": " · henüz oluşturulmadı",
+      "revert": "Geri al",
+      "save": "Kaydet ",
+      "restartAiServer": "YZ sunucusunu yeniden başlat",
+      "jsonErrorInvalid": "JSON hatası · {invalid}",
+      "kovarEntries": "Kovar, YZ sunucusu her başladığında kendi <mono>kovar-jobs</mono> MCP sunucusunu ve <mono>job</mono> ajanını ekler; bu girdileri koruyun. Kaydetmek çalışan sunucuyu değiştirmez — Yeniden başlat uygular."
+    },
+    "orgCard": {
+      "organizationSaved": "Kuruluş kaydedildi",
+      "organization": "Kuruluş",
+      "whoYourEmailsCome": "E-postalarınız kimden gelir",
+      "invitesSayJoinThe": "Davetlerde “Kovar’da … ekibine katılın” yazar. Ad yoksa stüdyonunki kullanılır.",
+      "namePlaceholder": "ör. Acme Studio",
+      "organizationName": "Kuruluş adı"
+    },
+    "passkeyRow": {
+      "addedAgo": "eklendi {ago} · ",
+      "usedAgo": "kullanıldı {ago}",
+      "neverUsed": "hiç kullanılmadı",
+      "remove": "[Kaldır]"
+    },
+    "pendingInvites": {
+      "sentAgainToValue1": "{email} adresine yeniden gönderildi",
+      "revokeTheInviteFor": "{who} için davet iptal edilsin mi?",
+      "itsLinkStopsWorking": "Bağlantısı çalışmayı bırakır.",
+      "revoke": "İptal et",
+      "waitingToJoin": "Katılmayı bekliyor",
+      "untilDay": " · {day} tarihine kadar",
+      "emailedDay": "{day} gönderildi",
+      "linkOnly": "yalnızca bağlantı",
+      "sendAgain": "Yeniden gönder",
+      "newLink": "Yeni bağlantı",
+      "revoke2": "[İptal et]",
+      "someoneLinkOnly": "Biri (yalnızca bağlantı)",
+      "admin": "Yönetici",
+      "member": "üye"
+    },
+    "securityPanel": {
+      "newRecoveryCodes": "Yeni kurtarma kodları",
+      "shownOnce": "Bir kez gösterilir",
+      "security": "Güvenlik",
+      "passkeysSessionsRecovery": "Geçiş anahtarları · oturumlar · kurtarma",
+      "passkeys": "Geçiş anahtarları",
+      "removeName": "“{name}” kaldırılsın mı?",
+      "thatDeviceWillNo": "O cihaz artık Kovar’a giriş yapamaz.",
+      "removePasskey": "Geçiş anahtarını kaldır",
+      "nameEGIphone": "Ad, ör. iPhone ya da YubiKey",
+      "newPasskeyName": "Yeni geçiş anahtarının adı",
+      "addPasskey": "Geçiş anahtarı ekle",
+      "addOnePerDevice": "Biri kaybolunca dışarıda kalmamak için her cihaza bir tane (ya da bir güvenlik anahtarı) ekleyin.",
+      "signedInBrowsers": "Oturum açık tarayıcılar",
+      "signOutEverywhereElse": "Diğer her yerde oturumu kapat",
+      "leftLeft": " ({left} kaldı)",
+      "signOut": "Oturumu kapat",
+      "passkeyRemoved": "Geçiş anahtarı kaldırıldı",
+      "passkeyAdded": "Geçiş anahtarı eklendi",
+      "otherBrowsersSignedOut": "Diğer tarayıcıların oturumu kapatıldı",
+      "signedOut": "Oturum kapatıldı"
+    },
+    "sessionRow": {
+      "thisDevice": "bu cihaz",
+      "ipActiveAgo": "{ip} · etkin {ago}",
+      "signOut": "[Oturumu kapat]"
+    },
+    "settingsView": {
+      "general": "Genel",
+      "howKovarLooksIn": "Kovar’ın bu tarayıcıdaki görünümü.",
+      "team": "Ekip",
+      "whoIsInThe": "Ekipte kim var, rolleri ve davetler.",
+      "mail": "E-posta",
+      "howKovarSendsEmail": "kovar’ın nasıl e-posta gönderdiği ve hangi e-postaları gönderdiği.",
+      "security": "Güvenlik",
+      "yourPasskeysRecoveryCodes": "Geçiş anahtarlarınız, kurtarma kodlarınız ve oturum açık cihazlarınız.",
+      "howTheAiIs": "YZ’nin nasıl kurulduğu: sunucu yapılandırması, ajanları, komutları ve becerileri.",
+      "settings": "AYARLAR",
+      "aiServer": "YZ sunucusu",
+      "opencodeJsonAgentsCommands": "opencode.json · ajanlar · komutlar · beceriler",
+      "theConfigEveryChat": "Her sohbetin ve görevin kullandığı yapılandırma ile YZ’nin ajanları, komutları ve becerileri OpenCode sayfasındadır.",
+      "openOpencode": "OpenCode’u aç →",
+      "appearance": "Görünüm",
+      "thisBrowser": "Bu tarayıcı",
+      "followTheSystemOr": "Sistemi izleyin ya da birini seçin.",
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
+    },
+    "smtpForm": {
+      "emailSettingsSaved": "E-posta ayarları kaydedildi",
+      "testSentToSentto": "Test {sentTo} adresine gönderildi",
+      "smtpServer": "SMTP sunucusu",
+      "port": "Port",
+      "n465Or2465Encrypted": "465 veya 2465: şifreli",
+      "username": "Kullanıcı adı",
+      "password": "Parola",
+      "savedAndKeptSealed": "Kaydedildi ve mühürlendi: bir daha asla gösterilmez.",
+      "saved": "•••••••• kaydedildi",
+      "change": "[Değiştir]",
+      "newPassword": "Yeni parola",
+      "sendFrom": "Gönderen adres",
+      "kovarYourdomainCom": "kovar@alanadiniz.com",
+      "senderName": "Gönderen adı",
+      "sendATestTo": "Test gönder…",
+      "sendATestEmail": "Test e-postası gönderilecek adres",
+      "sendTest": "Test gönder",
+      "serverHelp": "E-posta sağlayıcınızın SMTP sunucusu",
+      "serverPlaceholder": "smtp.example.com",
+      "usernameHelp": "Sağlayıcınızın SMTP ayarlarıyla verdiği kullanıcı adı",
+      "passwordHelp": "Sağlayıcınızın SMTP parolası ya da e-posta göndermeye yetkili bir API anahtarı. Mühürlü saklanır, bir daha gösterilmez.",
+      "fromHelp": "Sağlayıcınızın gönderim yapmanıza izin verdiği bir alan adındaki adres"
+    },
+    "usersPanel": {
+      "admin": "Yönetici",
+      "viewer": "İzleyici",
+      "removeName": "{name} kaldırılsın mı?",
+      "theyWillLoseAccess": "Erişimini kaybeder ve tüm oturumları sona erer.",
+      "userRemoved": "Kullanıcı kaldırıldı",
+      "failedToRemoveUser": "Kullanıcı kaldırılamadı",
+      "nameIsNowRole": "{name} artık {role}",
+      "failedToChangeRole": "Rol değiştirilemedi",
+      "you": " (siz)",
+      "owner": "Sahip",
+      "roleForName": "{name} rolü",
+      "team": "Ekip",
+      "value1Members": "{count} üye",
+      "members": "Üyeler",
+      "inviteSomeone": "Birini davet et"
+    },
+    "languageCard": {
+      "language": "Dil",
+      "followTheBrowser": "Tarayıcıyı izleyin ya da birini seçin. Sayfa yeni dilde yeniden yüklenir.",
+      "browser": "Tarayıcı ({language})"
+    }
+  },
+  "shell": {
+    "accountMenu": {
+      "accountLabel": "Hesap — {label}",
+      "signOut": "Oturumu kapat",
+      "me": "Ben",
+      "theme": {
+        "system": "sistem",
+        "light": "açık",
+        "dark": "koyu"
+      }
+    },
+    "chatDock": {
+      "aiChat": "YZ sohbeti",
+      "aiWs": "YZ · {ws}",
+      "whatMainIsShowing": "Ana görünümün gösterdiği",
+      "contextLabel": "Bağlam: {label}",
+      "removeContext": "Bağlamı kaldır",
+      "exitFullScreenChat": "Tam ekran sohbetten çık (Esc)",
+      "fullScreenChatJ": "Tam ekran sohbet (⌘⇧J)",
+      "popOutChat": "Sohbeti ayrı aç",
+      "collapseChatJ": "Sohbeti daralt (⌘J)",
+      "aiChatName": "YZ sohbeti – {name}",
+      "connected": "Bağlı",
+      "connecting": "Bağlanıyor…",
+      "escToReturn": "Dönmek için Esc",
+      "dragDividerDoubleClick": "Ayırıcıyı sürükleyin · %45’e dönmek için çift tıklayın",
+      "aiChatCollapsed": "YZ sohbeti (daraltılmış)",
+      "openAiChatJ": "YZ sohbetini aç (⌘J)",
+      "aiServerConnected": "YZ sunucusu bağlı",
+      "aiServerConnecting": "YZ sunucusuna bağlanılıyor"
+    },
+    "commandPalette": {
+      "askAiQuery": "YZ’ye sor: “{query}”…",
+      "askAi": "YZ’ye sor…",
+      "newPiece": "Yeni parça…",
+      "scheduleAnAiJob": "YZ görevi planla…",
+      "toggleSplitChat": "Yan sohbeti aç/kapat",
+      "commandPalette": "Komut paleti",
+      "searchOrCommand": "Ara veya komut",
+      "searchPiecesPagesJobs": "Parça, sayfa, görev ara… ya da komut yazın",
+      "esc": "Esc",
+      "move": "↑↓ gezin",
+      "open": "↵ aç",
+      "openBeside": "⌥↵ yanında aç",
+      "askAi2": "⌘↵ YZ’ye sor",
+      "library": "Kütüphane",
+      "pages": "Sayfalar",
+      "commands": "Komutlar"
+    },
+    "dockDivider": {
+      "resizeChatPanel": "Sohbet panelini yeniden boyutlandır"
+    },
+    "layout": {
+      "mainView": "Ana görünüm",
+      "closeSplit": "[Bölmeyi kapat]"
+    },
+    "notifications": {
+      "aiRuns": "YZ çalıştırmaları",
+      "noRunsYet": "Henüz çalıştırma yok.",
+      "allRuns": "[Tüm çalıştırmalar ↗]",
+      "notifications": "Bildirimler",
+      "notificationsUnread": "Bildirimler, {unread} okunmamış"
+    },
+    "paneDivider": {
+      "resizePanes": "Bölmeleri yeniden boyutlandır"
+    },
+    "paneHeader": {
+      "selected": "Seçili"
+    },
+    "paneRouter": {
+      "nothingToShowHere": "Burada gösterilecek bir şey yok."
+    },
+    "sidebar": {
+      "workspaceNavigation": "Çalışma alanı gezintisi",
+      "workspace": "ÇALIŞMA ALANI",
+      "inbox": "Gelen kutusu",
+      "dashboard": "Pano",
+      "calendar": "Takvim",
+      "sprints": "Sprintler",
+      "library": "Kütüphane",
+      "startAStudio": "Stüdyo başlat",
+      "views": "Görünümler",
+      "views2": "GÖRÜNÜMLER",
+      "chat": "Sohbet",
+      "runs": "Çalıştırmalar",
+      "skillsAgents": "Beceriler ve ajanlar",
+      "channels": "Kanallar",
+      "formats": "Biçimler",
+      "studioChannels": {
+        "one": "STÜDYO · {count} KANAL",
+        "other": "STÜDYO · {count} KANAL"
+      },
+      "failed": "{failed} başarısız"
+    },
+    "splitPane": {
+      "makeThisTheMain": "Bunu ana görünüm yap",
+      "closePane": "Bölmeyi kapat",
+      "splitPane": "Bölünmüş bölme: {title}",
+      "view": "görünüm"
+    },
+    "tabBar": {
+      "mainSections": "Ana bölümler",
+      "calendar": "Takvim",
+      "chat": "Sohbet",
+      "moreSectionsAndFiles": "Diğer bölümler ve dosyalar",
+      "more": "Daha fazla"
+    },
+    "topBar": {
+      "widenTheSidebar": "Kenar çubuğunu genişlet (⌘\\)",
+      "collapseTheSidebar": "Kenar çubuğunu daralt (⌘\\)",
+      "searchPiecesFilesPages": "Parça, dosya, sayfa ara… ya da komut yazın",
+      "searchOrRunA": "Ara veya komut çalıştır (⌘K)",
+      "runningRunning": "{running} çalışıyor",
+      "idle": "Boşta",
+      "nextNextlabel": "sonraki {nextLabel}",
+      "aiStatusClose": "YZ durumu — sohbeti kapat",
+      "aiStatusOpen": "YZ durumu — sohbeti aç"
+    },
+    "workspaceSwitcher": {
+      "wsSwitchWorkspace": "{ws}: çalışma alanını değiştir",
+      "workspaces": "Çalışma alanları",
+      "workspaceName": "çalışma alanı adı",
+      "newWorkspaceName": "Yeni çalışma alanı adı",
+      "create": "Oluştur",
+      "newWorkspace": "Yeni çalışma alanı…"
+    },
+    "helpers": {
+      "opencode": "OpenCode",
+      "studio": {
+        "inbox": "Gelen kutusu",
+        "dashboard": "Pano",
+        "settings": "Stüdyo ayarları",
+        "library": "Kütüphane",
+        "calendar": "Paylaşım takvimi",
+        "sprints": "Sprintler"
+      }
+    }
+  },
+  "studio": {
+    "agentCard": {
+      "can": "YAPABİLİR",
+      "never": "ASLA",
+      "access": "ERİŞİM"
+    },
+    "agentsSettings": {
+      "aNewTokenFor": "{name} için yeni belirteç?",
+      "theOldTokenStops": "Eski belirteç hemen çalışmayı bırakır: yeni komutu o bilgisayara yapıştırın.",
+      "makeANewToken": "Yeni belirteç oluştur",
+      "revokeTheKeyOf": "{keyName} anahtarı iptal edilsin mi?",
+      "itStopsWorkingAt": "Hemen çalışmayı bırakır. Parçaları, sayfaları ve yorumları kalır.",
+      "revoke": "İptal et",
+      "builtInOpencodeAi": "YERLEŞİK · OPENCODE · @AI",
+      "findAndReadPieces": "Parçaları bulup okumak, fikir ve özet taslağı yazmak, yorum yapmak, rakamları ve takvimi okumak",
+      "approveMoveAPiece": "Onaylamak, bir parçayı inceleme aşamasından geçirmek, herhangi bir yerde paylaşmak",
+      "allChannels": "Tüm kanallar",
+      "openChat": "SOHBETİ AÇ",
+      "activity": "ETKİNLİK →",
+      "readAndWritePages": "Sayfa okuyup yazmak, bir parçayı Üretim’e taşıyıp incelemeye geri göndermek, tek kullanımlık bağlantıyla video yüklemek, yorum yapmak",
+      "approveAReviewStep": "Bir inceleme aşamasını onaylamak, ayarları değiştirmek, herhangi bir yerde paylaşmak",
+      "newToken": "YENİ BELİRTEÇ",
+      "revoke2": "İPTAL ET",
+      "uppercaseAgentMaker": "{name} · AJAN · YAPICI",
+      "newToken2": "Yeni belirteç",
+      "iCopiedIt": "KOPYALADIM",
+      "copyItNowIt": "Şimdi kopyalayın: yalnızca bir kez gösterilir.",
+      "theOldTokenFor": " Bu ajanın eski belirteci zaten çalışmayı bıraktı.",
+      "copy": "KOPYALA",
+      "whereItRuns": "Nerede çalışıyor",
+      "handle": "Kullanıcı adı",
+      "howItSignsAnd": "Nasıl imzalar ve nasıl anılır",
+      "makeAKey": "Anahtar oluştur",
+      "mcpOverHttps": "HTTPS ÜZERİNDEN MCP · @{handle}",
+      "defaultName": "Claude Code · Mac",
+      "used": "KULLANILDI {ago}",
+      "notUsedYet": "HENÜZ KULLANILMADI",
+      "kovarAiChat": "Kovar YZ · sohbet",
+      "on": "AÇIK",
+      "assistant": "Ajan · Asistan",
+      "maker": "Ajan · Yapıcı",
+      "runIt": "Bunu o bilgisayarda bir terminalde, kovar klasörünüzün yoluyla çalıştırın: Claude Code’a stüdyo araçlarını verir ve yalnızca Ajan · Yapıcı rolünün izin verdiklerini yapabilir. Cloudflare Access arkasındaysanız <code>--env CF_ACCESS_CLIENT_ID=… --env CF_ACCESS_CLIENT_SECRET=…</code> da ekleyin (bir hizmet belirteci)."
+    },
+    "calendarAgenda": {
+      "freeFree": " · {free} boş",
+      "nothingPlanned": "Planlanan bir şey yok"
+    },
+    "calendarView": {
+      "calendar": "TAKVİM",
+      "postingCalendar": "Paylaşım takvimi",
+      "giveAPieceIts": "Bir parçaya sayfasında saat verin (Paylaşım zamanı). Saatler öneridir: paylaşım sizde kalır.",
+      "oneRowPerChannel": "Her kanal için bir satır. Her gün hedefini boşluklar olarak gösterir; saat vermek için hazır bir parçayı boş bir boşluğa sürükleyin. Paylaşım sizde kalır.",
+      "previousWeek": "Önceki hafta",
+      "previousMonth": "Önceki ay",
+      "backToToday": "Bugüne dön",
+      "nextWeek": "Sonraki hafta",
+      "nextMonth": "Sonraki ay",
+      "month": "AY",
+      "week": "HAFTA",
+      "freeSlot": "BOŞ YER",
+      "more": " daha",
+      "readyNoTimeYet": "Hazır, henüz saat yok",
+      "readyNoTimeYet2": "HAZIR · SAAT YOK · {count}",
+      "piecesReadyToPost": "Saati olmayan, paylaşıma hazır parçalar burada görünür.",
+      "timesAreSuggestionsWritten": "Saatler parçaya yazılan önerilerdir: yine de elle paylaşırsınız."
+    },
+    "channelEditor": {
+      "removeTheChannelName": "“{name}” kanalı kaldırılsın mı?",
+      "itsPiecesStayWithout": "Parçaları kanalsız kalır. Sıra numaraları unutulur.",
+      "removeChannel": "Kanalı kaldır",
+      "addChannel": "Kanal ekle"
+    },
+    "channelForm": {
+      "englishArabicMain": "İngilizce, Arapça, Ana…",
+      "writing": "Yazı",
+      "writingDirection": "Yazı yönü",
+      "leftToRight": "Soldan sağa",
+      "rightToLeft": "Sağdan sola",
+      "whatItSAbout": "Konusu · zorunlu",
+      "theTopicTheAngle": "Konu, bakış açısı, onu farklı kılan şey. YZ bir şey önermeden önce bunu okur.",
+      "realCrimeCasesNobody": "Kimsenin hatırlamadığı gerçek suç vakaları, bir dakikadan kısa sürede, kanıtlar ekranda.",
+      "forWhom": "Kimin için",
+      "curious1834True": "Meraklı 18–34 yaş, gerçek suç hayranları",
+      "language": "Dil",
+      "english": "İngilizce",
+      "voice": "Ses tonu",
+      "toneAndStyleWords": "Ton ve üslup; kullanılacak ya da kaçınılacak kelimeler.",
+      "calmFactualNoGore": "Sakin, olgusal, kan yok",
+      "pillars": "Temel konular",
+      "addPillar": "Temel konu ekle",
+      "coldCasesHeists": "Çözülmemiş davalar, soygunlar…",
+      "theFewThemesIt": "Sürekli döndüğü birkaç tema. İsteğe bağlı, en fazla 8.",
+      "platforms": "Platformlar",
+      "addPlatform": "Platform ekle",
+      "youtubeTiktok": "youtube, tiktok…",
+      "whereItsPiecesAre": "Parçalarının paylaşıldığı yerler. Kendiniz paylaşır, sonra bağlantıları yapıştırırsınız.",
+      "piecesADay": "Günlük parça",
+      "atLeast": "En az",
+      "min": "en az",
+      "to": "ile",
+      "atMost": "En fazla",
+      "max": "en çok",
+      "aGoalOptional": "Bir hedef, isteğe bağlı.",
+      "runningNumber": "Sıra numarası",
+      "nextPiecePreview": "Sonraki parça: {preview}",
+      "optionalWriteNWhere": "İsteğe bağlı. Numaranın geleceği yere {n} yazın, ör. DAVA #{n}.",
+      "caseN": "DAVA #{n}"
+    },
+    "channelPace": {
+      "namePostsPerDay": "{name}: günlük gönderi",
+      "noDailyGoal": "Günlük hedef yok",
+      "postedThisWeekGoal": "bu hafta paylaşıldı · hedef {goal}",
+      "postedThisWeek": "bu hafta paylaşıldı",
+      "postsPerDayLast": "Günlük gönderi, son 14 gün",
+      "daylabelCPosted": "{dayLabel}: {c} paylaşıldı"
+    },
+    "channelsSettings": {
+      "aChannelIsOne": "Kanal; tek bir dilde, bir ya da daha fazla platformda paylaşılan tek bir kitledir. Konusu, kime hitap ettiği ve ses tonu YZ’nin dayanağıdır.",
+      "addAChannel": " Kanal ekle"
+    },
+    "connectionsSettings": {
+      "readOnly": "SALT OKUNUR",
+      "kovarReads": "KOVAR OKUR",
+      "videoStatsViewsLikes": "Her gönderinin video istatistikleri (izlenme, beğeni, takip), yayına girdikten bir ve iki gün sonra.",
+      "kovarNeverUses": "KOVAR ASLA KULLANMAZ",
+      "when": "NE ZAMAN",
+      "accountsPerChannel": "Kanal başına hesaplar",
+      "platform": "PLATFORM",
+      "howAPostIs": "GÖNDERİ NASIL BULUNUR",
+      "status": "DURUM",
+      "byTheLinkPasted": "“Paylaştım”a yapıştırılan bağlantıyla",
+      "reading": "OKUNUYOR",
+      "aPostIsMatched": "Gönderi, “Paylaştım”a yapıştırdığınız bağlantıyla eşleşir: başka hesap erişimi gerekmez.",
+      "s3VideosImages": "S3 · videolar ve görseller",
+      "connected": "BAĞLI",
+      "notSet": "AYARLANMADI",
+      "bucketValue1PrivateUploads": "{bucket} kovası, özel. Yüklemeler kovar’ın verdiği tek kullanımlık bağlantılarla doğrudan oraya gider.",
+      "filesAreKeptOn": "Dosyalar bu sunucuda tutulur. S3’te tutmak için KOVAR_S3_BUCKET’ı ayarlayın.",
+      "linksToPlayLast": "OYNATMA BAĞLANTILARI 12 SAATE KADAR GEÇERLİ",
+      "agentsClaudeCodeAnd": "Ajanlar · Claude Code ve diğerleri",
+      "noneYet": "HENÜZ YOK",
+      "workThroughKovarS": "Kendi anahtarlarıyla kovar’ın MCP’si üzerinden, kendi rolleri olan üyeler olarak çalışırlar.",
+      "lastCallUppercase": "SON ÇAĞRI {when}",
+      "noCallYet": "HENÜZ ÇAĞRI YOK",
+      "keys": {
+        "one": "{count} ANAHTAR",
+        "other": "{count} ANAHTAR"
+      },
+      "numbersGlyph": "123",
+      "realNumbers": "Gerçek rakamlar · ajanlar okur",
+      "readByAnAgent": "KOVAR’IN YAPAY ZEKÂSI YA DA BİR AJAN, KULLANABİLDİĞİ HERHANGİ BİR ANALİZ ARACIYLA OKUR · ONDAN “STÜDYO RAKAMLARINI GÜNCELLE” DEMESİNİ İSTEYİN",
+      "anyToolSPublish": "Herhangi bir aracın yayınlama, taslak, yanıt ya da yükleme işlemleri: kovar üzerinden hiçbir şey paylaşılamaz.",
+      "eachPostAtCheckpoints": "Her gönderi, bağlantısını yapıştırmanızdan {checkpoints} sonra. Elle yazılan bir rakam korunur ve sizin olarak işaretlenir."
+    },
+    "dashboardView": {
+      "dashboard": "PANO",
+      "dashboard2": "Pano",
+      "dashboards": "Panolar",
+      "growth": "BÜYÜME",
+      "timeRange": "Zaman aralığı",
+      "lastRDays": "Son {r} gün",
+      "postedToday": "BUGÜN PAYLAŞILAN",
+      "noDailyGoalSet": "GÜNLÜK HEDEF YOK",
+      "toApprove": "ONAY BEKLEYEN",
+      "nothingWaits": "BEKLEYEN YOK",
+      "views24HAvg": "İZLENME · 24 SA ORT.",
+      "last10Pieces": "SON 10 PARÇA",
+      "followsRangeDays": "TAKİP · {range} GÜN",
+      "nameViewsAt24": "{name} · güne göre 24 saatlik izlenme",
+      "topPiecesViewsAt": "En iyi parçalar · 24 saatte izlenme",
+      "noViewsYetThey": "Henüz izlenme yok: gönderi yayına girdikten bir gün sonra gelir.",
+      "bySeriesPiecesLive": "Seriye göre · yayındaki parçalar, ortalama izlenme",
+      "noSeriesHasViews": "Henüz hiçbir serinin izlenmesi yok.",
+      "reviewStep": "İNCELEME AŞAMASI",
+      "sprint": "SPRINT · ",
+      "leftDaysLeft": "{left} GÜN KALDI",
+      "startsStarts": "BAŞLANGIÇ {starts}",
+      "localestringOfLocalestring2Uppercase": "{target} {label} İÇİNDE {value}",
+      "goalBy": "HEDEF {goal} · {when} TARİHİNE KADAR",
+      "lastDays": "SON {range} GÜN",
+      "numbersAreReadBy": "Rakamlar, her parçaya yazılanlar ya da bir ajanın bir analiz aracıyla {checkpoints} noktalarında okuduklarıdır. kovar platformları kendisi asla okumaz."
+    },
+    "fileAside": {
+      "deleteName": "“{name}” silinsin mi?",
+      "itIsDeletedFor": "Herkes için silinir ve onu gösteren sayfalar onu kaybeder. Bu geri alınamaz.",
+      "deleteFile": "Dosyayı sil",
+      "fileName": "Dosya: {name}",
+      "doc": "BELGE",
+      "file": "DOSYA",
+      "uploadedBy": "YÜKLEYEN",
+      "when": "NE ZAMAN",
+      "size": "BOYUT",
+      "usedIn": "KULLANILDIĞI YER",
+      "noPiece": "Parça yok",
+      "folder": "KLASÖR",
+      "noFolder": "Klasör yok",
+      "stored": "DEPOLAMA",
+      "inTheStudioBucket": "Stüdyo kovasında",
+      "onThisServer": "Bu sunucuda",
+      "download": "İNDİR",
+      "addToAPiece": "Bir parçaya ekle",
+      "onAPiece": "BİR PARÇADA",
+      "addToPiece": "PARÇAYA EKLE",
+      "moveToAFolder": "Bir klasöre taşı",
+      "move": "TAŞI",
+      "delete": "SİL…"
+    },
+    "inboxDetail": {
+      "aPiece": "Bir parça",
+      "noCutYet": "HENÜZ KURGU YOK",
+      "whatUppercaseSaid": "{name} NE DEDİ",
+      "whatItSays": "NE DİYOR",
+      "sendBack": "GERİ GÖNDER…",
+      "setTheirChannels": "KANALLARINI AYARLA →",
+      "postIt": "PAYLAŞ →",
+      "openPiece": "PARÇAYI AÇ →",
+      "readItMarkIt": "Okudunuz mu? Tamam olarak işaretleyin, Tamamlanan sekmesine geçer.",
+      "doneWithItIt": "İşiniz bitti mi? Karar verdiğiniz an “Sizi bekliyor”dan çıkar; elle temizlenecek bir şey yok."
+    },
+    "inboxView": {
+      "inbox": "GELEN KUTUSU",
+      "inbox2": "Gelen kutusu",
+      "filter": "Süz",
+      "needsYouWaitingcount": "SİZİ BEKLİYOR · {count}",
+      "all": "TÜMÜ",
+      "nothingNeedsYou": "Sizi bekleyen bir şey yok",
+      "noScriptToApprove": "Onaylanacak senaryo yok, paylaşılacak bir şey yok, sizi bekleyen kimse yok. Sıradaki burada görünür.",
+      "nothingClearedInThe": "Son 30 günde tamamlanan bir şey yok.",
+      "selected": "Seçili",
+      "allCaughtUp": "Her şey tamam.",
+      "piecesStillMovingMaking": " Hâlâ ilerleyen parçalar: {making} yapılıyor."
+    },
+    "libraryFilters": {
+      "all": "TÜMÜ",
+      "video": "VİDEO",
+      "image": "GÖRSEL",
+      "audio": "SES",
+      "docs": "BELGELER",
+      "name": "AD",
+      "kind": "Tür",
+      "uploadedBy": "Yükleyen",
+      "byUppercase": "YÜKLEYEN · {name}",
+      "anyone": "Herkes",
+      "onAPiece": "Bir parçada",
+      "onAPieceOr": "Parçada ya da değil",
+      "onNoPiece": "Hiçbir parçada değil",
+      "order": "Sıra",
+      "newestFirst": "Önce en yeni",
+      "oldestFirst": "Önce en eski",
+      "byName": "Ada göre",
+      "biggestFirst": "Önce en büyük",
+      "piece": {
+        "any": "PARÇADA",
+        "yes": "BİR PARÇADA",
+        "no": "PARÇADA DEĞİL"
+      },
+      "sort": {
+        "newest": "EN YENİ",
+        "oldest": "EN ESKİ",
+        "size": "EN BÜYÜK"
+      }
+    },
+    "libraryGrid": {
+      "more": " daha…"
+    },
+    "libraryView": {
+      "noLibrary": "Kütüphane yok",
+      "allFiles": "Tüm dosyalar",
+      "onPieces": "Parçalarda",
+      "library": "KÜTÜPHANE",
+      "searchFiles": "Dosya ara",
+      "folder": "+ KLASÖR",
+      "upload": " YÜKLE",
+      "folders": "Klasörler",
+      "removeTheFolderName": "{name} klasörünü kaldır",
+      "folderName": "Klasör adı",
+      "dropFilesHereOr": "Dosyaları buraya bırakın ya da yükleyin",
+      "noFilesHere": "Burada dosya yok",
+      "logosStickersFontsMusic": "Logolar, çıkartmalar, yazı tipleri, müzik, ses örnekleri, ham görüntüler. ",
+      "videosGoStraightTo": "Videolar doğrudan stüdyo kovasına gider; bu sunucuda hiçbir şey tutulmaz.",
+      "theyAreKeptOn": "Bir stüdyo kovası kurulana kadar bu sunucuda tutulurlar.",
+      "nothingMatchesTheseChips": "Bu filtrelere ve bu aramaya uyan bir şey yok.",
+      "chooseFiles": "DOSYA SEÇ"
+    },
+    "memberRow": {
+      "kovarRole": "Kovar {role}",
+      "nameSRole": "{name} rolü",
+      "moreForName": "{name} için daha fazla",
+      "seesNoneTickedEvery": "GÖRÜR (HİÇBİRİ SEÇİLİ DEĞİLSE: TÜM KANALLAR)",
+      "removeFromTheStudio": "Stüdyodan çıkar",
+      "everything": "Her şey"
+    },
+    "membersSettings": {
+      "removeNameFromThe": "{name} stüdyodan çıkarılsın mı?",
+      "theyKeepTheirKovar": "kovar hesabını korur ama bu stüdyoyu artık görmez.",
+      "person": "KİŞİ",
+      "sees": "GÖRÜR",
+      "passkeys": "GEÇİŞ ANAHTARLARI",
+      "lastSeen": "SON GÖRÜLME",
+      "pendingInvite": "BEKLEYEN DAVET",
+      "linkExpiresInMax": " · bağlantının süresi {max} gün içinde dolar",
+      "copyLink": "BAĞLANTIYI KOPYALA",
+      "makesANewLink": "Yeni bir bağlantı oluşturur (eskisi çalışmaz) ve kopyalar",
+      "sentAgainAndThe": "Yeniden gönderildi, yeni bağlantı kopyalandı",
+      "newLinkCopied": "Yeni bağlantı kopyalandı",
+      "revoke": "İPTAL ET",
+      "someoneAlreadyInKovar": "Zaten kovar’da olan biri",
+      "addSomeoneAlreadyIn": "Zaten kovar’da olan birini ekle…",
+      "theirRole": "Rolü",
+      "addToTheStudio": "Stüdyoya ekle"
+    },
+    "newPiecePanel": {
+      "newPiece": "Yeni parça",
+      "newPiece2": "YENİ PARÇA",
+      "addASeriesIn": "Önce Stüdyo ayarlarında bir seri ekleyin: yeni parça anahtarını ve sayfalarını ondan alır.",
+      "title": "BAŞLIK",
+      "whatItSAbout": "Ne hakkında",
+      "keyAlreadyHasThis": "{key} zaten bu başlığa sahip ({stageNameOf}). ",
+      "openIt": "Aç",
+      "fromTheSeries": " · seriden",
+      "nameFromSeries": "{name} (seriden)",
+      "noChannelYet": "Henüz kanal yok",
+      "sprint": "Sprint",
+      "startsWithFromThe": "BAŞLANGIÇ · {key} ŞABLONLARINDAN",
+      "toCreateEscTo": "⌘↵ OLUŞTUR · ESC KAPAT",
+      "createPiece": "PARÇAYI OLUŞTUR",
+      "pagesHint": "{pages}. Birinden bahsetmek için @ yazın: Gelen kutusunda görür.",
+      "firstPage": "{name} (metniniz en üste gelir)"
+    },
+    "pageEditor": {
+      "editedByNameofAgo": "{nameOf} düzenledi · {ago}",
+      "nameofChangedThisPage": "Siz yazarken {nameOf} bu sayfayı değiştirdi.",
+      "yourTextIsnT": "Metniniz henüz kaydedilmedi. Kendi metninizi tutun (onunkinin yerine geçer) ya da onunkini alın.",
+      "keepMine": "Benimkini tut",
+      "takeTheirs": "Onunkini al",
+      "emptyPage": "Boş sayfa"
+    },
+    "pageTabs": {
+      "removeThePageName": "“{name}” sayfası kaldırılsın mı?",
+      "itsTextIsDeleted": "Metni herkes için silinir.",
+      "removePage": "Sayfayı kaldır",
+      "pageName": "Sayfa adı",
+      "pages": "Sayfalar",
+      "doubleClickToRename": "Yeniden adlandırmak için çift tıklayın",
+      "removeName": "{name} kaldır",
+      "page": " Sayfa"
+    },
+    "phoneToday": {
+      "dayDayTotal": "GÜN {day}/{total}",
+      "nextNext": "SONRAKİ {next}",
+      "needsYouItemscount": "SİZİ BEKLİYOR · {count}",
+      "nothingWaitsForYou": "Sizi bekleyen bir şey yok. Yeni incelemeler, gönderiler ve bahsetmeler buraya düşer."
+    },
+    "pieceBanner": {
+      "sendBack": "GERİ GÖNDER…"
+    },
+    "pieceComment": {
+      "sentItBackTo": "{str} aşamasına geri gönderdi",
+      "removeThisComment": "Bu yorumu kaldır",
+      "you": "Siz"
+    },
+    "pieceFigure": {
+      "noCutYet": "Henüz kurgu yok",
+      "dropTheVideoHere": "Videoyu buraya bırakın ya da ekleyin.",
+      "addTheVideo": "Videoyu ekle",
+      "whichCut": "Hangi kurgu",
+      "cutName": "KURGU · {name}",
+      "fromS3": "S3’TEN",
+      "onTheServer": "SUNUCUDA"
+    },
+    "pieceFilesList": {
+      "filesFilescount": "DOSYALAR · {count}",
+      "add": "+ EKLE",
+      "dropFilesHereFootage": "Dosyaları buraya bırakın: görüntüler, kurgular, kapaklar."
+    },
+    "pieceLog": {
+      "commentsAndDecisions": "Yorumlar ve kararlar",
+      "commentsDecisions": "Yorumlar ve kararlar",
+      "commentAtTimecodePaused": "{timecode} ANINDA YORUM · DURAKLATILMIŞ KARE",
+      "comment": "YORUM",
+      "whatShouldChangeHere": "Burada ne değişmeli? Bahsetmek için @",
+      "comment2": "Yorum yap"
+    },
+    "pieceNoAccess": {
+      "noAccess": "ERİŞİM YOK",
+      "yourRoleLetsYou": "Rolünüz {sees} görmenize izin veriyor. Erişim isteyin, stüdyo sahipleri bunu Gelen kutularında görür; kanalı eklediklerinde bu sayfa parçayı gösterir.",
+      "asked": "İSTENDİ",
+      "askForAccess": "ERİŞİM İSTE",
+      "backToMyPieces": "PARÇALARIMA DÖN",
+      "noChannelYet": "henüz kanal yok",
+      "channelsOnly": {
+        "one": "yalnızca {names} kanalını",
+        "other": "yalnızca {names} kanallarını"
+      },
+      "and": " ve "
+    },
+    "piecePipeline": {
+      "pipeline": "Süreç"
+    },
+    "piecePosts": {
+      "postsYouPostBy": "GÖNDERİLER · ELLE PAYLAŞIRSINIZ",
+      "close": "KAPAT",
+      "iPostedIt": "PAYLAŞTIM →",
+      "state": {
+        "live": "YAYINDA",
+        "todo": "PAYLAŞILACAK",
+        "failed": "BAŞARISIZ",
+        "gone": "KALDIRILDI"
+      },
+      "viewsAt": "{views} · {hours} SA"
+    },
+    "pieceProps": {
+      "dropKey": "{key} bırakılsın mı?",
+      "itLeavesTheBoard": "Panodan çıkar. Sayfaları kalır, onu sayfasından geri alabilirsiniz.",
+      "dropIt": "Bırak",
+      "stage": "Aşama",
+      "number": "NUMARA",
+      "givenAtName": "{name} aşamasında verildi",
+      "sprint": "Sprint",
+      "madeBy": "YAPAN",
+      "postAt": "PAYLAŞIM ZAMANI",
+      "postAt2": "Paylaşım zamanı",
+      "noTimeYet": "Henüz saat yok",
+      "dropThisPiece": "[Bu parçayı bırak]"
+    },
+    "pieceView": {
+      "pieces": "← Parçalar",
+      "thisPieceIsGone": "Bu parça artık yok",
+      "title": "Başlık",
+      "previousPiece": "Önceki parça",
+      "nextPiece": "Sonraki parça",
+      "aboutThisPiece": "Bu parça hakkında"
+    },
+    "pieceViewTabs": {
+      "savedViews": "Kayıtlı görünümler",
+      "removeView": "[Görünümü kaldır]",
+      "removeTheViewName": "{name} görünümünü kaldır",
+      "view": "+ GÖRÜNÜM",
+      "filterThePiecesFirst": "Önce parçaları süzün, sonra bunu görünüm olarak kaydedin",
+      "saveThisFilterAs": "Bu filtreyi görünüm olarak kaydet",
+      "nameThisView": "Bu görünüme ad verin",
+      "nameOfTheNew": "Yeni görünümün adı",
+      "filter": "SÜZ",
+      "everyChannel": "Tüm kanallar",
+      "everyFormat": "Tüm biçimler",
+      "stage": "Aşama",
+      "everyStage": "Tüm aşamalar",
+      "onlyWhatWaitsFor": "Yalnızca incelemeyi bekleyenler",
+      "showDroppedPieces": "Bırakılan parçaları göster",
+      "clearTheFilter": "[Filtreyi temizle]",
+      "group": "GRUPLA · ",
+      "stageChannel": "AŞAMA / KANAL",
+      "stageAndChannel": "Aşama ve kanal",
+      "stageOnly": "Yalnızca aşama"
+    },
+    "piecesBoard": {
+      "aReviewStepApprove": "Bir inceleme aşaması: onayla ya da geri gönder",
+      "add": "+ EKLE",
+      "next": "SONRAKİ {number}"
+    },
+    "piecesEmpty": {
+      "noPiecesYet": "HENÜZ PARÇA YOK",
+      "yourStudioIsReady": "Stüdyonuz hazır. Bir fikirle başlayın.",
+      "aPieceIsOne": "Parça, paylaşacağınız tek bir şeydir: bir video, bir görsel, bir karusel. Sürecinizden ({road}) geçer ve burada görünür.",
+      "newPiece": "+ YENİ PARÇA",
+      "adjustThePipeline": "SÜRECİ AYARLA",
+      "orAskTheAi": "ya da YZ’ye sorun: “bana 10 fikir ver",
+      "forSeries": " ({series} için)"
+    },
+    "piecesSelectionBar": {
+      "theyLeaveTheBoard": "Panodan ve takvimden çıkarlar. Her birini kendi sayfasından geri alabilirsiniz.",
+      "drop": "Bırak",
+      "idscountSelected": "{count} seçili",
+      "idscountSelected2": "{count} SEÇİLİ",
+      "drop2": "BIRAK",
+      "clearSelection": "Seçimi temizle",
+      "droppedReason": "Parça tablosundan bırakıldı",
+      "dropPieces": {
+        "one": "{count} parça bırakılsın mı?",
+        "other": "{count} parça bırakılsın mı?"
+      }
+    },
+    "piecesTable": {
+      "key": "ANAHTAR",
+      "no": "NO.",
+      "title": "BAŞLIK",
+      "postAt": "PAYLAŞIM",
+      "platforms": "PLATFORMLAR",
+      "views24h": "İZLENME 24 SA",
+      "follows24h": "TAKİP 24 SA",
+      "noPiecesHere": "Burada parça yok.",
+      "select": "Seç",
+      "selectKey": "{key} seç"
+    },
+    "piecesView": {
+      "stage": "aşama",
+      "everyVideoImageCarousel": "Stüdyonuzun yaptığı her video, görsel, karusel ya da gönderi; fikirden yayına.",
+      "newPiece": " YENİ PARÇA",
+      "noSeriesYetA": "Henüz seri yok. Seri, tekrar tekrar yaptığınız bir parça türüdür: Stüdyo ayarlarından bir tane ekleyin."
+    },
+    "piecesViewSwitch": {
+      "board": "PANO",
+      "table": "TABLO",
+      "calendar": "TAKVİM"
+    },
+    "pipelineSettings": {
+      "for": "AMAÇ",
+      "doneBy": "YAPAN",
+      "numbers": "RAKAMLAR",
+      "stageName": "Aşama adı",
+      "whatThisStageIs": "Bu aşama ne için",
+      "whoDoesValue1": "{stage} aşamasını kim yapar",
+      "youClaudeCode": "Siz, Claude Code…",
+      "review": "İnceleme",
+      "yes": "Evet",
+      "no": "Hayır",
+      "sendBackTo": "Geri gönder",
+      "backStaysHere": "Geri: burada kalır",
+      "backToName": "{name} aşamasına geri",
+      "numbers2": "Rakamlar",
+      "here": "Burada",
+      "moveNameUp": "{name} yukarı taşı",
+      "moveNameDown": "{name} aşağı taşı",
+      "removeName": "{name} kaldır",
+      "addStage": "+ AŞAMA EKLE",
+      "aNumberingStageGives": "Numaralandırma aşaması parçaya kanalının sıradaki numarasını verir.",
+      "undoChanges": "Değişiklikleri geri al",
+      "savePipeline": "Süreci kaydet",
+      "oneStageMustBe": "Yeni parçaların başladığı bir aşama olmalı."
+    },
+    "postLinks": {
+      "postLinks": "Gönderi bağlantıları",
+      "filtercountPostscountLive": "{live}/{total} yayında",
+      "httpsPasteTheLink": "https://… (paylaşıldıktan sonra bağlantıyı yapıştırın)",
+      "iPostedIt": "Paylaştım",
+      "notPostedYet": "Henüz paylaşılmadı",
+      "numbersPlatformlabel": "Rakamlar · {platformLabel}",
+      "views": " izlenme",
+      "likes": " beğeni",
+      "typed": "elle girildi",
+      "noneYetAnAgent": "Henüz yok: bir ajan okur ya da siz yazın."
+    },
+    "postNumbersForm": {
+      "after": "Sonra",
+      "views": "İzlenme",
+      "likes": "Beğeni",
+      "follows": "Takip"
+    },
+    "rolesSettings": {
+      "seePiecesPagesVideos": "Parçaları, sayfaları, videoları görmek",
+      "createWriteMoveUpload": "Oluşturmak, yazmak, taşımak, yüklemek, bırakmak",
+      "approveOrSendBack": "Bir inceleme aşamasını onaylamak ya da geri göndermek",
+      "comment2": "Yorum yapmak",
+      "postingNumbers": "PAYLAŞIM VE RAKAMLAR",
+      "markPostedPasteLinks": "Paylaşıldı işaretlemek, bağlantı yapıştırmak",
+      "typeOrRefreshNumbers": "Rakamları girmek ya da yenilemek",
+      "studio": "STÜDYO",
+      "channelsSeriesPipelineSprints": "Kanallar, seriler, süreç, sprintler",
+      "membersRolesAgents": "Üyeler, roller, ajanlar",
+      "yes": " EVET",
+      "no": "— HAYIR",
+      "theOwnerCanFixed": " SAHİP YAPABİLİR, SABİT",
+      "always": "HER ZAMAN",
+      "permission": "İZİN",
+      "agent": "AJAN",
+      "keys": "ANAHTARLAR",
+      "no2": "hayır",
+      "yes2": "evet",
+      "alwaysTrueWhateverThe": "ROL NE OLURSA OLSUN HER ZAMAN GEÇERLİ",
+      "nobodyAndNothingCan": "kovar’dan hiç kimse ve hiçbir şey paylaşım yapamaz, zamanlayamaz ya da bir sosyal hesaba giriş yapamaz: böyle bir işlem yok.",
+      "aReviewStepNeeds": "İnceleme aşaması bir insan ister: bir ajanın “onayı” reddedilir.",
+      "everyChangeIsIn": "Her değişiklik parçanın etkinliğindedir: kim, ne, ne zaman; webden, telefondan ya da bir ajandan."
+    },
+    "sendBackModal": {
+      "sendItBack": "Geri gönder",
+      "cancel": "İPTAL",
+      "sendBack": "GERİ GÖNDER",
+      "backTo": "Geri gönderilecek yer",
+      "whatToChangeRequired": "NE DEĞİŞMELİ · ZORUNLU",
+      "includeMyCommentsOn": "Videodaki yorumlarımı ekle",
+      "thePieceShowsSent": "Yeni bir sürüm gelene kadar parça “Geri gönderildi” gösterir.",
+      "newVersion": "Notunuzla yeni bir sürüm",
+      "fixedAgain": "Notunuzla düzeltilip yeniden yapılır",
+      "startOver": "Özetten yeniden başla",
+      "changeFirst": "Önce {stage} değişmeli",
+      "includeComments": {
+        "one": "Videodaki {count} yorumumu ekle ({times})",
+        "other": "Videodaki {count} yorumumu ekle ({times})"
+      }
+    },
+    "seriesEditor": {
+      "brief": "Özet",
+      "removeTheSeriesName": "“{name}” serisi kaldırılsın mı?",
+      "onlyASeriesWithout": "Yalnızca parçası olmayan bir seri kaldırılabilir.",
+      "removeSeries": "Seriyi kaldır",
+      "key": "Anahtar",
+      "videoCarouselAudio": "video, karusel, ses…",
+      "aNewPieceStarts": "Yeni parça şununla başlar",
+      "pageName": "Sayfa adı",
+      "removeThePageName": "{name} sayfasını kaldır",
+      "nameTemplate": "{name} şablonu",
+      "markdownTitleBecomesThe": "Markdown; {title} parçanın başlığı olur",
+      "page": " Sayfa",
+      "addSeries": "Seri ekle",
+      "piecesExample": "Parçalar: {key}-1, {key}-2…",
+      "keyPlaceholder": "ANAHTAR"
+    },
+    "seriesSettings": {
+      "startsWith": "Başlangıç: ",
+      "brief": "ÖZET",
+      "edit": "[DÜZENLE]",
+      "addASeries": " Seri ekle",
+      "channelKey": "{channel} · ANAHTAR {key}",
+      "anyChannel": "HER KANAL"
+    },
+    "sprintEndModal": {
+      "endTheSprint": "Sprinti bitir",
+      "notYet": "HENÜZ DEĞİL",
+      "endMoveMove": "BİTİR VE {move} TAŞI",
+      "endTheSprint2": "SPRİNTİ BİTİR",
+      "piecesLive": "YAYINDAKİ PARÇALAR",
+      "notFinished": "BİTMEMİŞ",
+      "untickToLeaveWithout": " · SPRİNTSİZ BIRAKMAK İÇİN İŞARETİ KALDIRIN",
+      "moveToUppercase": "“{sprint}” SPRİNTİNE TAŞI",
+      "leaveWithoutASprint": "SPRİNTSİZ BIRAK",
+      "moveTo": "Taşınacak yer",
+      "toName": "{name} sprintine",
+      "toNoSprint": "Sprint yok",
+      "theSprintKeepsIts": "Sprint rakamlarını pano için saklar. Hiçbir şey silinmez."
+    },
+    "sprintPanel": {
+      "deleteTheSprintName": "“{name}” sprinti silinsin mi?",
+      "itsPiecesStayIn": "Parçaları sprintsiz kalır. Girilen ilerleme kaybolur.",
+      "deleteSprint": "Sprinti sil",
+      "sprintName": "Sprint: {name}",
+      "newSprint": "Yeni sprint",
+      "editSprint": "Sprinti düzenle",
+      "n10kFollowers": "10 bin takipçi",
+      "starts": "Başlangıç",
+      "ends": "Bitiş",
+      "goal": "Hedef",
+      "whatThisSprintIs": "Bu sprint ne için, tek cümleyle.",
+      "n10000FollowersOn": "En az bir kanalda 10.000 takipçi",
+      "targetNumber": "Hedef sayı",
+      "optionalYouTypeThe": "İsteğe bağlı. İlerlemeyi siz girersiniz.",
+      "counting": "Sayılan",
+      "followers": "takipçi",
+      "createSprint": "Sprint oluştur"
+    },
+    "sprintPieces": {
+      "piecesInThisSprint": "Bu sprintteki parçalar",
+      "piecesInThisSprint2": "Bu sprintteki parçalar · {count}",
+      "addAPieceTo": "Bu sprinte parça ekle",
+      "addAPiece": "Parça ekle…",
+      "endTheSprint": "SPRİNTİ BİTİR…",
+      "whenTheSprintEnds": "Sprint bitince bitmemiş parçalar sonrakine geçer; hangilerinin geçeceğini siz seçersiniz.",
+      "endedWith": {
+        "one": "Bu sprint {count} bitmemiş parçayla sona erdi.",
+        "other": "Bu sprint {count} bitmemiş parçayla sona erdi."
+      }
+    },
+    "sprintPill": {
+      "sprintGoal": "SPRINT · {goal}",
+      "today": " bugün",
+      "dayOf": {
+        "one": "{total} günün {day}. günü · {count} gün kaldı",
+        "other": "{total} günün {day}. günü · {count} gün kaldı"
+      }
+    },
+    "sprintProgress": {
+      "progress": "İlerleme",
+      "youTypeTheUppercase": "{label} SİZ GİRERSİNİZ",
+      "lastMonthday": " · SON: {monthDay}",
+      "labelByDay": "Güne göre {label}",
+      "dayValue1NotYet": "{day}. gün: henüz yok",
+      "dayValue1LocalestringLabel": "{day}. gün: {value} {label}",
+      "goalLineLocalestring": "HEDEF ÇİZGİSİ · {target}",
+      "todaySLabel": "Bugünkü {label}",
+      "soFar": "Şimdiye kadar {label}",
+      "soFarGoal": "Hedef çizgisine karşı şimdiye kadar {label}"
+    },
+    "sprintsView": {
+      "sprints": "SPRİNTLER",
+      "sprints2": "Sprintler",
+      "edit": "DÜZENLE",
+      "newSprint": "+ YENİ SPRİNT",
+      "ofLocalestringUppercase": "{target} {label} İÇİNDE",
+      "postedThisSprint": "BU SPRİNTTE PAYLAŞILAN",
+      "targetUppercase": "HEDEF {label}",
+      "noDailyGoalSet": "GÜNLÜK HEDEF YOK",
+      "hitsAbove100kViews": "100 BİN İZLENME ÜSTÜ",
+      "viewsAt24H": "24 SAATTE İZLENME",
+      "labelGoal": "{label} · HEDEF {target}",
+      "phase": {
+        "now": "Şimdi",
+        "next": "Sıradaki",
+        "past": "Bitti"
+      },
+      "clockNow": "SPRINT · {total} GÜNÜN {day}. GÜNÜ · {left} GÜN KALDI",
+      "clockNext": "BAŞLANGIÇ {day} · {total} GÜN",
+      "clockPast": "BİTTİ {day}",
+      "goalBy": "Hedef: {day} tarihine kadar {goal}.",
+      "paceNeeded": " Bugünden itibaren gereken tempo: günde yaklaşık {pace}.",
+      "whatIsASprint": "Sprint, birkaç haftalık bir hedeftir (“26 Aralık’a kadar 10.000 takipçi”) ve onun için yapılan parçalardır.",
+      "progress": "İLERLEME",
+      "count": "sayı"
+    },
+    "storageInfo": {
+      "storage": "Depolama",
+      "storage2": "DEPOLAMA",
+      "pagesLists": "Sayfalar ve listeler",
+      "inKovarSDatabase": "kovar’ın veritabanında; web, telefon ve YZ tarafından paylaşılır",
+      "videosImages": "Videolar ve görseller",
+      "onThisServerS": "Bu sunucunun diskinde (S3’te tutmak için KOVAR_S3_BUCKET’ı ayarlayın)",
+      "posting": "Paylaşım",
+      "neverByKovarYou": "Asla kovar yapmaz: siz paylaşır, sonra bağlantıları yapıştırırsınız",
+      "bucket": "S3 kovası <b>{bucket}</b> · özel · bağlantılar 12 saate kadar geçerli"
+    },
+    "studioInvite": {
+      "makesPiecesPostsPlans": "Parça, gönderi, plan yapar",
+      "approvesOrSendsBack": "Onaylar ya da geri gönderir",
+      "seesComments": "Görür, yorum yapar",
+      "runsTheStudioAnd": "Stüdyoyu ve ayarlarını yönetir",
+      "inviteEmailedToValue1": "Davet {email} adresine gönderildi",
+      "linkCopied": "Bağlantı kopyalandı",
+      "uppercaseMembers": "{role} · ÜYELER",
+      "inviteSomeone": "Birini davet et",
+      "sendInvite": "DAVETİ GÖNDER",
+      "createTheLink": "BAĞLANTIYI OLUŞTUR",
+      "sees": "GÖRÜR",
+      "everything": "Her şey",
+      "nameChannel": "{name} kanalı",
+      "inviteLinkOneUse": "DAVET BAĞLANTISI · TEK KULLANIM · 7 GÜNDE SONA ERER",
+      "emailedToUppercase": "{email} ADRESİNE GÖNDERİLDİ · ",
+      "copyLink": "BAĞLANTIYI KOPYALA",
+      "theEmailDidnT": "E-posta gitmedi: {sendError}",
+      "sendTheLinkYourself": "E-postayla gitmediyse bağlantıyı kendiniz gönderin (mesaj, e-posta). İlk açan kişi bu haklarla katılır; bunları istediğiniz zaman değiştirebilirsiniz.",
+      "emailOptional": "E-posta · isteğe bağlı",
+      "emailedToThemWhen": "Ayarlar › E-posta kurulduğunda ona e-postayla gönderilir.",
+      "nameYourdomainCom": "ad@alanadiniz.com",
+      "nameOptional": "Ad · isteğe bağlı",
+      "greetsThemAndFills": "Onu selamlar ve adını doldurur",
+      "dana": "Dana"
+    },
+    "studioNameForm": {
+      "studioName": "Stüdyo adı",
+      "rename": "Yeniden adlandır"
+    },
+    "studioNoAccess": {
+      "noAccessStudio": "ERİŞİM YOK · STÜDYO",
+      "youReInKovar": "kovar’dasınız ama henüz bu stüdyoda değilsiniz",
+      "askAnOwnerOr": "Bir sahibin ya da yöneticinin sizi Stüdyo ayarları › Üyeler’den eklemesini isteyin. Eklediklerinde bu sayfa stüdyoyu gösterir."
+    },
+    "studioSettings": {
+      "studio": "STÜDYO",
+      "itsNameAndWhere": "Adı ve şeylerinin nerede tutulduğu.",
+      "channels": "KANALLAR",
+      "channels2": "Kanallar",
+      "whereTheStudioPosts": "Stüdyonun paylaştığı yerler: her kanalın platformları, dili, günlük hedefi ve sıra numarası.",
+      "pipeline": "Süreç",
+      "theStagesEveryPiece": "Her parçanın geçtiği aşamalar. İnceleme aşaması bir insanı bekler: onay ilerletir, geri gönderme notunuzla seçtiğiniz aşamaya döndürür.",
+      "seriesFormats": "SERİLER VE BİÇİMLER",
+      "seriesFormats2": "Seriler ve biçimler",
+      "aSeriesIsA": "Seri, stüdyonuzun tekrar tekrar yaptığı bir parça türüdür: kanalı, biçimi ve yeni bir parçanın başladığı sayfalar.",
+      "members": "ÜYELER",
+      "members2": "Üyeler",
+      "peopleSignInWith": "Kişiler geçiş anahtarıyla giriş yapar. Her birinin bir rolü vardır ve bazı kanallarla sınırlandırılabilir.",
+      "roles": "ROLLER",
+      "rolesPermissions": "Roller ve izinler",
+      "whatEachRoleMay": "Her rolün neler yapabileceği. Bazı kanallarla sınırlı bir üye yalnızca onları görür ve onlarda işlem yapar.",
+      "connections": "BAĞLANTILAR",
+      "connections2": "Bağlantılar",
+      "whereRealNumbersFiles": "Gerçek rakamların, dosyaların ve ajanların nereden geldiği. Buradaki her bağlantı sosyal platformlara karşı salt okunurdur.",
+      "storage": "DEPOLAMA",
+      "storage2": "Depolama",
+      "whereTheStudioS": "Stüdyonun sayfalarının, dosyalarının ve gönderilerinin bulunduğu yer.",
+      "settings": "AYARLAR",
+      "invite": " DAVET ET",
+      "onlyTheStudioS": "Üye ekleyip rolleri yalnızca stüdyo sahipleri belirler.",
+      "agents": "Ajanlar",
+      "aiThatWorksIn": "kovar’ın MCP’si üzerinden stüdyoda, kendi rolü olan bir üye gibi çalışan YZ. Hiçbir ajan paylaşım yapamaz: kovar’da paylaşım aracı yok."
+    },
+    "studioSetup": {
+      "newStudio": "YENİ STÜDYO",
+      "steps": "Adımlar",
+      "startAStudio": "Stüdyo başlat",
+      "onePlaceForEverything": "Ekibinizin yaptığı ve paylaştığı her şey için tek bir yer.",
+      "studioName": "Stüdyo adı",
+      "whatDoYouMake": "Ne yapıyorsunuz? Bir ya da daha fazlasını seçin",
+      "everyStudioStartsWith": "Her stüdyo şu süreçle başlar: Fikir → Senaryo (inceleme) → Üretim → Son kontrol (inceleme) → Paylaşılacak → Yayında. Aşamalarını ve incelemelerini sonra değiştirebilirsiniz.",
+      "yourChannels": "Kanallarınız",
+      "aChannelIsOne": "Kanal; tek bir dilde, bir ya da daha fazla platformda paylaşılan tek bir kitledir. Her birinin ne hakkında olduğunu yazın: ekip ve YZ oradan başlar.",
+      "removeThisChannel": "Bu kanalı kaldır",
+      "anotherChannel": "+ BAŞKA KANAL",
+      "yourSeries": "Serileriniz",
+      "aSeriesIsA": "Seri, tekrar tekrar yaptığınız bir parça türüdür. Anahtarı parçalarına ad verir (VID-1, VID-2…) ve yeni bir parça onun sayfalarıyla başlar.",
+      "key": "Anahtar",
+      "n18LettersOr": "1–8 harf ya da rakam",
+      "whereFilesAreKept": "Dosyaların tutulduğu yer",
+      "pagesCommentsAndLists": "Sayfalar, yorumlar ve listeler kovar’ın veritabanında durur. Videolar ve resimler kurulduysa stüdyo kovasına (KOVAR_S3_BUCKET), değilse bu sunucuya gider.",
+      "inviteYourTeam": "Ekibinizi davet edin",
+      "eachPersonGetsA": "Her kişi bir bağlantı alır (e-posta kuruluysa e-postayla) ve bir geçiş anahtarıyla, seçtiğiniz rolle doğrudan bu stüdyoya katılır. Bunu sonra Ayarlar › Üyeler’den de yapabilirsiniz.",
+      "back": "← GERİ",
+      "channelN": "Kanal {n}",
+      "startsWith": "{pages} ile başlar",
+      "stepOf": "ADIM {step} / {total} · HEPSİNİ SONRA DEĞİŞTİREBİLİRSİNİZ",
+      "stepName": {
+        "name": "Ad ve ne yaptığınız",
+        "channels": "Kanallar",
+        "series": "Seriler ve şablonlar",
+        "storage": "Depolama",
+        "invite": "Ekibinizi davet edin"
+      },
+      "stepWord": {
+        "name": "AD",
+        "channels": "KANALLAR",
+        "series": "SERİLER",
+        "storage": "DEPOLAMA",
+        "invite": "DAVET"
+      },
+      "mainChannel": "Ana",
+      "openTheStudio": "STÜDYOYU AÇ →",
+      "createTheStudio": "STÜDYOYU OLUŞTUR →",
+      "nextStep": "İLERİ · {step} →"
+    },
+    "tableColumns": {
+      "columnsShown": "SÜTUNLAR · {shown}"
+    },
+    "uploadProgress": {
+      "uploading": "Yükleniyor",
+      "saving": "KAYDEDİLİYOR",
+      "uploadingPct": "YÜKLENİYOR · %{pct}"
+    },
+    "viewsChart": {
+      "localestringViews": "{views} İZLENME",
+      "titleLocalestringViewsOver": "{title}: {days} günde {views} izlenme",
+      "monthdayLocalestringViews": "{day}: {views} izlenme"
+    },
+    "fileCard": {
+      "kind": {
+        "video": "VİDEO",
+        "image": "GÖRSEL",
+        "audio": "SES",
+        "doc": "BELGE",
+        "file": "DOSYA"
+      }
+    }
+  },
+  "voice": {
+    "talkHero": {
+      "talkToKovar": "kovar ile konuş",
+      "kovarLiveVoice": "kovar · canlı ses",
+      "askWhatSWaiting": "Neyin beklediğini sorun, herhangi bir parçayı sesli açın ya da siz konuşmaya devam ederken araştırma yapması, kanca yazması ve özet doldurması için bir ajan gönderin.",
+      "thingsToSay": "Söyleyebilecekleriniz",
+      "hangUp": "Kapat (⌘⇧.)",
+      "talkToKovar2": "kovar ile konuş (⌘⇧.)"
+    },
+    "voiceBuddy": {
+      "voiceCallWithKovar": "kovar ile sesli görüşme",
+      "close": "Kapat",
+      "hangUpEsc": "Kapat · Esc",
+      "status": {
+        "opening": "Mikrofon açılıyor",
+        "connecting": "Bağlanıyor",
+        "listening": "Dinliyor",
+        "thinking": "Düşünüyor",
+        "speaking": "Konuşuyor",
+        "closed": "Görüşme bitti"
+      }
+    },
+    "voiceCall": {
+      "hangUp": "Kapat (⌘⇧.)",
+      "talkToKovar": "kovar ile konuş (⌘⇧.)"
+    },
+    "helpers": {
+      "hungUpAfterTwo": "İki dakikalık sessizlikten sonra kapatıldı.",
+      "tool": {
+        "studioOverview": "Stüdyoya bakıyor",
+        "findPieces": "Parça arıyor",
+        "readPiece": "Bir parçayı okuyor",
+        "openPage": "Bir sayfa açıyor",
+        "memoryRead": "Hafızayı okuyor",
+        "memorySave": "Hafızaya kaydediyor",
+        "webSearch": "Webde arıyor",
+        "sendAgent": "Bir ajan başlatıyor",
+        "tellAgent": "Bir ajana söylüyor",
+        "stopAgent": "Bir ajanı durduruyor",
+        "listAgents": "Ajanları kontrol ediyor",
+        "agentReport": "Bir raporu okuyor"
+      },
+      "examples": {
+        "waiting": "Beni neler bekliyor?",
+        "openNext": "Son kontroldeki sıradaki parçayı aç",
+        "sendAgent": "Bir ajan gönder: BIX-7 için üç kanca",
+        "remember": "Hatırla: her kancada önce rakamlar"
+      },
+      "headline": {
+        "wakingUp": "Stüdyo",
+        "theStudio": "uyanıyor…",
+        "allEars": "Dinliyorum.",
+        "goOn": "Devam edin.",
+        "onIt": "Hemen.",
+        "oneSec": "Bir saniye…",
+        "heres": "İşte",
+        "theThing": "mesele.",
+        "justSayIt": "Söyleyin yeter.",
+        "makesItHappen": "kovar halleder."
+      },
+      "tapToTalk": "Konuşmak için dokunun",
+      "connecting": "Bağlanıyor…",
+      "tapToHangUp": "Kapatmak için dokunun"
+    }
+  },
+  "server": {
+    "notFound": "Bulunamadı",
+    "unknownHost": "Bilinmeyen ana makine",
+    "cloudflareAccessIsRequired": "Cloudflare Access gerekli",
+    "crossSiteRequestRefused": "Siteler arası istek reddedildi",
+    "crossOriginRequestRefused": "Farklı kaynaklı istek reddedildi",
+    "signInRequired": "Giriş gerekli",
+    "notSignedIn": "Giriş yapılmadı",
+    "ownerAccessRequired": "Sahip erişimi gerekli",
+    "tooManyAttemptsTry": "Çok fazla deneme, daha sonra tekrar deneyin",
+    "confirmWithYourPasskey": "Önce geçiş anahtarınızla onaylayın",
+    "kovarIsAlreadySet": "kovar zaten kurulu",
+    "startAgainTheSetup": "Baştan başlayın: kurulumun süresi doldu",
+    "startAgainTheSign": "Baştan başlayın: girişin süresi doldu",
+    "pickTheWorkspaceThey": "Katılacağı çalışma alanını seçin",
+    "notAStudioYet": "{workspace} henüz bir stüdyo değil: önce stüdyosunu başlatın",
+    "unknownChannel": "Bilinmeyen kanal",
+    "thatInviteIsGone": "Bu davet artık yok",
+    "inviteInvalid": "Bu davet kodu geçersiz ya da süresi dolmuş",
+    "missingInviteCode": "Davet kodu eksik",
+    "startAgainTheRegistration": "Baştan başlayın: kaydın süresi doldu",
+    "userNotFound": "Kullanıcı bulunamadı",
+    "cannotRemoveYourself": "Kendinizi kaldıramazsınız",
+    "startAgainAddingThe": "Baştan başlayın: geçiş anahtarı eklemenin süresi doldu",
+    "thePasskeyCouldNot": "Geçiş anahtarı doğrulanamadı",
+    "cannotRemoveTheLast": "Son geçiş anahtarı kaldırılamaz",
+    "aiNotConfigured": "YZ sunucusu yapılandırılmamış",
+    "unauthorized": "Yetkisiz",
+    "testWhereTo": "Nereye? E-postanızı Ayarlar › Ekip’e ekleyin ya da bir adres yazın",
+    "testFailed": "Test gitmedi: {detail}",
+    "noSuchEmail": "Böyle bir e-posta yok",
+    "internalError": "Dahili hata",
+    "notValidJson": "Geçersiz JSON: {detail}",
+    "theConfigChangedOn": "Yapılandırma siz açtığınızdan beri diskte değişti",
+    "aiNotSupervised": "YZ sunucusu yeniden başlamadı: kovar’ın denetleyicisi altında çalışmıyor. Bir kez elle yeniden başlatın (pnpm dev:opencode ya da yeniden dağıtın).",
+    "aiDidNotComeBack": "YZ sunucusu durdu ama bir dakika içinde geri gelmedi — günlüklerine bakın",
+    "skillMdIsMissing": "SKILL.md eksik",
+    "notAnAgentCommand": "Ajan, komut ya da beceri dosyası değil: {rel}",
+    "noSuchFile": "Böyle bir dosya yok: {rel}",
+    "theFileChangedOn": "Dosya siz açtığınızdan beri diskte değişti",
+    "onlyAWholeSkill": "Yalnızca bir beceri klasörünün tamamı silinebilir",
+    "useLowercaseLettersDigits": "Küçük harf, rakam ve tire kullanın, ör. “code-review”",
+    "nameExists": "“{name}” zaten var",
+    "notAKovarSkill": "“{name}” bir kovar becerisi değil",
+    "aiServerUnreachable": "YZ sunucusuna ulaşılamıyor: {detail}",
+    "movingAPieceTo": "Bir parçayı {name} aşamasına taşımak insanların işidir: paylaşan onlardır",
+    "needsReviewFirst": "{name} önce bir insanın incelemesini ister: oraya taşıyın ve bunu söyleyin",
+    "thisWorkspaceIsNot": "Bu çalışma alanı henüz bir stüdyo değil",
+    "keyNotForStudio": "Bu anahtar bu stüdyoyu açmıyor",
+    "youAreNotA": "Bu stüdyonun üyesi değilsiniz",
+    "roleCannot": "Rolünüz ({role}) burada bunu yapamaz",
+    "unknownPiece": "Bilinmeyen parça",
+    "thisPieceIsIn": "Bu parça {channel} kanalında",
+    "theBucketAnswered": "Kova {status} yanıtını verdi",
+    "badFileKey": "Geçersiz dosya anahtarı",
+    "thisFileIsBigger": "Bu dosya yükleme sınırından büyük",
+    "unknownFile": "Bilinmeyen dosya",
+    "unknownFolder": "Bilinmeyen klasör",
+    "filesGoToThe": "Dosyalar kovaya gider",
+    "alreadyUploaded": "Zaten yüklendi",
+    "fileDidNotArrive": "Dosya ulaşmadı: yeniden yükleyin",
+    "stillUploading": "Hâlâ yükleniyor",
+    "notALink": "{platform}: bağlantı değil",
+    "theLinkMustStart": "{platform}: bağlantı https:// ile başlamalı",
+    "notPlatformLink": "{platform}: bu bir {platform} bağlantısı değil",
+    "onlyAnOwnerOr": "Yalnızca bir sahip ya da yönetici stüdyo başlatabilir",
+    "thisWorkspaceIsAlready": "Bu çalışma alanı zaten bir stüdyo",
+    "theKeyIsAlready": "{key} anahtarı zaten kullanılıyor",
+    "unknownSeries": "Bilinmeyen seri",
+    "thisSeriesHasPieces": "Bu serinin parçaları var: yalnızca yeniden adlandırılabilir",
+    "unknownSprint": "Bilinmeyen sprint",
+    "youAlreadySeeThis": "Bu parçayı zaten görüyorsunuz",
+    "unknownPage": "Bilinmeyen sayfa",
+    "aPieceKeepsAt": "Bir parçada en az bir sayfa kalır",
+    "unknownComment": "Bilinmeyen yorum",
+    "onlyItsWriterCan": "Bir yorumu yalnızca yazarı kaldırabilir",
+    "channelNotOn": "Bu kanal {platform} üzerinde paylaşım yapmıyor",
+    "unknownPost": "Bilinmeyen gönderi",
+    "postNotLive": "Bu gönderi henüz yayında değil",
+    "unknownItem": "Bilinmeyen öğe",
+    "unknownPerson": "Bilinmeyen kişi",
+    "ownsEveryStudio": "{name} bir kovar {role}: tüm stüdyoların sahibi",
+    "notAMember": "Üye değil",
+    "handleTaken": "@{handle} bir üyenin kullanıcı adı: başka birini seçin",
+    "unknownKey": "Bilinmeyen anahtar",
+    "unknownWorkspace": "Bilinmeyen çalışma alanı “{name}”",
+    "unknownThing": "Bilinmeyen {what} “{file}”",
+    "invalidJobName": "Geçersiz görev adı: {name}",
+    "jobNotFound": "“{name}” görevi bulunamadı",
+    "unknownMemory": "Bilinmeyen anı “{name}”",
+    "aMemoryCalledAlready": "“{name}” adlı bir anı zaten var",
+    "voiceClosed": "Sesli görüşme kapandı (kod {code})",
+    "voiceKeptDropping": "Sesli görüşme sürekli koptu",
+    "voiceNeedsKey": "Ses için bir Gemini anahtarı gerekir: kovar’ın .env dosyasına GEMINI_API_KEY ekleyip yeniden başlatın.",
+    "aiHandleTaken": "@ai, kovar’ın kendi yapay zekâsı: başka bir tane seçin"
+  }
+}

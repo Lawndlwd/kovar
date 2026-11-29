@@ -1,0 +1,2112 @@
+{
+  "common": {
+    "closeEsc": "Fermer (Échap)",
+    "copied": "Copié",
+    "running": "En cours",
+    "properties": "Propriétés",
+    "approve": "APPROUVER",
+    "review": "RELECTURE",
+    "posts": "Publications",
+    "ai": "IA",
+    "delete": "Supprimer",
+    "jobs": "Tâches",
+    "view": "Vue",
+    "today": "Aujourd’hui",
+    "cancel": "Annuler",
+    "memory": "Mémoire",
+    "restarting": "Redémarrage…",
+    "opencodeJson": "opencode.json",
+    "files": "Fichiers",
+    "theme": "Thème",
+    "member": "Membre",
+    "name": "Nom",
+    "save": "Enregistrer",
+    "format": "Formater",
+    "settings": "Réglages",
+    "remove": "Retirer",
+    "pieces": "Pièces",
+    "studio": "Studio",
+    "role": "RÔLE",
+    "noChannel": "Aucune chaîne",
+    "pipeline": "PIPELINE",
+    "done": "FAIT",
+    "series": "SÉRIE",
+    "sprint": "SPRINT",
+    "noSprint": "Aucun sprint",
+    "stage": "ÉTAPE",
+    "aiServerRestarted": "Serveur IA redémarré",
+    "aiServerRestartedVersion": "Serveur IA redémarré · v{version}",
+    "formatCaps": "FORMAT",
+    "channelCaps": "CHAÎNE",
+    "channel": "Chaîne",
+    "piecesCaps": "PIÈCES"
+  },
+  "auth": {
+    "invitePage": {
+      "saveYourRecoveryCodes": "Enregistrez vos codes de récupération",
+      "thisInviteHasExpired": "Cette invitation a expiré",
+      "invitesWorkFor7": "Une invitation est valable 7 jours et une seule fois. Demandez un nouveau lien à la personne qui vous a invité.",
+      "iAlreadyHaveA": "J’AI DÉJÀ UNE CLÉ D’ACCÈS · SE CONNECTER",
+      "invitedBy": "INVITÉ PAR",
+      "yourRole": "VOTRE RÔLE",
+      "youSee": "VOUS VOYEZ",
+      "note": "NOTE",
+      "yourName": "VOTRE NOM",
+      "eGDana": "ex. Dana",
+      "createAPasskeyJoin": "CRÉER UNE CLÉ D’ACCÈS ET REJOINDRE",
+      "noPasswordYourPhone": "Pas de mot de passe : votre téléphone ou votre ordinateur garde une clé d’accès et la déverrouille avec votre visage, votre doigt ou votre code. Vous recevrez des codes de récupération une fois connecté.",
+      "teamMember": "Membre de l’équipe"
+    },
+    "loginPage": {
+      "saveYourRecoveryCodes": "Enregistrez vos codes de récupération",
+      "setUpKovar": "Configurer Kovar",
+      "signIn": "Se connecter",
+      "privateWorkspacePasskeysOnly": "Espace privé. Clés d’accès uniquement : rien à deviner, rien à hameçonner."
+    },
+    "passkeySignIn": {
+      "useAPasskey": "[← Utiliser une clé d’accès]",
+      "signInWithA": "SE CONNECTER AVEC UNE CLÉ D’ACCÈS",
+      "useARecoveryCode": "[Utiliser un code de récupération]"
+    },
+    "recoveryForm": {
+      "recoveryCode": "Code de récupération",
+      "eachCodeWorksOnce": "Chaque code ne sert qu’une fois. Ajoutez une nouvelle clé d’accès une fois connecté.",
+      "xxxxXxxxXxxxXxxx": "XXXX-XXXX-XXXX-XXXX",
+      "signIn": "Se connecter"
+    },
+    "setupForm": {
+      "setupCode2": "Code de configuration",
+      "xxxxXxxxXxxxXxxx": "XXXX-XXXX-XXXX-XXXX",
+      "nameThisPasskey": "Nommez cette clé d’accès",
+      "soYouCanTell": "Pour distinguer vos appareils plus tard.",
+      "eGMacbook": "ex. MacBook",
+      "createPasskey": "Créer la clé d’accès",
+      "noPasskeyYet": "Kovar n’a pas encore de clé d’accès. Au démarrage, le serveur a écrit un <b>code de configuration</b> à usage unique dans son journal (valable une heure ; redémarrez-le pour en obtenir un nouveau). Seule une personne qui peut lire ce journal peut prendre cet espace."
+    }
+  },
+  "components": {
+    "confirmDialog": {
+      "typeTypetoconfirmToConfirm": "Tapez « {typeToConfirm} » pour confirmer",
+      "cancel": "ANNULER",
+      "confirm": "Confirmer"
+    },
+    "dialog": {
+      "dismiss": "Fermer"
+    },
+    "errorBoundary": {
+      "somethingWentWrong": "Une erreur s’est produite",
+      "thisViewHitAn": "Cette vue a rencontré une erreur. Recharger règle souvent le problème ; votre travail enregistré est en sécurité.",
+      "reload": "Recharger"
+    },
+    "mentionTextArea": {
+      "people": "Personnes"
+    },
+    "monthCalendar": {
+      "previousMonth": "Mois précédent",
+      "nextMonth": "Mois suivant",
+      "time": "Heure",
+      "allDay": "toute la journée",
+      "timeHhMm": "Heure (HH:MM)",
+      "today": "[Aujourd’hui]",
+      "tomorrow": "[Demain]",
+      "nextMon": "[Lundi prochain]",
+      "allDay2": "[Toute la journée]",
+      "clear": "[Effacer]",
+      "done": "[OK]"
+    },
+    "personAvatar": {
+      "ai": "@ai",
+      "meName": "@moi · {name}"
+    },
+    "recoveryCodes": {
+      "ifYouLoseYour": "Si vous perdez vos clés d’accès, ces codes sont le seul moyen de revenir. Chacun ne sert qu’une fois. Gardez-les en lieu sûr et hors ligne (un gestionnaire de mots de passe, une impression) : ils ne seront plus affichés.",
+      "copy": "Copier",
+      "downloadTxt": "Télécharger le .txt",
+      "iSavedThemSomewhere": "Je les ai mis en lieu sûr",
+      "iSavedMyRecovery": "J’ai enregistré mes codes de récupération",
+      "continue": "Continuer",
+      "fileHeading": "codes de récupération kovar — chacun ne sert qu’une fois"
+    },
+    "saveStatus": {
+      "saveFailed": "Échec de l’enregistrement",
+      "saved": "Enregistré",
+      "saving": "Enregistrement…",
+      "unsaved": "Non enregistré"
+    },
+    "select": {
+      "find": "Chercher…",
+      "filterOptions": "Filtrer les options",
+      "noMatches": "Aucun résultat",
+      "choose": "Choisir…"
+    },
+    "statusBadge": {
+      "ok": "OK",
+      "failed": "Échec",
+      "timedOut": "Délai dépassé",
+      "skipped": "Ignoré",
+      "scheduled": "Planifié"
+    },
+    "tagInput": {
+      "removeV": "Retirer {v}",
+      "addToArialabel": "Ajouter à {ariaLabel}",
+      "add": "+ ajouter",
+      "typeAndPressEnter": "Tapez puis appuyez sur Entrée"
+    },
+    "videoPlayer": {
+      "play": "Lire",
+      "pause": "Pause",
+      "timeline": "Chronologie",
+      "speedRatelabel": "Vitesse : {rateLabel}",
+      "soundOn": "Activer le son",
+      "mute": "Couper le son",
+      "fullScreen": "Plein écran"
+    },
+    "wordmark": {
+      "kovar": "KOVAR"
+    },
+    "markdown": {
+      "linkEmbed": {
+        "youtubeVideo": "Vidéo YouTube",
+        "sound": "Son",
+        "pdf": "PDF"
+      },
+      "markdownEditor": {
+        "file": "FICHIER",
+        "piece": "PIÈCE",
+        "people": "Personnes",
+        "insert": "Insérer",
+        "filesAndPieces": "Fichiers et pièces"
+      },
+      "pickMenu": {
+        "move": "↑↓ déplacer",
+        "insert": "↵ insérer",
+        "escClose": "échap fermer"
+      },
+      "slashCommands": {
+        "text": "Texte",
+        "headingLevel": "Titre {level}",
+        "hLevel": "H{level}",
+        "bulletedList": "Liste à puces",
+        "numberedList": "Liste numérotée",
+        "toDoList": "Liste de tâches",
+        "quote": "Citation",
+        "code": "Code",
+        "divider": "Séparateur",
+        "linkAFileOr": "Lier un fichier ou une pièce",
+        "mentionSomeone": "Mentionner quelqu’un"
+      },
+      "crepeText": {
+        "placeholder": "Écrivez ici, ou tapez / pour les blocs",
+        "lists": "Listes",
+        "advanced": "Avancé",
+        "image": "Image",
+        "table": "Tableau",
+        "math": "Maths",
+        "bold": "Gras",
+        "italic": "Italique",
+        "strikethrough": "Barré",
+        "inlineCode": "Code en ligne",
+        "inlineMath": "Maths en ligne",
+        "link": "Lien",
+        "upload": "Envoyer",
+        "uploadFile": "Envoyer un fichier",
+        "orPasteLink": "ou collez un lien",
+        "confirm": "Confirmer",
+        "caption": "Écrire une légende",
+        "pasteLink": "Collez un lien…",
+        "searchLanguage": "Chercher un langage",
+        "copy": "Copier",
+        "noResult": "Aucun résultat",
+        "edit": "Modifier",
+        "hide": "Masquer"
+      }
+    },
+    "datePicker": {
+      "noDate": "Aucune date",
+      "date": "Date"
+    },
+    "timeline": {
+      "timeOfDuration": "{time} sur {duration}"
+    }
+  },
+  "files": {
+    "properties": {
+      "propertiesInvalidYaml": "Propriétés · YAML invalide",
+      "properties": "Propriétés ",
+      "frontmatterItemscount": "· frontmatter · {count}",
+      "addProperty": " Ajouter une propriété",
+      "key": "clé",
+      "newPropertyName": "Nom de la nouvelle propriété",
+      "enterToAdd": "Entrée pour ajouter",
+      "invalidYamlFix": "{error} — corrigez-le dans un éditeur de texte ou demandez à l’IA."
+    },
+    "propertyValue": {
+      "fileOrFolder": "+ fichier ou dossier",
+      "add": "+ ajouter"
+    },
+    "markdownFile": {
+      "hint": "Tapez <kbd>/</kbd> pour les blocs · <kbd>@</kbd> pour mentionner ou lier une page · les modifications s’enregistrent automatiquement"
+    }
+  },
+  "helpers": {
+    "inboxView": {
+      "post": "PUBLIER",
+      "access": "ACCÈS",
+      "kind": {
+        "approve": "APPROUVER",
+        "newVersion": "NOUVELLE VERSION",
+        "post": "PUBLIER",
+        "mention": "VOUS A MENTIONNÉ",
+        "sentBack": "RENVOYÉE",
+        "comment": "COMMENTAIRE",
+        "access": "DEMANDE L’ACCÈS"
+      },
+      "now": "MAINTENANT",
+      "minutes": "{minutes} MIN",
+      "hours": "{hours} H",
+      "postAt": "PUBLIER {time}"
+    },
+    "pieceCard": {
+      "dropped": "ABANDONNÉE",
+      "waitsForYou": "VOUS ATTEND",
+      "inReview": "EN RELECTURE",
+      "newVersion": "NOUVELLE VERSION",
+      "sentBack": "RENVOYÉE",
+      "today": "AUJOURD’HUI",
+      "tomorrow": "DEMAIN",
+      "yesterday": "HIER",
+      "views24h": "{views} VUES · 24 H",
+      "platformLive": "{platform} : en ligne",
+      "platformToPost": "{platform} : à publier",
+      "platformFailed": "{platform} : échec"
+    },
+    "pieceStatus": {
+      "dropped": "ABANDONNÉE",
+      "itLeftTheBoard": "Elle a quitté le tableau et le calendrier. Ses pages restent.",
+      "putItBack": "LA REMETTRE",
+      "noStage": "AUCUNE ÉTAPE",
+      "itsStageIsGone": "Son étape a disparu : choisissez-en une autre.",
+      "approveName": "APPROUVER {name}",
+      "nameReviewStep": "{name} · ÉTAPE DE RELECTURE",
+      "nameWaitsForYour": "{name} attend votre accord. Approuvez-la, ou renvoyez-la avec ce qu’il faut changer.",
+      "itWaitsForA": "Elle attend l’accord d’un relecteur.",
+      "nameNewVersionSince": "{name} · NOUVELLE VERSION DEPUIS QUE {who} L’A RENVOYÉE",
+      "seeWhatChangedThen": "Voyez ce qui a changé, puis approuvez ou renvoyez-la encore.",
+      "writeTheBriefThen": "Écrivez le brief, puis faites-la avancer quand elle est prête.",
+      "beingMadeItComes": "En cours de fabrication. Elle revient en relecture quand elle est prête.",
+      "approvedPostItOn": "Approuvée. Publiez-la sur chaque plateforme depuis votre téléphone, puis collez les liens.",
+      "iPostedIt": "JE L’AI PUBLIÉE",
+      "nameLiveOfPostscount": "{name} · {live} SUR {total} PLATEFORMES",
+      "typeNumbers": "SAISIR LES CHIFFRES",
+      "approved": "APPROUVÉE",
+      "you": "VOUS",
+      "aReviewer": "UN RELECTEUR",
+      "yourNote": "Votre note",
+      "theirNote": "Note de {name}",
+      "sentBackBy": "{name} · RENVOYÉE PAR {who}",
+      "sentBackByAgo": "{name} · RENVOYÉE PAR {who} · {ago}",
+      "waitingForNewVersion": "En attente d’une nouvelle version.",
+      "waitingForNewVersionNote": "En attente d’une nouvelle version. {whose} : « {note} »",
+      "suggested": "{name} · SUGGÉRÉ {when}",
+      "noTimeSet": "{name} · AUCUNE HEURE FIXÉE",
+      "stageReview": "{name} · relecture",
+      "waitsForYou": "VOUS ATTEND",
+      "inReview": "EN RELECTURE",
+      "sentBack": "RENVOYÉE",
+      "newVersion": "NOUVELLE VERSION",
+      "youPost": "À VOUS DE PUBLIER",
+      "now": "MAINTENANT",
+      "numbersAreReadAt": "Les chiffres sont relevés à {checkpoints}. Vous pouvez aussi les saisir."
+    },
+    "pieceTable": {
+      "toApprove": "À APPROUVER",
+      "waitsForYou": "VOUS ATTEND",
+      "inReview": "EN RELECTURE",
+      "sentBack": "RENVOYÉE",
+      "approved": "APPROUVÉE"
+    },
+    "pieceViews": {
+      "allPieces": "Toutes les pièces",
+      "toApprove": "À approuver",
+      "nameChannel": "Chaîne {name}",
+      "format": {
+        "video": "Vidéos",
+        "image": "Images",
+        "carousel": "Carrousels",
+        "audio": "Audio"
+      }
+    },
+    "studio": {
+      "videos": "Vidéos",
+      "shortsReelsLongVideos": "Shorts, reels, vidéos longues",
+      "brief": "Brief",
+      "script": "Script",
+      "imagesCarousels": "Images et carrousels",
+      "postsCarouselsThumbnails": "Publications, carrousels, miniatures",
+      "carousels": "Carrousels",
+      "slides": "Diapositives",
+      "audio": "Audio",
+      "podcastsVoiceNotes": "Podcasts, notes vocales",
+      "episodes": "Épisodes",
+      "showNotes": "Notes d’épisode",
+      "text": "Texte",
+      "threadsNewslettersArticles": "Fils, newsletters, articles",
+      "draft": "Brouillon",
+      "role": {
+        "owner": "Propriétaire",
+        "producer": "Producteur",
+        "reviewer": "Relecteur",
+        "viewer": "Lecteur",
+        "agent": "Agent (IA, Claude Code)"
+      },
+      "platform": {
+        "podcast": "Podcast",
+        "blog": "Blog"
+      },
+      "stageKind": {
+        "idea": "Les nouvelles pièces commencent ici",
+        "make": "Travail",
+        "post": "Prête à publier",
+        "live": "Publiée"
+      },
+      "someone": "Quelqu’un",
+      "event": {
+        "created": "{who} l’a créée",
+        "comment": "{who} : {text}",
+        "approved": "{who} a approuvé {stage}",
+        "sentBack": "{who} l’a renvoyée à {stage} : {text}",
+        "stage": "{who} l’a déplacée vers {stage}",
+        "number": "Elle a reçu le numéro {number} sur {channel}",
+        "posted": "{who} l’a publiée",
+        "dropped": "{who} l’a abandonnée",
+        "droppedWhy": "{who} l’a abandonnée : {text}",
+        "restored": "{who} l’a remise"
+      },
+      "templates": {
+        "videoBrief": "# {title}\n\n## Idée\n\n## Sources\n",
+        "videoScript": "## Accroche\n\n## Corps\n\n## Fin\n",
+        "carouselBrief": "# {title}\n\n## Idée\n",
+        "audioBrief": "# {title}\n\n## Invités\n\n## Sujets\n",
+        "draft": "# {title}\n"
+      }
+    },
+    "dates": {
+      "months": {
+        "january": "janvier",
+        "february": "février",
+        "march": "mars",
+        "april": "avril",
+        "may": "mai",
+        "june": "juin",
+        "july": "juillet",
+        "august": "août",
+        "september": "septembre",
+        "october": "octobre",
+        "november": "novembre",
+        "december": "décembre"
+      },
+      "monthsShort": {
+        "jan": "janv.",
+        "feb": "févr.",
+        "mar": "mars",
+        "apr": "avr.",
+        "may": "mai",
+        "jun": "juin",
+        "jul": "juil.",
+        "aug": "août",
+        "sep": "sept.",
+        "oct": "oct.",
+        "nov": "nov.",
+        "dec": "déc."
+      },
+      "weekdaysShort": {
+        "sun": "dim.",
+        "mon": "lun.",
+        "tue": "mar.",
+        "wed": "mer.",
+        "thu": "jeu.",
+        "fri": "ven.",
+        "sat": "sam."
+      },
+      "now": "Maintenant",
+      "minutesAgo": "il y a {minutes} min",
+      "hoursAgo": "il y a {hours} h",
+      "yesterday": "Hier",
+      "todayAt": "Aujourd’hui {time}",
+      "tomorrowAt": "Demain {time}"
+    },
+    "libraryView": {
+      "files": {
+        "one": "{number} FICHIER",
+        "other": "{number} FICHIERS"
+      },
+      "today": "AUJOURD’HUI",
+      "yesterday": "HIER"
+    },
+    "members": {
+      "never": "Jamais",
+      "now": "Maintenant",
+      "minutesAgo": "il y a {minutes} min",
+      "hoursAgo": "il y a {hours} h",
+      "daysAgo": "il y a {days} j",
+      "none": "Aucune"
+    },
+    "upload": {
+      "tooBig": "Ce fichier dépasse la taille d’envoi maximale",
+      "failedStatus": "Échec de l’envoi ({status})",
+      "connectionDropped": "Échec de l’envoi : la connexion a été coupée"
+    },
+    "invite": {
+      "studioRole": {
+        "owner": "Propriétaire : vous dirigez le studio",
+        "producer": "Producteur : vous créez les pièces et les faites avancer",
+        "reviewer": "Relecteur : vous approuvez ou renvoyez",
+        "viewer": "Lecteur : vous voyez le travail et commentez"
+      },
+      "admin": "Admin : vous gérez kovar et tous les studios",
+      "member": "Membre : un propriétaire vous ajoute aux studios",
+      "join": "Rejoindre {name}",
+      "theTeam": "l’équipe",
+      "everyChannel": "Toutes les chaînes, jusqu’à ce qu’un propriétaire limite l’accès",
+      "namesAnd": "{names} et {last}",
+      "channelsOnly": {
+        "one": "La chaîne {names} uniquement",
+        "other": "Les chaînes {names} uniquement"
+      }
+    },
+    "studioPlan": {
+      "rangeADay": "{min}–{max} par jour",
+      "aDay": "{n} par jour"
+    },
+    "studioStats": {
+      "checkpoint24": "24 h",
+      "checkpoint72": "3 jours",
+      "checkpoint168": "7 jours",
+      "hours": "{hours} h"
+    },
+    "auth": {
+      "cancelled": "Annulé, ou la demande de clé d’accès a expiré.",
+      "alreadyHasPasskey": "Cet appareil a déjà une clé d’accès pour Kovar.",
+      "browser": "Navigateur",
+      "browserOnOs": "{browser} sur {os}"
+    }
+  },
+  "home": {
+    "home": {
+      "startAWorkspace": "Créer un espace de travail",
+      "lede": "Un espace de travail est un <b>dossier</b> dans lequel l’IA travaille. Faites-en un studio, puis planifiez, produisez et suivez tout ce que votre équipe publie."
+    },
+    "newWorkspaceForm": {
+      "workspaceNameFolder": "Nom de l’espace (dossier)",
+      "eGPersonal": "ex. perso",
+      "createWorkspace": "Créer l’espace"
+    }
+  },
+  "hooks": {
+    "useRunJob": {
+      "startingOpeningTheSession": "Démarrage… ouverture de la session",
+      "stillQueuedAfter30": "Toujours en attente après 30 s : le planificateur tourne-t-il ?"
+    },
+    "useVoiceCall": {
+      "kovarCanTUse": "kovar ne peut pas utiliser le micro. Autorisez-le dans le navigateur."
+    }
+  },
+  "jobs": {
+    "jobCard": {
+      "cronSchedule": "cron {schedule} · ",
+      "on": "Activée",
+      "off": "Désactivée",
+      "nameEnabled": "{name} activée",
+      "invalidJobFileError": "Fichier de tâche invalide : {error}",
+      "nextRuns": "Prochaines exécutions",
+      "nextRun": "Prochaine exécution",
+      "done": "— terminé",
+      "none": "Aucune",
+      "lastRun": "Dernière exécution",
+      "neverRun": "Jamais exécutée",
+      "contextNotify": "Contexte · notification",
+      "wholeWorkspace": "Tout l’espace de travail",
+      "runningSinceHhmm": "En cours depuis {hhmm}",
+      "watchItRun": " La regarder tourner",
+      "retry": "Réessayer",
+      "runNow": "Lancer maintenant",
+      "deleteName": "Supprimer {name} ?",
+      "theJobFileAnd": "Le fichier de la tâche et son historique sont supprimés. C’est irréversible.",
+      "deleteJob": "Supprimer la tâche",
+      "failedSession": "[Session en échec ↗]",
+      "lastSession": "[Dernière session ↗]",
+      "notify": {
+        "always": "Toujours notifier",
+        "failure": "Seulement en cas d’échec",
+        "never": "Ne jamais notifier"
+      },
+      "jobEnabled": "Tâche activée",
+      "jobPaused": "Tâche en pause",
+      "deleted": "{name} supprimée"
+    },
+    "jobsView": {
+      "jobs": "TÂCHES",
+      "failedToday": "Échecs du jour",
+      "jobsJobscount": "Tâches · {count}",
+      "runHistory": "Historique des exécutions",
+      "newJobInChat": " Nouvelle tâche dans la discussion",
+      "noJobsYet": "Aucune tâche pour l’instant",
+      "askInChatE": "Demandez dans la discussion, ex. « chaque matin à 9 h, mets à jour les chiffres du studio », ou « chaque lundi, réponds à mes mentions dans le studio ».",
+      "lede": "L’IA les exécute toute seule. Créez-en ou modifiez-en une en <b>le demandant dans la discussion</b>."
+    },
+    "runHistory": {
+      "runHistory": "Historique des exécutions",
+      "job": "Tâche",
+      "allJobs": "Toutes les tâches",
+      "all": "toutes",
+      "range": "Période",
+      "last7Days": "7 derniers jours",
+      "last30Days": "30 derniers jours",
+      "allTime": "Depuis toujours",
+      "time": "Heure",
+      "status": "État",
+      "trigger": "Déclencheur",
+      "duration": "Durée",
+      "summary": "Résumé",
+      "actions": "Actions",
+      "now": "Maintenant",
+      "working": "En cours…",
+      "openSession": "[Ouvrir la session ↗]",
+      "noRunsInThis": "Aucune exécution sur cette période."
+    },
+    "helpers": {
+      "days": {
+        "sun": "Le dimanche",
+        "mon": "Le lundi",
+        "tue": "Le mardi",
+        "wed": "Le mercredi",
+        "thu": "Le jeudi",
+        "fri": "Le vendredi",
+        "sat": "Le samedi"
+      },
+      "onceAt": "Une fois · {at}",
+      "cron": "cron {schedule}",
+      "everyDay": "Tous les jours {time}",
+      "weekdays": "En semaine {time}",
+      "onDays": "{days} {time}"
+    }
+  },
+  "memory": {
+    "memoryList": {
+      "empty": "Vide",
+      "deleteTitle": "Supprimer {title}",
+      "nothingMatches": "Aucun résultat.",
+      "nothingYetTheAi": "Rien pour l’instant. L’IA ajoute des souvenirs en apprenant, ou ajoutez-en un.",
+      "add": "Ajouter"
+    },
+    "memoryPanel": {
+      "newMemory": "Nouveau souvenir",
+      "memoryTitle": "Mémoire : {title}",
+      "memory": "Mémoire / ",
+      "new": "Nouveau",
+      "deleteMemory": "Supprimer le souvenir",
+      "eGCommitMessage": "ex. Style des messages de commit",
+      "titleFileName": "Titre (nom du fichier)",
+      "properties": "Propriétés ",
+      "frontmatter": "· frontmatter",
+      "type": "type",
+      "noType": "Aucun type",
+      "about": "sujet",
+      "description": "description",
+      "oneLineWhatThis": "Une ligne : de quoi il s’agit",
+      "scope": "portée",
+      "everyWorkspaceEveryChat": "Tous les espaces, toutes les discussions",
+      "chatsAndJobsIn": "Discussions et tâches de cet espace",
+      "pinned": "épinglé",
+      "pinned2": "Épinglé",
+      "fullTextInEvery": "Texte complet dans chaque prompt",
+      "onlyTheTitleAnd": "Seuls le titre et la ligne sont dans le prompt",
+      "updatedLocalestring": "Mis à jour {date}",
+      "saveMemory": "Enregistrer le souvenir",
+      "hint": "Tapez <kbd>/</kbd> pour les blocs · écrivez-le comme si vous briefiez quelqu’un : l’IA le lit tel quel",
+      "keys": "<kbd>⌘↵</kbd> enregistrer · <kbd>Échap</kbd> annuler"
+    },
+    "memoryView": {
+      "deleteThisMemory": "Supprimer ce souvenir ?",
+      "deleteMemory": "Supprimer le souvenir",
+      "deletedTitle": "« {title} » supprimé",
+      "memory": "MÉMOIRE",
+      "type": "Type",
+      "all": "Tous",
+      "labelS": "{label}s",
+      "searchMemories": "Rechercher dans la mémoire…",
+      "searchMemories2": "Rechercher dans la mémoire",
+      "newMemory": " Nouveau souvenir",
+      "wsKovarMemory": "{ws}/.kovar/memory",
+      "kovarMemory": ".kovar/memory",
+      "deleteBody": "L’IA cesse de savoir <b>{title}</b>. Son fichier <file>{file}</file> est supprimé.",
+      "lede": "Ce que l’IA sait de <b>vous</b> et de <b>votre façon de travailler</b>. Elle le lit à chaque discussion et tâche, et enregistre ce qu’elle apprend — dites-lui « retiens… », ou écrivez-le vous-même."
+    },
+    "promptPreview": {
+      "whatTheAiSees": "Ce que voit l’IA",
+      "whatTheAiSees2": "Ce que voit l’IA ",
+      "addedToEveryPrompt": "· ajouté à chaque prompt dans {ws}",
+      "loading": "Chargement…"
+    },
+    "helpers": {
+      "rule": "Règle",
+      "anInstructionToFollow": "Une consigne à suivre",
+      "preference": "Préférence",
+      "whatYouLike": "Ce que vous aimez",
+      "habit": "Habitude",
+      "howYouUsuallyWork": "Votre façon habituelle de travailler",
+      "fact": "Fait",
+      "contextWorthKnowing": "Un contexte utile à connaître",
+      "everywhere": "Partout",
+      "onlyIn": "Seulement dans {ws}"
+    }
+  },
+  "opencode": {
+    "health": {
+      "vVersion": " · v{version}",
+      "checking": "Vérification",
+      "unreachable": "Injoignable",
+      "restart": "Redémarrer"
+    },
+    "kindSection": {
+      "createdOneN": "{one} « {n} » créé",
+      "docs": "[Docs ↗]",
+      "kovar": "kovar",
+      "edited": "modifié",
+      "filescountFiles": "+{count} fichiers",
+      "inOpencodeJson": "dans opencode.json",
+      "noLowercaseYet": "Aucun élément ({kind}) pour l’instant.",
+      "eGReleaseNotes": "ex. release-notes",
+      "eGReviewer": "ex. reviewer",
+      "eGWriteChangelog": "ex. write-changelog",
+      "newOneName": "Nom du nouvel élément ({one})",
+      "lowercaseLettersDigitsAnd": "Minuscules, chiffres et tirets · Entrée pour créer",
+      "newOne": " Nouveau : {one}"
+    },
+    "library": {
+      "opencode": "OpenCode",
+      "config2": "Configuration",
+      "modelsProvidersMcpServers": "modèles · fournisseurs · serveurs MCP · permissions",
+      "theAiServerS": "Les réglages du serveur IA. Kovar y garde son propre serveur MCP et son agent de tâches.",
+      "edit": "Modifier →",
+      "lede": "La configuration de l’IA dans un seul dossier : sa <b>configuration</b>, ses <b>agents</b>, ses <b>commandes</b> et ses <b>compétences</b>. Chaque discussion et tâche s’en sert."
+    },
+    "libraryFile": {
+      "changedOnDisk": "Modifié sur le disque",
+      "thisFileChangedSince": "Ce fichier a changé depuis que vous l’avez ouvert. Charger cette version ? Vos modifications ici seront perdues.",
+      "loadLatest": "Charger la dernière",
+      "deleteSkill": "Supprimer la compétence ?",
+      "deleteFile": "Supprimer le fichier ?",
+      "thisDeletesWhatThe": "Cela supprime {what}. L’IA ne le verra plus après le prochain redémarrage.",
+      "resetToKovarS": "Revenir à la version de Kovar ?",
+      "resetSkill": "Réinitialiser la compétence",
+      "skillReset": "Compétence réinitialisée",
+      "resetToKovarS2": "Revenir à la version de Kovar",
+      "deleteSkill2": "Supprimer la compétence",
+      "resetSkillBody": "Vos modifications de la compétence « {name} » sont remplacées par la version fournie avec Kovar.",
+      "theSkillAndFiles": "la compétence « {name} » et tous ses fichiers",
+      "quotedPath": "« {path} »"
+    },
+    "opencodeBar": {
+      "opencode": "OPENCODE"
+    },
+    "restartBanner": {
+      "savedTheAiServer": "Enregistré. Le serveur IA charge les agents, commandes et compétences à son démarrage.",
+      "restartAiServer": "Redémarrer le serveur IA"
+    },
+    "skillFiles": {
+      "skillFiles": "Fichiers de la compétence",
+      "referenceMd": "reference.md",
+      "newFileName": "Nom du nouveau fichier",
+      "addFile": " Ajouter un fichier"
+    },
+    "kinds": {
+      "agents": "Agents",
+      "specialisedAssistantsFrontmatterDescript": "Assistants spécialisés. Frontmatter : description, mode (primary · subagent · all), model, tools, permission. La page est le prompt système.",
+      "commands": "Commandes",
+      "reusablePromptsYouRun": "Prompts réutilisables que vous lancez avec /nom dans la discussion. Frontmatter : description, agent, model. $ARGUMENTS est remplacé par ce que vous tapez après la commande.",
+      "skills": "Compétences",
+      "knowHowTheAi": "Un savoir-faire que l’IA charge quand une tâche correspond à sa description. Une compétence est un dossier : SKILL.md (name, description) plus les fichiers auxquels il renvoie."
+    }
+  },
+  "settings": {
+    "chatAppearance": {
+      "aiChatAppearance": "Apparence de la discussion IA",
+      "thisBrowserOpencodeS": "Ce navigateur · réglages propres à opencode",
+      "chatTheme": "Thème de la discussion",
+      "default": "par défaut",
+      "lightDark": "Clair / sombre",
+      "matchKovarSTheme": "Suivre le thème de Kovar",
+      "matchKovarTheme": "Suivre Kovar ({theme})",
+      "chatLightOrDark": "Discussion claire ou sombre",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre",
+      "fontSize": "Taille du texte",
+      "chatFontSize": "Taille du texte de la discussion",
+      "nPx": "{n} px",
+      "panels": "Panneaux",
+      "sounds": "Sons",
+      "chatSounds": "Sons de la discussion",
+      "agentPermissionAndError": "Sons d’agent, de permission et d’erreur",
+      "more": "Plus",
+      "openTheChatOnce": "Ouvrez la discussion une fois dans ce navigateur (⌘J) : sa taille de texte, ses panneaux et ses sons apparaîtront ici.",
+      "changesReloadTheChat": "Les changements rechargent la discussion. Ce que vous modifiez dans la discussion elle-même est conservé.",
+      "resetToKovarDefaults": "Revenir aux réglages de Kovar",
+      "chatBackToKovar": "Discussion revenue aux réglages de Kovar · Matrix, assortie à Kovar",
+      "panel": {
+        "fileTree": "Arborescence des fichiers",
+        "navigation": "Navigation",
+        "search": "Recherche",
+        "status": "Barre d’état",
+        "terminal": "Terminal",
+        "reasoning": "Résumés du raisonnement"
+      }
+    },
+    "inviteForm": {
+      "inviteEmailedToValue1": "Invitation envoyée à {email}",
+      "admin": "Admin",
+      "inviteRole": "Rôle de l’invitation",
+      "to": "à",
+      "workspaceTheyJoin": "Espace qu’il rejoint",
+      "as": "en tant que",
+      "theirRoleInThe": "Son rôle dans le studio",
+      "email": "E-mail",
+      "theInviteIsEmailed": "L’invitation lui est envoyée par e-mail.",
+      "setUpSettingsMail": "Configurez Réglages › E-mail pour l’envoyer ; ou partagez le lien.",
+      "doguYourdomainCom": "dogu@votredomaine.com",
+      "greetsThemAndFills": "L’accueille et remplit son nom",
+      "dogu": "Dogu",
+      "aNoteInThe": "Un mot dans l’e-mail (facultatif)",
+      "sendInvite": "Envoyer l’invitation",
+      "createInviteLink": "Créer un lien d’invitation"
+    },
+    "inviteLink": {
+      "emailedToEmailYou": "Envoyé à {email}. Vous pouvez aussi partager ce lien (jusqu’au {until}) :",
+      "theEmailDidnT": "L’e-mail n’est pas parti : {sendError}",
+      "shareThisLinkIt": "Partagez ce lien (il ne sert qu’une fois, jusqu’au {until}) :",
+      "copyLink": "Copier le lien",
+      "done": "Terminé"
+    },
+    "mailSection": {
+      "sending": "Envoi",
+      "ready": "Prêt",
+      "notSetUp": "Non configuré",
+      "emails": "E-mails",
+      "whatKovarSends": "Ce que kovar envoie",
+      "yourWords": "Vos mots",
+      "kovarSWords": "Les mots de kovar",
+      "edit": "[Modifier]"
+    },
+    "mailTemplatePanel": {
+      "templateSaved": "Modèle enregistré",
+      "useKovarSWords": "Revenir aux mots de kovar ?",
+      "yourVersionOfThis": "Votre version de cet e-mail est remplacée par l’original de kovar.",
+      "useKovarSWords2": "Reprendre les mots de kovar",
+      "emailLabel": "E-mail : {label}",
+      "mailLabel": "E-mail / {label}",
+      "subject": "Objet",
+      "body": "Corps",
+      "aBlankLineStarts": "Une ligne vide commence un nouveau paragraphe. {{link}} seul sur sa ligne devient un bouton.",
+      "placeholders": "Variables",
+      "previewSampleValues": "Aperçu · valeurs d’exemple",
+      "subject2": "Objet :",
+      "labelPreview": "Aperçu : {label}"
+    },
+    "opencodeConfig": {
+      "notSavedErr": "Non enregistré — {err}",
+      "opencodeJsonSavedRestart": "opencode.json enregistré — redémarrez le serveur IA pour l’appliquer",
+      "configChangedOnDisk": "Configuration modifiée sur le disque",
+      "someoneOrOpencodeAt": "Quelqu’un (ou opencode au démarrage) a modifié opencode.json depuis que vous l’avez ouvert. Charger cette version ? Vos modifications ici seront perdues.",
+      "loadLatest": "Charger la dernière",
+      "saveAndRestart": "Enregistrer et redémarrer ?",
+      "youHaveUnsavedChanges": "Vous avez des modifications non enregistrées. Enregistrez-les d’abord pour que le serveur IA redémarre avec.",
+      "saveAndRestart2": "Enregistrer et redémarrer",
+      "aiServerConfig": "Configuration du serveur IA",
+      "aiServerOpencodeJson": "Serveur IA · opencode.json",
+      "vVersion": " · v{version}",
+      "checking": "Vérification",
+      "unreachable": "Injoignable",
+      "modelsProvidersMcpServers": "Modèles, fournisseurs, serveurs MCP, plugins, agents et permissions. ",
+      "docs": "[Docs ↗]",
+      "notCreatedYet": " · pas encore créé",
+      "revert": "Annuler les modifications",
+      "save": "Enregistrer ",
+      "restartAiServer": "Redémarrer le serveur IA",
+      "jsonErrorInvalid": "Erreur JSON · {invalid}",
+      "kovarEntries": "Kovar ajoute son propre serveur MCP <mono>kovar-jobs</mono> et son agent <mono>job</mono> à chaque démarrage du serveur IA : gardez ces entrées. Enregistrer ne change pas le serveur en marche — Redémarrer l’applique."
+    },
+    "orgCard": {
+      "organizationSaved": "Organisation enregistrée",
+      "organization": "Organisation",
+      "whoYourEmailsCome": "L’expéditeur de vos e-mails",
+      "invitesSayJoinThe": "Les invitations disent « rejoignez l’équipe … sur Kovar ». Sans nom, elles utilisent celui du studio.",
+      "namePlaceholder": "ex. Acme Studio",
+      "organizationName": "Nom de l’organisation"
+    },
+    "passkeyRow": {
+      "addedAgo": "ajoutée {ago} · ",
+      "usedAgo": "utilisée {ago}",
+      "neverUsed": "jamais utilisée",
+      "remove": "[Retirer]"
+    },
+    "pendingInvites": {
+      "sentAgainToValue1": "Renvoyée à {email}",
+      "revokeTheInviteFor": "Révoquer l’invitation de {who} ?",
+      "itsLinkStopsWorking": "Son lien cesse de fonctionner.",
+      "revoke": "Révoquer",
+      "waitingToJoin": "En attente d’arrivée",
+      "untilDay": " · jusqu’au {day}",
+      "emailedDay": "envoyée le {day}",
+      "linkOnly": "lien seulement",
+      "sendAgain": "Renvoyer",
+      "newLink": "Nouveau lien",
+      "revoke2": "[Révoquer]",
+      "someoneLinkOnly": "Quelqu’un (lien seulement)",
+      "admin": "Admin",
+      "member": "membre"
+    },
+    "securityPanel": {
+      "newRecoveryCodes": "Nouveaux codes de récupération",
+      "shownOnce": "Affichés une seule fois",
+      "security": "Sécurité",
+      "passkeysSessionsRecovery": "Clés d’accès · sessions · récupération",
+      "passkeys": "Clés d’accès",
+      "removeName": "Retirer « {name} » ?",
+      "thatDeviceWillNo": "Cet appareil ne pourra plus se connecter à Kovar.",
+      "removePasskey": "Retirer la clé d’accès",
+      "nameEGIphone": "Nom, ex. iPhone ou YubiKey",
+      "newPasskeyName": "Nom de la nouvelle clé d’accès",
+      "addPasskey": "Ajouter une clé d’accès",
+      "addOnePerDevice": "Ajoutez-en une par appareil (ou une clé de sécurité) pour ne jamais rester bloqué si vous en perdez une.",
+      "signedInBrowsers": "Navigateurs connectés",
+      "signOutEverywhereElse": "Se déconnecter partout ailleurs",
+      "leftLeft": " ({left} restants)",
+      "signOut": "Se déconnecter",
+      "passkeyRemoved": "Clé d’accès retirée",
+      "passkeyAdded": "Clé d’accès ajoutée",
+      "otherBrowsersSignedOut": "Autres navigateurs déconnectés",
+      "signedOut": "Déconnecté"
+    },
+    "sessionRow": {
+      "thisDevice": "cet appareil",
+      "ipActiveAgo": "{ip} · actif {ago}",
+      "signOut": "[Se déconnecter]"
+    },
+    "settingsView": {
+      "general": "Général",
+      "howKovarLooksIn": "L’apparence de Kovar dans ce navigateur.",
+      "team": "Équipe",
+      "whoIsInThe": "Qui fait partie de l’équipe, son rôle, et les invitations.",
+      "mail": "E-mail",
+      "howKovarSendsEmail": "Comment kovar envoie des e-mails, et lesquels.",
+      "security": "Sécurité",
+      "yourPasskeysRecoveryCodes": "Vos clés d’accès, codes de récupération et appareils connectés.",
+      "howTheAiIs": "Comment l’IA est configurée : la configuration de son serveur, ses agents, commandes et compétences.",
+      "settings": "RÉGLAGES",
+      "aiServer": "Serveur IA",
+      "opencodeJsonAgentsCommands": "opencode.json · agents · commandes · compétences",
+      "theConfigEveryChat": "La configuration utilisée par chaque discussion et tâche, ainsi que les agents, commandes et compétences de l’IA, se trouvent sur la page OpenCode.",
+      "openOpencode": "Ouvrir OpenCode →",
+      "appearance": "Apparence",
+      "thisBrowser": "Ce navigateur",
+      "followTheSystemOr": "Suivre le système, ou en choisir un.",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "smtpForm": {
+      "emailSettingsSaved": "Réglages e-mail enregistrés",
+      "testSentToSentto": "Test envoyé à {sentTo}",
+      "smtpServer": "Serveur SMTP",
+      "port": "Port",
+      "n465Or2465Encrypted": "465 ou 2465 : chiffré",
+      "username": "Nom d’utilisateur",
+      "password": "Mot de passe",
+      "savedAndKeptSealed": "Enregistré et scellé : il ne sera plus jamais affiché.",
+      "saved": "•••••••• enregistré",
+      "change": "[Modifier]",
+      "newPassword": "Nouveau mot de passe",
+      "sendFrom": "Envoyer depuis",
+      "kovarYourdomainCom": "kovar@votredomaine.com",
+      "senderName": "Nom de l’expéditeur",
+      "sendATestTo": "Envoyer un test à…",
+      "sendATestEmail": "Envoyer un e-mail de test à",
+      "sendTest": "Envoyer un test",
+      "serverHelp": "L’hôte SMTP de votre fournisseur d’e-mail",
+      "serverPlaceholder": "smtp.example.com",
+      "usernameHelp": "Le nom d’utilisateur indiqué par votre fournisseur avec ses réglages SMTP",
+      "passwordHelp": "Le mot de passe SMTP de votre fournisseur, ou une clé d’API autorisée à envoyer des e-mails. Conservé scellé, jamais réaffiché.",
+      "fromHelp": "Une adresse sur un domaine depuis lequel votre fournisseur vous laisse envoyer"
+    },
+    "usersPanel": {
+      "admin": "Admin",
+      "viewer": "Lecteur",
+      "removeName": "Retirer {name} ?",
+      "theyWillLoseAccess": "Il perdra l’accès et toutes ses sessions seront fermées.",
+      "userRemoved": "Utilisateur retiré",
+      "failedToRemoveUser": "Impossible de retirer l’utilisateur",
+      "nameIsNowRole": "{name} est maintenant {role}",
+      "failedToChangeRole": "Impossible de changer le rôle",
+      "you": " (vous)",
+      "owner": "Propriétaire",
+      "roleForName": "Rôle de {name}",
+      "team": "Équipe",
+      "value1Members": "{count} membres",
+      "members": "Membres",
+      "inviteSomeone": "Inviter quelqu’un"
+    },
+    "languageCard": {
+      "language": "Langue",
+      "followTheBrowser": "Suivre le navigateur, ou en choisir une. La page se recharge dans la nouvelle langue.",
+      "browser": "Navigateur ({language})"
+    }
+  },
+  "shell": {
+    "accountMenu": {
+      "accountLabel": "Compte — {label}",
+      "signOut": "Se déconnecter",
+      "me": "Moi",
+      "theme": {
+        "system": "système",
+        "light": "clair",
+        "dark": "sombre"
+      }
+    },
+    "chatDock": {
+      "aiChat": "Discussion IA",
+      "aiWs": "IA · {ws}",
+      "whatMainIsShowing": "Ce que montre la vue principale",
+      "contextLabel": "Contexte : {label}",
+      "removeContext": "Retirer le contexte",
+      "exitFullScreenChat": "Quitter le plein écran (Échap)",
+      "fullScreenChatJ": "Discussion en plein écran (⌘⇧J)",
+      "popOutChat": "Détacher la discussion",
+      "collapseChatJ": "Réduire la discussion (⌘J)",
+      "aiChatName": "Discussion IA – {name}",
+      "connected": "Connecté",
+      "connecting": "Connexion…",
+      "escToReturn": "Échap pour revenir",
+      "dragDividerDoubleClick": "Faites glisser le séparateur · double-clic pour revenir à 45 %",
+      "aiChatCollapsed": "Discussion IA (réduite)",
+      "openAiChatJ": "Ouvrir la discussion IA (⌘J)",
+      "aiServerConnected": "Serveur IA connecté",
+      "aiServerConnecting": "Connexion au serveur IA"
+    },
+    "commandPalette": {
+      "askAiQuery": "Demander à l’IA « {query} »…",
+      "askAi": "Demander à l’IA…",
+      "newPiece": "Nouvelle pièce…",
+      "scheduleAnAiJob": "Planifier une tâche IA…",
+      "toggleSplitChat": "Afficher ou masquer la discussion à côté",
+      "commandPalette": "Palette de commandes",
+      "searchOrCommand": "Rechercher ou commande",
+      "searchPiecesPagesJobs": "Rechercher pièces, pages, tâches… ou taper une commande",
+      "esc": "Échap",
+      "move": "↑↓ déplacer",
+      "open": "↵ ouvrir",
+      "openBeside": "⌥↵ ouvrir à côté",
+      "askAi2": "⌘↵ demander à l’IA",
+      "library": "Bibliothèque",
+      "pages": "Pages",
+      "commands": "Commandes"
+    },
+    "dockDivider": {
+      "resizeChatPanel": "Redimensionner le panneau de discussion"
+    },
+    "layout": {
+      "mainView": "Vue principale",
+      "closeSplit": "[Fermer le partage]"
+    },
+    "notifications": {
+      "aiRuns": "Exécutions IA",
+      "noRunsYet": "Aucune exécution pour l’instant.",
+      "allRuns": "[Toutes les exécutions ↗]",
+      "notifications": "Notifications",
+      "notificationsUnread": "Notifications, {unread} non lues"
+    },
+    "paneDivider": {
+      "resizePanes": "Redimensionner les volets"
+    },
+    "paneHeader": {
+      "selected": "Sélectionnée"
+    },
+    "paneRouter": {
+      "nothingToShowHere": "Rien à afficher ici."
+    },
+    "sidebar": {
+      "workspaceNavigation": "Navigation de l’espace",
+      "workspace": "ESPACE",
+      "inbox": "Boîte de réception",
+      "dashboard": "Tableau de bord",
+      "calendar": "Calendrier",
+      "sprints": "Sprints",
+      "library": "Bibliothèque",
+      "startAStudio": "Créer un studio",
+      "views": "Vues",
+      "views2": "VUES",
+      "chat": "Discussion",
+      "runs": "Exécutions",
+      "skillsAgents": "Compétences et agents",
+      "channels": "Chaînes",
+      "formats": "Formats",
+      "studioChannels": {
+        "one": "STUDIO · {count} CHAÎNE",
+        "other": "STUDIO · {count} CHAÎNES"
+      },
+      "failed": "{failed} en échec"
+    },
+    "splitPane": {
+      "makeThisTheMain": "En faire la vue principale",
+      "closePane": "Fermer le volet",
+      "splitPane": "Volet partagé : {title}",
+      "view": "vue"
+    },
+    "tabBar": {
+      "mainSections": "Sections principales",
+      "calendar": "Calendrier",
+      "chat": "Discussion",
+      "moreSectionsAndFiles": "Autres sections et fichiers",
+      "more": "Plus"
+    },
+    "topBar": {
+      "widenTheSidebar": "Élargir la barre latérale (⌘\\)",
+      "collapseTheSidebar": "Réduire la barre latérale (⌘\\)",
+      "searchPiecesFilesPages": "Rechercher pièces, fichiers, pages… ou taper une commande",
+      "searchOrRunA": "Rechercher ou lancer une commande (⌘K)",
+      "runningRunning": "{running} en cours",
+      "idle": "Au repos",
+      "nextNextlabel": "prochaine {nextLabel}",
+      "aiStatusClose": "État de l’IA — fermer la discussion",
+      "aiStatusOpen": "État de l’IA — ouvrir la discussion"
+    },
+    "workspaceSwitcher": {
+      "wsSwitchWorkspace": "{ws} : changer d’espace",
+      "workspaces": "Espaces de travail",
+      "workspaceName": "nom de l’espace",
+      "newWorkspaceName": "Nom du nouvel espace",
+      "create": "Créer",
+      "newWorkspace": "Nouvel espace…"
+    },
+    "helpers": {
+      "opencode": "OpenCode",
+      "studio": {
+        "inbox": "Boîte de réception",
+        "dashboard": "Tableau de bord",
+        "settings": "Réglages du studio",
+        "library": "Bibliothèque",
+        "calendar": "Calendrier des publications",
+        "sprints": "Sprints"
+      }
+    }
+  },
+  "studio": {
+    "agentCard": {
+      "can": "PEUT",
+      "never": "JAMAIS",
+      "access": "ACCÈS"
+    },
+    "agentsSettings": {
+      "aNewTokenFor": "Un nouveau jeton pour {name} ?",
+      "theOldTokenStops": "L’ancien jeton cesse aussitôt de fonctionner : collez la nouvelle commande sur cet ordinateur.",
+      "makeANewToken": "Créer un nouveau jeton",
+      "revokeTheKeyOf": "Révoquer la clé de {keyName} ?",
+      "itStopsWorkingAt": "Elle cesse aussitôt de fonctionner. Ses pièces, pages et commentaires restent.",
+      "revoke": "Révoquer",
+      "builtInOpencodeAi": "INTÉGRÉ · OPENCODE · @AI",
+      "findAndReadPieces": "Trouver et lire les pièces, rédiger idées et briefs, commenter, lire les chiffres et le calendrier",
+      "approveMoveAPiece": "Approuver, faire passer une étape de relecture, publier où que ce soit",
+      "allChannels": "Toutes les chaînes",
+      "openChat": "OUVRIR LA DISCUSSION",
+      "activity": "ACTIVITÉ →",
+      "readAndWritePages": "Lire et écrire les pages, passer une pièce en Production et la renvoyer en relecture, envoyer des vidéos via un lien à usage unique, commenter",
+      "approveAReviewStep": "Approuver une étape de relecture, changer les réglages, publier où que ce soit",
+      "newToken": "NOUVEAU JETON",
+      "revoke2": "RÉVOQUER",
+      "uppercaseAgentMaker": "{name} · AGENT · PRODUCTEUR",
+      "newToken2": "Nouveau jeton",
+      "iCopiedIt": "JE L’AI COPIÉ",
+      "copyItNowIt": "Copiez-le maintenant : il n’est affiché qu’une fois.",
+      "theOldTokenFor": " L’ancien jeton de cet agent a déjà cessé de fonctionner.",
+      "copy": "COPIER",
+      "whereItRuns": "Où il tourne",
+      "handle": "Identifiant",
+      "howItSignsAnd": "Comment il signe et est mentionné",
+      "makeAKey": "Créer une clé",
+      "mcpOverHttps": "MCP SUR HTTPS · @{handle}",
+      "defaultName": "Claude Code · Mac",
+      "used": "UTILISÉ {ago}",
+      "notUsedYet": "PAS ENCORE UTILISÉ",
+      "kovarAiChat": "IA Kovar · discussion",
+      "on": "ACTIF",
+      "assistant": "Agent · Assistant",
+      "maker": "Agent · Producteur",
+      "runIt": "Lancez-la dans un terminal sur cet ordinateur, avec le chemin de votre dossier kovar : elle donne à Claude Code les outils du studio, et il ne peut faire que ce que le rôle Agent · Producteur permet. Derrière Cloudflare Access, ajoutez aussi <code>--env CF_ACCESS_CLIENT_ID=… --env CF_ACCESS_CLIENT_SECRET=…</code> (un jeton de service)."
+    },
+    "calendarAgenda": {
+      "freeFree": " · {free} libres",
+      "nothingPlanned": "Rien de prévu"
+    },
+    "calendarView": {
+      "calendar": "CALENDRIER",
+      "postingCalendar": "Calendrier des publications",
+      "giveAPieceIts": "Donnez son heure à une pièce sur sa page (Publier le). Les heures sont des suggestions : la publication reste entre vos mains.",
+      "oneRowPerChannel": "Une ligne par chaîne. Chaque jour montre son objectif en créneaux ; glissez une pièce prête dans un créneau libre pour lui donner une heure. La publication reste entre vos mains.",
+      "previousWeek": "Semaine précédente",
+      "previousMonth": "Mois précédent",
+      "backToToday": "Revenir à aujourd’hui",
+      "nextWeek": "Semaine suivante",
+      "nextMonth": "Mois suivant",
+      "month": "MOIS",
+      "week": "SEMAINE",
+      "freeSlot": "CRÉNEAU LIBRE",
+      "more": " de plus",
+      "readyNoTimeYet": "Prêtes, sans heure",
+      "readyNoTimeYet2": "PRÊTES · SANS HEURE · {count}",
+      "piecesReadyToPost": "Les pièces prêtes à publier sans heure s’affichent ici.",
+      "timesAreSuggestionsWritten": "Les heures sont des suggestions écrites sur la pièce : vous publiez toujours à la main."
+    },
+    "channelEditor": {
+      "removeTheChannelName": "Retirer la chaîne « {name} » ?",
+      "itsPiecesStayWithout": "Ses pièces restent, sans chaîne. Ses numéros courants sont oubliés.",
+      "removeChannel": "Retirer la chaîne",
+      "addChannel": "Ajouter la chaîne"
+    },
+    "channelForm": {
+      "englishArabicMain": "Anglais, arabe, principale…",
+      "writing": "Écriture",
+      "writingDirection": "Sens d’écriture",
+      "leftToRight": "De gauche à droite",
+      "rightToLeft": "De droite à gauche",
+      "whatItSAbout": "Son sujet · obligatoire",
+      "theTopicTheAngle": "Le sujet, l’angle, ce qui la distingue. L’IA le lit avant de suggérer quoi que ce soit.",
+      "realCrimeCasesNobody": "De vraies affaires criminelles oubliées, racontées en moins d’une minute, preuves à l’écran.",
+      "forWhom": "Pour qui",
+      "curious1834True": "Curieux de 18 à 34 ans, fans de true crime",
+      "language": "Langue",
+      "english": "Anglais",
+      "voice": "Ton",
+      "toneAndStyleWords": "Ton et style ; mots à utiliser ou à éviter.",
+      "calmFactualNoGore": "Calme, factuel, pas de gore",
+      "pillars": "Piliers",
+      "addPillar": "Ajouter un pilier",
+      "coldCasesHeists": "Affaires non résolues, braquages…",
+      "theFewThemesIt": "Les quelques thèmes auxquels elle revient sans cesse. Facultatif, jusqu’à 8.",
+      "platforms": "Plateformes",
+      "addPlatform": "Ajouter une plateforme",
+      "youtubeTiktok": "youtube, tiktok…",
+      "whereItsPiecesAre": "Où ses pièces sont publiées. Vous les publiez vous-même, puis collez les liens.",
+      "piecesADay": "Pièces par jour",
+      "atLeast": "Au moins",
+      "min": "min",
+      "to": "à",
+      "atMost": "Au plus",
+      "max": "max",
+      "aGoalOptional": "Un objectif, facultatif.",
+      "runningNumber": "Numéro courant",
+      "nextPiecePreview": "Prochaine pièce : {preview}",
+      "optionalWriteNWhere": "Facultatif. Écrivez {n} là où va le numéro, ex. AFFAIRE #{n}.",
+      "caseN": "AFFAIRE #{n}"
+    },
+    "channelPace": {
+      "namePostsPerDay": "{name} : publications par jour",
+      "noDailyGoal": "Aucun objectif quotidien",
+      "postedThisWeekGoal": "publiées cette semaine · objectif {goal}",
+      "postedThisWeek": "publiées cette semaine",
+      "postsPerDayLast": "Publications par jour, 14 derniers jours",
+      "daylabelCPosted": "{dayLabel} : {c} publiées"
+    },
+    "channelsSettings": {
+      "aChannelIsOne": "Une chaîne, c’est un public, dans une langue, publié sur une ou plusieurs plateformes. Son sujet, son public et son ton sont la base du travail de l’IA.",
+      "addAChannel": " Ajouter une chaîne"
+    },
+    "connectionsSettings": {
+      "readOnly": "LECTURE SEULE",
+      "kovarReads": "KOVAR LIT",
+      "videoStatsViewsLikes": "Les statistiques vidéo (vues, j’aime, abonnements) de chaque publication, un jour et deux jours après sa mise en ligne.",
+      "kovarNeverUses": "KOVAR N’UTILISE JAMAIS",
+      "when": "QUAND",
+      "accountsPerChannel": "Comptes par chaîne",
+      "platform": "PLATEFORME",
+      "howAPostIs": "COMMENT UNE PUBLICATION EST TROUVÉE",
+      "status": "ÉTAT",
+      "byTheLinkPasted": "Par le lien collé sur « Je l’ai publiée »",
+      "reading": "LECTURE",
+      "aPostIsMatched": "Une publication est reconnue par le lien que vous collez sur « Je l’ai publiée » : aucun autre accès au compte n’est nécessaire.",
+      "s3VideosImages": "S3 · vidéos et images",
+      "connected": "CONNECTÉ",
+      "notSet": "NON CONFIGURÉ",
+      "bucketValue1PrivateUploads": "Bucket {bucket}, privé. Les envois y vont directement via des liens à usage unique fournis par kovar.",
+      "filesAreKeptOn": "Les fichiers sont gardés sur ce serveur. Définissez KOVAR_S3_BUCKET pour les garder dans S3.",
+      "linksToPlayLast": "LES LIENS DE LECTURE DURENT JUSQU’À 12 H",
+      "agentsClaudeCodeAnd": "Agents · Claude Code et autres",
+      "noneYet": "AUCUN POUR L’INSTANT",
+      "workThroughKovarS": "Travaillent via le MCP de kovar avec leur propre clé, comme membres avec leur propre rôle.",
+      "lastCallUppercase": "DERNIER APPEL {when}",
+      "noCallYet": "AUCUN APPEL POUR L’INSTANT",
+      "keys": {
+        "one": "{count} CLÉ",
+        "other": "{count} CLÉS"
+      },
+      "numbersGlyph": "123",
+      "realNumbers": "Vrais chiffres · lus par des agents",
+      "readByAnAgent": "LUS PAR L’IA DE KOVAR OU UN AGENT, AVEC L’OUTIL D’ANALYSE DONT IL DISPOSE · DEMANDEZ-LUI DE « METTRE À JOUR LES CHIFFRES DU STUDIO »",
+      "anyToolSPublish": "Les actions de publication, de brouillon, de réponse ou d’envoi de tout outil : rien ne peut publier via kovar.",
+      "eachPostAtCheckpoints": "Chaque publication à {checkpoints} après que vous avez collé son lien. Un chiffre saisi à la main est conservé et marqué comme le vôtre."
+    },
+    "dashboardView": {
+      "dashboard": "TABLEAU DE BORD",
+      "dashboard2": "Tableau de bord",
+      "dashboards": "Tableaux de bord",
+      "growth": "CROISSANCE",
+      "timeRange": "Période",
+      "lastRDays": "{r} derniers jours",
+      "postedToday": "PUBLIÉES AUJOURD’HUI",
+      "noDailyGoalSet": "AUCUN OBJECTIF QUOTIDIEN",
+      "toApprove": "À APPROUVER",
+      "nothingWaits": "RIEN N’ATTEND",
+      "views24HAvg": "VUES · MOYENNE 24 H",
+      "last10Pieces": "10 DERNIÈRES PIÈCES",
+      "followsRangeDays": "ABONNEMENTS · {range} JOURS",
+      "nameViewsAt24": "{name} · vues à 24 h par jour",
+      "topPiecesViewsAt": "Meilleures pièces · vues à 24 h",
+      "noViewsYetThey": "Pas encore de vues : elles arrivent un jour après la mise en ligne.",
+      "bySeriesPiecesLive": "Par série · pièces en ligne, vues moyennes",
+      "noSeriesHasViews": "Aucune série n’a encore de vues.",
+      "reviewStep": "ÉTAPE DE RELECTURE",
+      "sprint": "SPRINT · ",
+      "leftDaysLeft": "{left} JOURS RESTANTS",
+      "startsStarts": "DÉBUT {starts}",
+      "localestringOfLocalestring2Uppercase": "{value} SUR {target} {label}",
+      "goalBy": "OBJECTIF {goal} D’ICI {when}",
+      "lastDays": "{range} DERNIERS JOURS",
+      "numbersAreReadBy": "Les chiffres sont ceux saisis sur chaque pièce, ou lus par un agent avec un outil d’analyse, à {checkpoints}. kovar ne lit jamais les plateformes lui-même."
+    },
+    "fileAside": {
+      "deleteName": "Supprimer « {name} » ?",
+      "itIsDeletedFor": "Il est supprimé pour tout le monde, et les pages qui l’affichent le perdent. C’est irréversible.",
+      "deleteFile": "Supprimer le fichier",
+      "fileName": "Fichier : {name}",
+      "doc": "DOC",
+      "file": "FICHIER",
+      "uploadedBy": "ENVOYÉ PAR",
+      "when": "QUAND",
+      "size": "TAILLE",
+      "usedIn": "UTILISÉ DANS",
+      "noPiece": "Aucune pièce",
+      "folder": "DOSSIER",
+      "noFolder": "Aucun dossier",
+      "stored": "STOCKÉ",
+      "inTheStudioBucket": "Dans le bucket du studio",
+      "onThisServer": "Sur ce serveur",
+      "download": "TÉLÉCHARGER",
+      "addToAPiece": "Ajouter à une pièce",
+      "onAPiece": "SUR UNE PIÈCE",
+      "addToPiece": "AJOUTER À LA PIÈCE",
+      "moveToAFolder": "Déplacer vers un dossier",
+      "move": "DÉPLACER",
+      "delete": "SUPPRIMER…"
+    },
+    "inboxDetail": {
+      "aPiece": "Une pièce",
+      "noCutYet": "PAS ENCORE DE MONTAGE",
+      "whatUppercaseSaid": "CE QUE {name} A DIT",
+      "whatItSays": "CE QU’ELLE DIT",
+      "sendBack": "RENVOYER…",
+      "setTheirChannels": "DÉFINIR SES CHAÎNES →",
+      "postIt": "LA PUBLIER →",
+      "openPiece": "OUVRIR LA PIÈCE →",
+      "readItMarkIt": "Lu ? Marquez-le Fait et il passe dans l’onglet Fait.",
+      "doneWithItIt": "Terminé ? Il quitte « Vous attend » dès que vous décidez ; rien à effacer à la main."
+    },
+    "inboxView": {
+      "inbox": "RÉCEPTION",
+      "inbox2": "Boîte de réception",
+      "filter": "Filtrer",
+      "needsYouWaitingcount": "VOUS ATTEND · {count}",
+      "all": "TOUT",
+      "nothingNeedsYou": "Rien ne vous attend",
+      "noScriptToApprove": "Aucun script à approuver, rien à publier, personne ne vous attend. Le prochain apparaîtra ici.",
+      "nothingClearedInThe": "Rien de traité ces 30 derniers jours.",
+      "selected": "Sélectionné",
+      "allCaughtUp": "Vous êtes à jour.",
+      "piecesStillMovingMaking": " Pièces encore en mouvement : {making} en cours de fabrication."
+    },
+    "libraryFilters": {
+      "all": "TOUT",
+      "video": "VIDÉO",
+      "image": "IMAGE",
+      "audio": "AUDIO",
+      "docs": "DOCS",
+      "name": "NOM",
+      "kind": "Type",
+      "uploadedBy": "Envoyé par",
+      "byUppercase": "PAR · {name}",
+      "anyone": "N’importe qui",
+      "onAPiece": "Sur une pièce",
+      "onAPieceOr": "Sur une pièce ou non",
+      "onNoPiece": "Sur aucune pièce",
+      "order": "Ordre",
+      "newestFirst": "Les plus récents d’abord",
+      "oldestFirst": "Les plus anciens d’abord",
+      "byName": "Par nom",
+      "biggestFirst": "Les plus gros d’abord",
+      "piece": {
+        "any": "DANS UNE PIÈCE",
+        "yes": "SUR UNE PIÈCE",
+        "no": "SUR AUCUNE PIÈCE"
+      },
+      "sort": {
+        "newest": "PLUS RÉCENTS",
+        "oldest": "PLUS ANCIENS",
+        "size": "PLUS GROS"
+      }
+    },
+    "libraryGrid": {
+      "more": " de plus…"
+    },
+    "libraryView": {
+      "noLibrary": "Pas de bibliothèque",
+      "allFiles": "Tous les fichiers",
+      "onPieces": "Sur des pièces",
+      "library": "BIBLIOTHÈQUE",
+      "searchFiles": "Rechercher des fichiers",
+      "folder": "+ DOSSIER",
+      "upload": " ENVOYER",
+      "folders": "Dossiers",
+      "removeTheFolderName": "Retirer le dossier {name}",
+      "folderName": "Nom du dossier",
+      "dropFilesHereOr": "Déposez des fichiers ici, ou envoyez-les",
+      "noFilesHere": "Aucun fichier ici",
+      "logosStickersFontsMusic": "Logos, autocollants, polices, musique, échantillons de voix, rushes. ",
+      "videosGoStraightTo": "Les vidéos vont directement dans le bucket du studio ; rien n’est gardé sur ce serveur.",
+      "theyAreKeptOn": "Ils sont gardés sur ce serveur jusqu’à ce qu’un bucket de studio soit configuré.",
+      "nothingMatchesTheseChips": "Rien ne correspond à ces filtres et à cette recherche.",
+      "chooseFiles": "CHOISIR DES FICHIERS"
+    },
+    "memberRow": {
+      "kovarRole": "{role} Kovar",
+      "nameSRole": "Rôle de {name}",
+      "moreForName": "Plus pour {name}",
+      "seesNoneTickedEvery": "VOIT (AUCUNE COCHÉE : TOUTES LES CHAÎNES)",
+      "removeFromTheStudio": "Retirer du studio",
+      "everything": "Tout"
+    },
+    "membersSettings": {
+      "removeNameFromThe": "Retirer {name} du studio ?",
+      "theyKeepTheirKovar": "Il garde son compte kovar, mais ne voit plus ce studio.",
+      "person": "PERSONNE",
+      "sees": "VOIT",
+      "passkeys": "CLÉS D’ACCÈS",
+      "lastSeen": "VU POUR LA DERNIÈRE FOIS",
+      "pendingInvite": "INVITATION EN ATTENTE",
+      "linkExpiresInMax": " · le lien expire dans {max} jours",
+      "copyLink": "COPIER LE LIEN",
+      "makesANewLink": "Crée un nouveau lien (l’ancien cesse de fonctionner) et le copie",
+      "sentAgainAndThe": "Renvoyé, et le nouveau lien est copié",
+      "newLinkCopied": "Nouveau lien copié",
+      "revoke": "RÉVOQUER",
+      "someoneAlreadyInKovar": "Quelqu’un déjà dans kovar",
+      "addSomeoneAlreadyIn": "Ajouter quelqu’un déjà dans kovar…",
+      "theirRole": "Son rôle",
+      "addToTheStudio": "Ajouter au studio"
+    },
+    "newPiecePanel": {
+      "newPiece": "Nouvelle pièce",
+      "newPiece2": "NOUVELLE PIÈCE",
+      "addASeriesIn": "Ajoutez d’abord une série dans les réglages du studio : une nouvelle pièce en reprend la clé et les pages.",
+      "title": "TITRE",
+      "whatItSAbout": "De quoi il s’agit",
+      "keyAlreadyHasThis": "{key} a déjà ce titre ({stageNameOf}). ",
+      "openIt": "L’ouvrir",
+      "fromTheSeries": " · de la série",
+      "nameFromSeries": "{name} (de la série)",
+      "noChannelYet": "Pas encore de chaîne",
+      "sprint": "Sprint",
+      "startsWithFromThe": "COMMENCE PAR · MODÈLES DE {key}",
+      "toCreateEscTo": "⌘↵ POUR CRÉER · ÉCHAP POUR FERMER",
+      "createPiece": "CRÉER LA PIÈCE",
+      "pagesHint": "{pages}. Tapez @ pour mentionner quelqu’un : il le verra dans sa boîte de réception.",
+      "firstPage": "{name} (votre texte va en haut)"
+    },
+    "pageEditor": {
+      "editedByNameofAgo": "Modifié par {nameOf} · {ago}",
+      "nameofChangedThisPage": "{nameOf} a modifié cette page pendant que vous tapiez.",
+      "yourTextIsnT": "Votre texte n’est pas encore enregistré. Gardez le vôtre (il remplace le sien) ou prenez le sien.",
+      "keepMine": "Garder le mien",
+      "takeTheirs": "Prendre le sien",
+      "emptyPage": "Page vide"
+    },
+    "pageTabs": {
+      "removeThePageName": "Retirer la page « {name} » ?",
+      "itsTextIsDeleted": "Son texte est supprimé pour tout le monde.",
+      "removePage": "Retirer la page",
+      "pageName": "Nom de la page",
+      "pages": "Pages",
+      "doubleClickToRename": "Double-cliquez pour renommer",
+      "removeName": "Retirer {name}",
+      "page": " Page"
+    },
+    "phoneToday": {
+      "dayDayTotal": "JOUR {day}/{total}",
+      "nextNext": "PROCHAINE {next}",
+      "needsYouItemscount": "VOUS ATTEND · {count}",
+      "nothingWaitsForYou": "Rien ne vous attend. Les nouvelles relectures, publications et mentions arrivent ici."
+    },
+    "pieceBanner": {
+      "sendBack": "RENVOYER…"
+    },
+    "pieceComment": {
+      "sentItBackTo": "l’a renvoyée à {str}",
+      "removeThisComment": "Supprimer ce commentaire",
+      "you": "Vous"
+    },
+    "pieceFigure": {
+      "noCutYet": "Pas encore de montage",
+      "dropTheVideoHere": "Déposez la vidéo ici, ou ajoutez-la.",
+      "addTheVideo": "Ajouter la vidéo",
+      "whichCut": "Quel montage",
+      "cutName": "MONTAGE · {name}",
+      "fromS3": "DEPUIS S3",
+      "onTheServer": "SUR LE SERVEUR"
+    },
+    "pieceFilesList": {
+      "filesFilescount": "FICHIERS · {count}",
+      "add": "+ AJOUTER",
+      "dropFilesHereFootage": "Déposez les fichiers ici : rushes, montages, couvertures."
+    },
+    "pieceLog": {
+      "commentsAndDecisions": "Commentaires et décisions",
+      "commentsDecisions": "Commentaires et décisions",
+      "commentAtTimecodePaused": "COMMENTAIRE À {timecode} · IMAGE EN PAUSE",
+      "comment": "COMMENTAIRE",
+      "whatShouldChangeHere": "Que faut-il changer ici ? @ pour mentionner",
+      "comment2": "Commenter"
+    },
+    "pieceNoAccess": {
+      "noAccess": "PAS D’ACCÈS",
+      "yourRoleLetsYou": "Votre rôle vous permet de voir {sees}. Demandez l’accès et les propriétaires du studio le recevront dans leur boîte de réception ; cette page affichera la pièce dès qu’ils ajouteront la chaîne.",
+      "asked": "DEMANDÉ",
+      "askForAccess": "DEMANDER L’ACCÈS",
+      "backToMyPieces": "RETOUR À MES PIÈCES",
+      "noChannelYet": "aucune chaîne pour l’instant",
+      "channelsOnly": {
+        "one": "la chaîne {names} uniquement",
+        "other": "les chaînes {names} uniquement"
+      },
+      "and": " et "
+    },
+    "piecePipeline": {
+      "pipeline": "Pipeline"
+    },
+    "piecePosts": {
+      "postsYouPostBy": "PUBLICATIONS · VOUS PUBLIEZ À LA MAIN",
+      "close": "FERMER",
+      "iPostedIt": "JE L’AI PUBLIÉE →",
+      "state": {
+        "live": "EN LIGNE",
+        "todo": "À PUBLIER",
+        "failed": "ÉCHEC",
+        "gone": "RETIRÉE"
+      },
+      "viewsAt": "{views} · {hours} H"
+    },
+    "pieceProps": {
+      "dropKey": "Abandonner {key} ?",
+      "itLeavesTheBoard": "Elle quitte le tableau. Ses pages restent, et vous pouvez la remettre depuis sa page.",
+      "dropIt": "L’abandonner",
+      "stage": "Étape",
+      "number": "NUMÉRO",
+      "givenAtName": "Attribué à {name}",
+      "sprint": "Sprint",
+      "madeBy": "FAIT PAR",
+      "postAt": "PUBLIER LE",
+      "postAt2": "Publier le",
+      "noTimeYet": "Pas encore d’heure",
+      "dropThisPiece": "[Abandonner cette pièce]"
+    },
+    "pieceView": {
+      "pieces": "← Pièces",
+      "thisPieceIsGone": "Cette pièce n’existe plus",
+      "title": "Titre",
+      "previousPiece": "Pièce précédente",
+      "nextPiece": "Pièce suivante",
+      "aboutThisPiece": "À propos de cette pièce"
+    },
+    "pieceViewTabs": {
+      "savedViews": "Vues enregistrées",
+      "removeView": "[Retirer la vue]",
+      "removeTheViewName": "Retirer la vue {name}",
+      "view": "+ VUE",
+      "filterThePiecesFirst": "Filtrez d’abord les pièces, puis enregistrez-le comme vue",
+      "saveThisFilterAs": "Enregistrer ce filtre comme vue",
+      "nameThisView": "Nommez cette vue",
+      "nameOfTheNew": "Nom de la nouvelle vue",
+      "filter": "FILTRER",
+      "everyChannel": "Toutes les chaînes",
+      "everyFormat": "Tous les formats",
+      "stage": "Étape",
+      "everyStage": "Toutes les étapes",
+      "onlyWhatWaitsFor": "Seulement ce qui attend une relecture",
+      "showDroppedPieces": "Afficher les pièces abandonnées",
+      "clearTheFilter": "[Effacer le filtre]",
+      "group": "GROUPER · ",
+      "stageChannel": "ÉTAPE / CHAÎNE",
+      "stageAndChannel": "Étape et chaîne",
+      "stageOnly": "Étape seulement"
+    },
+    "piecesBoard": {
+      "aReviewStepApprove": "Une étape de relecture : approuver ou renvoyer",
+      "add": "+ AJOUTER",
+      "next": "PROCHAIN {number}"
+    },
+    "piecesEmpty": {
+      "noPiecesYet": "PAS ENCORE DE PIÈCES",
+      "yourStudioIsReady": "Votre studio est prêt. Commencez par une idée.",
+      "aPieceIsOne": "Une pièce, c’est une chose que vous publierez : une vidéo, une image, un carrousel. Elle traverse votre pipeline ({road}) et s’affiche ici.",
+      "newPiece": "+ NOUVELLE PIÈCE",
+      "adjustThePipeline": "AJUSTER LE PIPELINE",
+      "orAskTheAi": "ou demandez à l’IA : “donne-moi 10 idées",
+      "forSeries": " pour {series}"
+    },
+    "piecesSelectionBar": {
+      "theyLeaveTheBoard": "Elles quittent le tableau et le calendrier. Vous pouvez remettre chacune depuis sa page.",
+      "drop": "Abandonner",
+      "idscountSelected": "{count} sélectionnées",
+      "idscountSelected2": "{count} SÉLECTIONNÉES",
+      "drop2": "ABANDONNER",
+      "clearSelection": "Effacer la sélection",
+      "droppedReason": "Abandonnée depuis le tableau des pièces",
+      "dropPieces": {
+        "one": "Abandonner {count} pièce ?",
+        "other": "Abandonner {count} pièces ?"
+      }
+    },
+    "piecesTable": {
+      "key": "CLÉ",
+      "no": "N°",
+      "title": "TITRE",
+      "postAt": "PUBLIER LE",
+      "platforms": "PLATEFORMES",
+      "views24h": "VUES 24 H",
+      "follows24h": "ABONNEMENTS 24 H",
+      "noPiecesHere": "Aucune pièce ici.",
+      "select": "Sélectionner",
+      "selectKey": "Sélectionner {key}"
+    },
+    "piecesView": {
+      "stage": "étape",
+      "everyVideoImageCarousel": "Chaque vidéo, image, carrousel ou publication de votre studio, de l’idée à la mise en ligne.",
+      "newPiece": " NOUVELLE PIÈCE",
+      "noSeriesYetA": "Pas encore de série. Une série est un type de pièce que vous faites encore et encore : ajoutez-en une dans les réglages du studio."
+    },
+    "piecesViewSwitch": {
+      "board": "TABLEAU",
+      "table": "TABLE",
+      "calendar": "CALENDRIER"
+    },
+    "pipelineSettings": {
+      "for": "POUR",
+      "doneBy": "FAIT PAR",
+      "numbers": "CHIFFRES",
+      "stageName": "Nom de l’étape",
+      "whatThisStageIs": "À quoi sert cette étape",
+      "whoDoesValue1": "Qui fait {stage}",
+      "youClaudeCode": "Vous, Claude Code…",
+      "review": "Relecture",
+      "yes": "Oui",
+      "no": "Non",
+      "sendBackTo": "Renvoyer à",
+      "backStaysHere": "Renvoi : reste ici",
+      "backToName": "Renvoi à {name}",
+      "numbers2": "Chiffres",
+      "here": "Ici",
+      "moveNameUp": "Monter {name}",
+      "moveNameDown": "Descendre {name}",
+      "removeName": "Retirer {name}",
+      "addStage": "+ AJOUTER UNE ÉTAPE",
+      "aNumberingStageGives": "Une étape de numérotation donne à une pièce le prochain numéro courant de sa chaîne.",
+      "undoChanges": "Annuler les modifications",
+      "savePipeline": "Enregistrer le pipeline",
+      "oneStageMustBe": "Une étape doit être celle où commencent les nouvelles pièces."
+    },
+    "postLinks": {
+      "postLinks": "Liens des publications",
+      "filtercountPostscountLive": "{live}/{total} en ligne",
+      "httpsPasteTheLink": "https://… (collez le lien une fois publiée)",
+      "iPostedIt": "Je l’ai publiée",
+      "notPostedYet": "Pas encore publiée",
+      "numbersPlatformlabel": "Chiffres · {platformLabel}",
+      "views": " vues",
+      "likes": " j’aime",
+      "typed": "saisi",
+      "noneYetAnAgent": "Aucun pour l’instant : un agent les lit, ou saisissez-les."
+    },
+    "postNumbersForm": {
+      "after": "Après",
+      "views": "Vues",
+      "likes": "J’aime",
+      "follows": "Abonnements"
+    },
+    "rolesSettings": {
+      "seePiecesPagesVideos": "Voir les pièces, pages, vidéos",
+      "createWriteMoveUpload": "Créer, écrire, déplacer, envoyer, abandonner",
+      "approveOrSendBack": "Approuver ou renvoyer une étape de relecture",
+      "comment2": "Commenter",
+      "postingNumbers": "PUBLICATION ET CHIFFRES",
+      "markPostedPasteLinks": "Marquer publié, coller les liens",
+      "typeOrRefreshNumbers": "Saisir ou actualiser les chiffres",
+      "studio": "STUDIO",
+      "channelsSeriesPipelineSprints": "Chaînes, séries, pipeline, sprints",
+      "membersRolesAgents": "Membres, rôles, agents",
+      "yes": " OUI",
+      "no": "— NON",
+      "theOwnerCanFixed": " LE PROPRIÉTAIRE PEUT, FIXE",
+      "always": "TOUJOURS",
+      "permission": "PERMISSION",
+      "agent": "AGENT",
+      "keys": "CLÉS",
+      "no2": "non",
+      "yes2": "oui",
+      "alwaysTrueWhateverThe": "TOUJOURS VRAI, QUEL QUE SOIT LE RÔLE",
+      "nobodyAndNothingCan": "Personne ni rien ne peut publier, programmer ou se connecter à un compte social depuis kovar : cette action n’existe pas.",
+      "aReviewStepNeeds": "Une étape de relecture demande une personne : l’« approbation » d’un agent est refusée.",
+      "everyChangeIsIn": "Chaque changement figure dans l’activité de la pièce : qui, quoi, quand, depuis le web, le téléphone ou un agent."
+    },
+    "sendBackModal": {
+      "sendItBack": "La renvoyer",
+      "cancel": "ANNULER",
+      "sendBack": "RENVOYER",
+      "backTo": "Renvoyer à",
+      "whatToChangeRequired": "CE QU’IL FAUT CHANGER · OBLIGATOIRE",
+      "includeMyCommentsOn": "Inclure mes commentaires sur la vidéo",
+      "thePieceShowsSent": "La pièce affiche « Renvoyée » jusqu’à l’arrivée d’une nouvelle version.",
+      "newVersion": "Une nouvelle version, avec votre note",
+      "fixedAgain": "Corrigée et refaite, avec votre note",
+      "startOver": "Repartir du brief",
+      "changeFirst": "Il faut d’abord changer : {stage}",
+      "includeComments": {
+        "one": "Inclure mon commentaire sur la vidéo ({times})",
+        "other": "Inclure mes {count} commentaires sur la vidéo ({times})"
+      }
+    },
+    "seriesEditor": {
+      "brief": "Brief",
+      "removeTheSeriesName": "Retirer la série « {name} » ?",
+      "onlyASeriesWithout": "Seule une série sans pièces peut être retirée.",
+      "removeSeries": "Retirer la série",
+      "key": "Clé",
+      "videoCarouselAudio": "vidéo, carrousel, audio…",
+      "aNewPieceStarts": "Une nouvelle pièce commence avec",
+      "pageName": "Nom de la page",
+      "removeThePageName": "Retirer la page {name}",
+      "nameTemplate": "Modèle de {name}",
+      "markdownTitleBecomesThe": "Markdown ; {title} devient le titre de la pièce",
+      "page": " Page",
+      "addSeries": "Ajouter la série",
+      "piecesExample": "Pièces : {key}-1, {key}-2…",
+      "keyPlaceholder": "CLÉ"
+    },
+    "seriesSettings": {
+      "startsWith": "Commence par ",
+      "brief": "BRIEF",
+      "edit": "[MODIFIER]",
+      "addASeries": " Ajouter une série",
+      "channelKey": "{channel} · CLÉ {key}",
+      "anyChannel": "TOUTE CHAÎNE"
+    },
+    "sprintEndModal": {
+      "endTheSprint": "Terminer le sprint",
+      "notYet": "PAS ENCORE",
+      "endMoveMove": "TERMINER ET DÉPLACER {move}",
+      "endTheSprint2": "TERMINER LE SPRINT",
+      "piecesLive": "PIÈCES EN LIGNE",
+      "notFinished": "NON TERMINÉES",
+      "untickToLeaveWithout": " · DÉCOCHEZ POUR LAISSER SANS SPRINT",
+      "moveToUppercase": "DÉPLACER VERS « {sprint} »",
+      "leaveWithoutASprint": "LAISSER SANS SPRINT",
+      "moveTo": "Déplacer vers",
+      "toName": "Vers {name}",
+      "toNoSprint": "Vers aucun sprint",
+      "theSprintKeepsIts": "Le sprint garde ses chiffres pour le tableau de bord. Rien n’est supprimé."
+    },
+    "sprintPanel": {
+      "deleteTheSprintName": "Supprimer le sprint « {name} » ?",
+      "itsPiecesStayIn": "Ses pièces restent, sans sprint. Sa progression saisie est perdue.",
+      "deleteSprint": "Supprimer le sprint",
+      "sprintName": "Sprint : {name}",
+      "newSprint": "Nouveau sprint",
+      "editSprint": "Modifier le sprint",
+      "n10kFollowers": "10 k abonnés",
+      "starts": "Début",
+      "ends": "Fin",
+      "goal": "Objectif",
+      "whatThisSprintIs": "À quoi sert ce sprint, en une phrase.",
+      "n10000FollowersOn": "10 000 abonnés sur au moins une chaîne",
+      "targetNumber": "Nombre visé",
+      "optionalYouTypeThe": "Facultatif. Vous saisissez la progression.",
+      "counting": "On compte",
+      "followers": "abonnés",
+      "createSprint": "Créer le sprint"
+    },
+    "sprintPieces": {
+      "piecesInThisSprint": "Pièces de ce sprint",
+      "piecesInThisSprint2": "Pièces de ce sprint · {count}",
+      "addAPieceTo": "Ajouter une pièce à ce sprint",
+      "addAPiece": "Ajouter une pièce…",
+      "endTheSprint": "TERMINER LE SPRINT…",
+      "whenTheSprintEnds": "À la fin du sprint, les pièces non terminées passent au suivant ; vous choisissez lesquelles.",
+      "endedWith": {
+        "one": "Ce sprint s’est terminé avec {count} pièce non terminée.",
+        "other": "Ce sprint s’est terminé avec {count} pièces non terminées."
+      }
+    },
+    "sprintPill": {
+      "sprintGoal": "SPRINT · {goal}",
+      "today": " aujourd’hui",
+      "dayOf": {
+        "one": "Jour {day} sur {total} · {count} jour restant",
+        "other": "Jour {day} sur {total} · {count} jours restants"
+      }
+    },
+    "sprintProgress": {
+      "progress": "Progression",
+      "youTypeTheUppercase": "VOUS SAISISSEZ : {label}",
+      "lastMonthday": " · DERNIER : {monthDay}",
+      "labelByDay": "{label} par jour",
+      "dayValue1NotYet": "Jour {day} : pas encore",
+      "dayValue1LocalestringLabel": "Jour {day} : {value} {label}",
+      "goalLineLocalestring": "LIGNE D’OBJECTIF · {target}",
+      "todaySLabel": "{label} du jour",
+      "soFar": "{label} jusqu’ici",
+      "soFarGoal": "{label} jusqu’ici, face à la ligne d’objectif"
+    },
+    "sprintsView": {
+      "sprints": "SPRINTS",
+      "sprints2": "Sprints",
+      "edit": "MODIFIER",
+      "newSprint": "+ NOUVEAU SPRINT",
+      "ofLocalestringUppercase": "SUR {target} {label}",
+      "postedThisSprint": "PUBLIÉES CE SPRINT",
+      "targetUppercase": "OBJECTIF {label}",
+      "noDailyGoalSet": "AUCUN OBJECTIF QUOTIDIEN",
+      "hitsAbove100kViews": "SUCCÈS AU-DELÀ DE 100 K VUES",
+      "viewsAt24H": "VUES À 24 H",
+      "labelGoal": "{label} · OBJECTIF {target}",
+      "phase": {
+        "now": "En cours",
+        "next": "À venir",
+        "past": "Terminé"
+      },
+      "clockNow": "SPRINT · JOUR {day} SUR {total} · {left} JOURS RESTANTS",
+      "clockNext": "DÉBUT {day} · {total} JOURS",
+      "clockPast": "TERMINÉ {day}",
+      "goalBy": "Objectif : {goal} d’ici le {day}.",
+      "paceNeeded": " Rythme nécessaire à partir d’aujourd’hui : environ {pace} par jour.",
+      "whatIsASprint": "Un sprint est un objectif sur quelques semaines (« 10 000 abonnés d’ici le 26 décembre ») avec les pièces faites pour l’atteindre.",
+      "progress": "PROGRESSION",
+      "count": "compte"
+    },
+    "storageInfo": {
+      "storage": "Stockage",
+      "storage2": "STOCKAGE",
+      "pagesLists": "Pages et listes",
+      "inKovarSDatabase": "Dans la base de données de kovar, partagée par le web, le téléphone et l’IA",
+      "videosImages": "Vidéos et images",
+      "onThisServerS": "Sur le disque de ce serveur (définissez KOVAR_S3_BUCKET pour les garder dans S3)",
+      "posting": "Publication",
+      "neverByKovarYou": "Jamais par kovar : vous publiez, puis collez les liens",
+      "bucket": "Bucket S3 <b>{bucket}</b> · privé · les liens durent jusqu’à 12 h"
+    },
+    "studioInvite": {
+      "makesPiecesPostsPlans": "Fait les pièces, publications, plans",
+      "approvesOrSendsBack": "Approuve ou renvoie",
+      "seesComments": "Voit, commente",
+      "runsTheStudioAnd": "Gère le studio et ses réglages",
+      "inviteEmailedToValue1": "Invitation envoyée à {email}",
+      "linkCopied": "Lien copié",
+      "uppercaseMembers": "{role} · MEMBRES",
+      "inviteSomeone": "Inviter quelqu’un",
+      "sendInvite": "ENVOYER L’INVITATION",
+      "createTheLink": "CRÉER LE LIEN",
+      "sees": "VOIT",
+      "everything": "Tout",
+      "nameChannel": "Chaîne {name}",
+      "inviteLinkOneUse": "LIEN D’INVITATION · USAGE UNIQUE · EXPIRE DANS 7 JOURS",
+      "emailedToUppercase": "ENVOYÉ À {email} · ",
+      "copyLink": "COPIER LE LIEN",
+      "theEmailDidnT": "L’e-mail n’est pas parti : {sendError}",
+      "sendTheLinkYourself": "Envoyez le lien vous-même (message, e-mail) s’il n’a pas été envoyé. La première personne qui l’ouvre rejoint avec ces droits ; vous pouvez les changer à tout moment.",
+      "emailOptional": "E-mail · facultatif",
+      "emailedToThemWhen": "Envoyé par e-mail une fois Réglages › E-mail configuré.",
+      "nameYourdomainCom": "nom@votredomaine.com",
+      "nameOptional": "Nom · facultatif",
+      "greetsThemAndFills": "L’accueille et remplit son nom",
+      "dana": "Dana"
+    },
+    "studioNameForm": {
+      "studioName": "Nom du studio",
+      "rename": "Renommer"
+    },
+    "studioNoAccess": {
+      "noAccessStudio": "PAS D’ACCÈS · STUDIO",
+      "youReInKovar": "Vous êtes dans kovar, mais pas encore dans ce studio",
+      "askAnOwnerOr": "Demandez à un propriétaire ou un admin de vous ajouter dans Réglages du studio › Membres. Dès que c’est fait, cette page affiche le studio."
+    },
+    "studioSettings": {
+      "studio": "STUDIO",
+      "itsNameAndWhere": "Son nom, et l’endroit où ses éléments sont gardés.",
+      "channels": "CHAÎNES",
+      "channels2": "Chaînes",
+      "whereTheStudioPosts": "Où le studio publie : les plateformes, la langue, l’objectif quotidien et le numéro courant de chaque chaîne.",
+      "pipeline": "Pipeline",
+      "theStagesEveryPiece": "Les étapes que traverse chaque pièce. Une étape de relecture attend une personne : approuver la fait avancer, renvoyer la ramène à l’étape choisie, avec votre note.",
+      "seriesFormats": "SÉRIES ET FORMATS",
+      "seriesFormats2": "Séries et formats",
+      "aSeriesIsA": "Une série est un type de pièce que votre studio fait encore et encore : sa chaîne, son format et les pages avec lesquelles commence une nouvelle pièce.",
+      "members": "MEMBRES",
+      "members2": "Membres",
+      "peopleSignInWith": "Les personnes se connectent avec une clé d’accès. Chacune a un rôle, et peut être limitée à certaines chaînes.",
+      "roles": "RÔLES",
+      "rolesPermissions": "Rôles et permissions",
+      "whatEachRoleMay": "Ce que chaque rôle peut faire. Un membre limité à certaines chaînes ne voit et n’agit que sur celles-ci.",
+      "connections": "CONNEXIONS",
+      "connections2": "Connexions",
+      "whereRealNumbersFiles": "D’où viennent les vrais chiffres, les fichiers et les agents. Chaque connexion ici est en lecture seule vis-à-vis des réseaux sociaux.",
+      "storage": "STOCKAGE",
+      "storage2": "Stockage",
+      "whereTheStudioS": "Où vivent les pages, fichiers et publications du studio.",
+      "settings": "RÉGLAGES",
+      "invite": " INVITER",
+      "onlyTheStudioS": "Seuls les propriétaires du studio ajoutent des membres et définissent les rôles.",
+      "agents": "Agents",
+      "aiThatWorksIn": "Une IA qui travaille dans le studio via le MCP de kovar, comme un membre avec son propre rôle. Aucun agent ne peut publier : kovar n’a pas d’outil de publication."
+    },
+    "studioSetup": {
+      "newStudio": "NOUVEAU STUDIO",
+      "steps": "Étapes",
+      "startAStudio": "Créer un studio",
+      "onePlaceForEverything": "Un seul endroit pour tout ce que votre équipe fait et publie.",
+      "studioName": "Nom du studio",
+      "whatDoYouMake": "Que faites-vous ? Choisissez-en un ou plusieurs",
+      "everyStudioStartsWith": "Chaque studio commence avec ce pipeline : Idée → Script (relecture) → Production → Vérification finale (relecture) → À publier → En ligne. Vous pourrez changer ses étapes et relectures plus tard.",
+      "yourChannels": "Vos chaînes",
+      "aChannelIsOne": "Une chaîne, c’est un public, dans une langue, publié sur une ou plusieurs plateformes. Dites de quoi parle chacune : l’équipe et l’IA partent de là.",
+      "removeThisChannel": "Retirer cette chaîne",
+      "anotherChannel": "+ UNE AUTRE CHAÎNE",
+      "yourSeries": "Vos séries",
+      "aSeriesIsA": "Une série est un type de pièce que vous faites encore et encore. Sa clé nomme ses pièces (VID-1, VID-2…), et une nouvelle pièce commence avec ses pages.",
+      "key": "Clé",
+      "n18LettersOr": "1 à 8 lettres ou chiffres",
+      "whereFilesAreKept": "Où les fichiers sont gardés",
+      "pagesCommentsAndLists": "Les pages, commentaires et listes vivent dans la base de données de kovar. Les vidéos et images vont dans le bucket du studio s’il est configuré (KOVAR_S3_BUCKET), sinon sur ce serveur.",
+      "inviteYourTeam": "Invitez votre équipe",
+      "eachPersonGetsA": "Chaque personne reçoit un lien (par e-mail si l’e-mail est configuré) et rejoint avec une clé d’accès, directement dans ce studio avec le rôle choisi. Vous pouvez aussi le faire plus tard dans Réglages › Membres.",
+      "back": "← RETOUR",
+      "channelN": "Chaîne {n}",
+      "startsWith": "Commence par {pages}",
+      "stepOf": "ÉTAPE {step} SUR {total} · VOUS POURREZ TOUT CHANGER PLUS TARD",
+      "stepName": {
+        "name": "Nom et ce que vous faites",
+        "channels": "Chaînes",
+        "series": "Séries et modèles",
+        "storage": "Stockage",
+        "invite": "Invitez votre équipe"
+      },
+      "stepWord": {
+        "name": "NOM",
+        "channels": "CHAÎNES",
+        "series": "SÉRIES",
+        "storage": "STOCKAGE",
+        "invite": "INVITER"
+      },
+      "mainChannel": "Principale",
+      "openTheStudio": "OUVRIR LE STUDIO →",
+      "createTheStudio": "CRÉER LE STUDIO →",
+      "nextStep": "SUIVANT · {step} →"
+    },
+    "tableColumns": {
+      "columnsShown": "COLONNES · {shown}"
+    },
+    "uploadProgress": {
+      "uploading": "Envoi en cours",
+      "saving": "ENREGISTREMENT",
+      "uploadingPct": "ENVOI · {pct} %"
+    },
+    "viewsChart": {
+      "localestringViews": "{views} VUES",
+      "titleLocalestringViewsOver": "{title} : {views} vues sur {days} jours",
+      "monthdayLocalestringViews": "{day} : {views} vues"
+    },
+    "fileCard": {
+      "kind": {
+        "video": "VIDÉO",
+        "image": "IMAGE",
+        "audio": "AUDIO",
+        "doc": "DOC",
+        "file": "FICHIER"
+      }
+    }
+  },
+  "voice": {
+    "talkHero": {
+      "talkToKovar": "Parler à kovar",
+      "kovarLiveVoice": "kovar · voix en direct",
+      "askWhatSWaiting": "Demandez ce qui attend, ouvrez une pièce à voix haute, ou envoyez un agent chercher, écrire des accroches et remplir des briefs pendant que vous continuez à parler.",
+      "thingsToSay": "Choses à dire",
+      "hangUp": "Raccrocher (⌘⇧.)",
+      "talkToKovar2": "Parler à kovar (⌘⇧.)"
+    },
+    "voiceBuddy": {
+      "voiceCallWithKovar": "Appel vocal avec kovar",
+      "close": "Fermer",
+      "hangUpEsc": "Raccrocher · Échap",
+      "status": {
+        "opening": "Ouverture du micro",
+        "connecting": "Connexion",
+        "listening": "À l’écoute",
+        "thinking": "Réflexion",
+        "speaking": "Parle",
+        "closed": "Appel terminé"
+      }
+    },
+    "voiceCall": {
+      "hangUp": "Raccrocher (⌘⇧.)",
+      "talkToKovar": "Parler à kovar (⌘⇧.)"
+    },
+    "helpers": {
+      "hungUpAfterTwo": "Raccroché après deux minutes de silence.",
+      "tool": {
+        "studioOverview": "Regarde le studio",
+        "findPieces": "Cherche des pièces",
+        "readPiece": "Lit une pièce",
+        "openPage": "Ouvre une page",
+        "memoryRead": "Lit la mémoire",
+        "memorySave": "Enregistre en mémoire",
+        "webSearch": "Cherche sur le web",
+        "sendAgent": "Lance un agent",
+        "tellAgent": "Parle à un agent",
+        "stopAgent": "Arrête un agent",
+        "listAgents": "Vérifie les agents",
+        "agentReport": "Lit un rapport"
+      },
+      "examples": {
+        "waiting": "Qu’est-ce qui m’attend ?",
+        "openNext": "Ouvre la prochaine pièce en Vérification finale",
+        "sendAgent": "Envoie un agent : trois accroches pour BIX-7",
+        "remember": "Retiens : les chiffres d’abord dans chaque accroche"
+      },
+      "headline": {
+        "wakingUp": "Le studio",
+        "theStudio": "se réveille…",
+        "allEars": "Je suis tout ouïe.",
+        "goOn": "Allez-y.",
+        "onIt": "Je m’en occupe.",
+        "oneSec": "Une seconde…",
+        "heres": "Voici",
+        "theThing": "la chose.",
+        "justSayIt": "Dites-le, simplement.",
+        "makesItHappen": "kovar s’en charge."
+      },
+      "tapToTalk": "Touchez pour parler",
+      "connecting": "Connexion…",
+      "tapToHangUp": "Touchez pour raccrocher"
+    }
+  },
+  "server": {
+    "notFound": "Introuvable",
+    "unknownHost": "Hôte inconnu",
+    "cloudflareAccessIsRequired": "Cloudflare Access est requis",
+    "crossSiteRequestRefused": "Requête intersites refusée",
+    "crossOriginRequestRefused": "Requête d’une autre origine refusée",
+    "signInRequired": "Connexion requise",
+    "notSignedIn": "Non connecté",
+    "ownerAccessRequired": "Accès propriétaire requis",
+    "tooManyAttemptsTry": "Trop de tentatives, réessayez plus tard",
+    "confirmWithYourPasskey": "Confirmez d’abord avec votre clé d’accès",
+    "kovarIsAlreadySet": "kovar est déjà configuré",
+    "startAgainTheSetup": "Recommencez : la configuration a expiré",
+    "startAgainTheSign": "Recommencez : la connexion a expiré",
+    "pickTheWorkspaceThey": "Choisissez l’espace qu’il rejoint",
+    "notAStudioYet": "{workspace} n’est pas encore un studio : créez d’abord son studio",
+    "unknownChannel": "Chaîne inconnue",
+    "thatInviteIsGone": "Cette invitation n’existe plus",
+    "inviteInvalid": "Ce code d’invitation est invalide ou a expiré",
+    "missingInviteCode": "Code d’invitation manquant",
+    "startAgainTheRegistration": "Recommencez : l’inscription a expiré",
+    "userNotFound": "Utilisateur introuvable",
+    "cannotRemoveYourself": "Impossible de vous retirer vous-même",
+    "startAgainAddingThe": "Recommencez : l’ajout de la clé d’accès a expiré",
+    "thePasskeyCouldNot": "La clé d’accès n’a pas pu être vérifiée",
+    "cannotRemoveTheLast": "Impossible de retirer la dernière clé d’accès",
+    "aiNotConfigured": "Le serveur IA n’est pas configuré",
+    "unauthorized": "Non autorisé",
+    "testWhereTo": "Où l’envoyer ? Ajoutez votre e-mail dans Réglages › Équipe, ou tapez une adresse",
+    "testFailed": "Le test n’est pas parti : {detail}",
+    "noSuchEmail": "E-mail introuvable",
+    "internalError": "Erreur interne",
+    "notValidJson": "JSON invalide : {detail}",
+    "theConfigChangedOn": "La configuration a changé sur le disque depuis que vous l’avez ouverte",
+    "aiNotSupervised": "Le serveur IA n’a pas redémarré : il ne tourne pas sous le superviseur de kovar. Redémarrez-le une fois à la main (pnpm dev:opencode, ou redéployez).",
+    "aiDidNotComeBack": "Le serveur IA s’est arrêté mais n’est pas revenu en moins d’une minute — consultez ses journaux",
+    "skillMdIsMissing": "SKILL.md est manquant",
+    "notAnAgentCommand": "Pas un fichier d’agent, de commande ou de compétence : {rel}",
+    "noSuchFile": "Fichier introuvable : {rel}",
+    "theFileChangedOn": "Le fichier a changé sur le disque depuis que vous l’avez ouvert",
+    "onlyAWholeSkill": "Seul un dossier de compétence entier peut être supprimé",
+    "useLowercaseLettersDigits": "Utilisez des minuscules, des chiffres et des tirets, ex. « code-review »",
+    "nameExists": "« {name} » existe déjà",
+    "notAKovarSkill": "« {name} » n’est pas une compétence kovar",
+    "aiServerUnreachable": "Serveur IA injoignable : {detail}",
+    "movingAPieceTo": "Passer une pièce à {name} revient aux personnes : ce sont elles qui publient",
+    "needsReviewFirst": "{name} demande d’abord la relecture d’une personne : déplacez-la là et dites-le",
+    "thisWorkspaceIsNot": "Cet espace n’est pas encore un studio",
+    "keyNotForStudio": "Cette clé n’ouvre pas ce studio",
+    "youAreNotA": "Vous n’êtes pas membre de ce studio",
+    "roleCannot": "Votre rôle ({role}) ne permet pas cela ici",
+    "unknownPiece": "Pièce inconnue",
+    "thisPieceIsIn": "Cette pièce est dans la chaîne {channel}",
+    "theBucketAnswered": "Le bucket a répondu {status}",
+    "badFileKey": "Clé de fichier invalide",
+    "thisFileIsBigger": "Ce fichier dépasse la taille d’envoi maximale",
+    "unknownFile": "Fichier inconnu",
+    "unknownFolder": "Dossier inconnu",
+    "filesGoToThe": "Les fichiers vont dans le bucket",
+    "alreadyUploaded": "Déjà envoyé",
+    "fileDidNotArrive": "Le fichier n’est pas arrivé : renvoyez-le",
+    "stillUploading": "Envoi en cours",
+    "notALink": "{platform} : ce n’est pas un lien",
+    "theLinkMustStart": "{platform} : le lien doit commencer par https://",
+    "notPlatformLink": "{platform} : ce n’est pas un lien {platform}",
+    "onlyAnOwnerOr": "Seul un propriétaire ou un admin peut créer un studio",
+    "thisWorkspaceIsAlready": "Cet espace est déjà un studio",
+    "theKeyIsAlready": "La clé {key} est déjà utilisée",
+    "unknownSeries": "Série inconnue",
+    "thisSeriesHasPieces": "Cette série a des pièces : elle peut seulement être renommée",
+    "unknownSprint": "Sprint inconnu",
+    "youAlreadySeeThis": "Vous voyez déjà cette pièce",
+    "unknownPage": "Page inconnue",
+    "aPieceKeepsAt": "Une pièce garde au moins une page",
+    "unknownComment": "Commentaire inconnu",
+    "onlyItsWriterCan": "Seul son auteur peut supprimer un commentaire",
+    "channelNotOn": "Cette chaîne ne publie pas sur {platform}",
+    "unknownPost": "Publication inconnue",
+    "postNotLive": "Cette publication n’est pas encore en ligne",
+    "unknownItem": "Élément inconnu",
+    "unknownPerson": "Personne inconnue",
+    "ownsEveryStudio": "{name} est {role} de kovar : il possède tous les studios",
+    "notAMember": "Pas membre",
+    "handleTaken": "@{handle} est l’identifiant d’un membre : choisissez-en un autre",
+    "unknownKey": "Clé inconnue",
+    "unknownWorkspace": "Espace de travail inconnu « {name} »",
+    "unknownThing": "{what} inconnu « {file} »",
+    "invalidJobName": "Nom de tâche invalide : {name}",
+    "jobNotFound": "Tâche « {name} » introuvable",
+    "unknownMemory": "Souvenir inconnu « {name} »",
+    "aMemoryCalledAlready": "Un souvenir nommé « {name} » existe déjà",
+    "voiceClosed": "L’appel vocal s’est fermé (code {code})",
+    "voiceKeptDropping": "L’appel vocal n’arrêtait pas de couper",
+    "voiceNeedsKey": "La voix a besoin d’une clé Gemini : ajoutez GEMINI_API_KEY au .env de kovar et redémarrez-le.",
+    "aiHandleTaken": "@ai est l’IA de kovar : choisissez-en un autre"
+  }
+}
