@@ -5,8 +5,9 @@
 **/node_modules
 **/dist
 data
-docs
 .env
 .env.*
 !.env.example
 *.log
+ai-server/dev.sh
+ai.env

@@ -1,21 +1,28 @@
-# Production stack, deployed by Dokploy (Compose type, source = this git repo).
-# Zero trust: nothing here is published. `cloudflared` opens an outbound tunnel to Cloudflare, and
-# Cloudflare Access checks who you are before a request reaches `api` (which checks the Access token
-# again, then your passkey session). No Dokploy domain, no open port. See README → Deploy.
+# kovar in Docker. One image, several roles; which ones run is your choice (COMPOSE_PROFILES):
+#
+#   (none)       the studio app alone: pieces, pages, review, calendar, Library, team. No AI.
+#   ai           adds the AI server (opencode) and the job scheduler: chat, jobs, memory, @ai.
+#   tunnel       adds a Cloudflare tunnel as the way in (no open port needed).
+#
+# e.g. COMPOSE_PROFILES=ai,tunnel in your .env (or Dokploy → Environment). Every setting is in
+# .env.example; README → Deploy shows the usual setups.
 
 x-common: &common
   build: .
-  image: zync:latest
+  image: kovar:latest
   restart: unless-stopped
   environment: &env
     TZ: ${TZ:-UTC}
     WORKSPACES_ROOT: /workspace
-    OPENCODE_URL: http://opencode:4096
-    # opencode's server password (HTTP Basic, user "opencode"): opencode, the api and the scheduler
-    # share it. The browser never sees it: the api adds it to everything it forwards to opencode.
-    OPENCODE_PASSWORD: ${OPENCODE_PASSWORD:?set OPENCODE_PASSWORD to a long random string, e.g. openssl rand -hex 32}
-    # The app's public address (used in notification links), e.g. https://zync.levende.net
+    OPENCODE_URL: ${OPENCODE_URL:-http://opencode:4096}
+    # The AI server's password (HTTP Basic, user "opencode"): opencode, the api and the scheduler share
+    # it, and setting it is what turns the AI on. The browser never sees it.
+    OPENCODE_PASSWORD: ${OPENCODE_PASSWORD:-}
     APP_URL: ${APP_URL:-}
+    NTFY_URL: ${NTFY_URL:-}
+    NTFY_TOPIC: ${NTFY_TOPIC:-}
+    NTFY_TOKEN: ${NTFY_TOKEN:-}
+    NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
   volumes:
     - ${WORKSPACES_HOST_DIR:?set WORKSPACES_HOST_DIR to the host folder holding your workspaces}:/workspace
 
@@ -23,66 +30,75 @@ services:
   api:
     <<: *common
     command: ["api"]
-    expose:
-      - "3001"
+    # Published on this machine only by default, for a reverse proxy here (Traefik, Caddy, nginx…).
+    # With the tunnel as the only way in, it can stay that way; KOVAR_PUBLISH=0.0.0.0:3001 opens it.
+    ports:
+      - "${KOVAR_PUBLISH:-127.0.0.1:3001}:3001"
     environment:
       <<: *env
-      APP_URL: ${APP_URL:?set APP_URL to the address you open zync at, e.g. https://zync.example.com}
+      APP_URL: ${APP_URL:?set APP_URL to the address you open kovar at, e.g. https://kovar.example.com}
       # Settings → AI server edits opencode's config file through the shared volume.
-      ZYNC_OPENCODE_CONFIG: /opencode-config/opencode.json
-      # Passkeys and sessions: a volume only this container mounts — never a workspace the AI can read.
-      ZYNC_AUTH_DIR: /zync-auth
-      # Cloudflare Access (Zero Trust → Access → your application → Overview → AUD tag).
+      KOVAR_OPENCODE_CONFIG: /opencode-config/opencode.json
+      # The database (accounts, passkeys, sessions, the studios): a volume only this container mounts,
+      # never a workspace the AI can read. The AI reaches studios only through the internal port.
+      KOVAR_DATA_DIR: /kovar-data
+      # An identity check in front of kovar (optional): Cloudflare Access.
       CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:-}
       CF_ACCESS_AUD: ${CF_ACCESS_AUD:-}
       CF_ACCESS_EMAIL: ${CF_ACCESS_EMAIL:-}
-      # Sign-in alerts (new sign-in, lockouts, passkey changes) go to the same ntfy topic as job runs.
-      NTFY_URL: ${NTFY_URL:-https://ntfy.sh}
-      NTFY_TOPIC: ${NTFY_TOPIC:-}
-      NTFY_TOKEN: ${NTFY_TOKEN:-}
-      # Settings → Connections: the login secrets of Google, Slack and Telegram, in a volume only this
-      # container mounts. Google needs an OAuth client (README → Connections).
-      ZYNC_CONNECTIONS_DIR: /zync-connections
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
-      # The AI reads connected accounts through the internal port 3002 with this token (any long
-      # random string, e.g. `openssl rand -hex 32`). Unset: the AI can't read them.
-      ZYNC_INTERNAL_TOKEN: ${ZYNC_INTERNAL_TOKEN:-}
+      # The AI's tools reach kovar through the internal port with this token (AI only).
+      KOVAR_INTERNAL_TOKEN: ${KOVAR_INTERNAL_TOKEN:-}
+      KOVAR_INTERNAL_PORT: ${KOVAR_INTERNAL_PORT:-}
+      # The studio Library: any S3-compatible bucket, else the kovar-data volume.
+      KOVAR_S3_ENDPOINT: ${KOVAR_S3_ENDPOINT:-}
+      KOVAR_S3_REGION: ${KOVAR_S3_REGION:-}
+      KOVAR_S3_ACCESS_KEY: ${KOVAR_S3_ACCESS_KEY:-}
+      KOVAR_S3_SECRET_KEY: ${KOVAR_S3_SECRET_KEY:-}
+      KOVAR_S3_BUCKET: ${KOVAR_S3_BUCKET:-}
+      KOVAR_MEDIA_DIR: ${KOVAR_MEDIA_DIR:-/kovar-data/media}
+      KOVAR_MAX_UPLOAD_MB: ${KOVAR_MAX_UPLOAD_MB:-}
+      KOVAR_UPLOAD_LINK_MIN: ${KOVAR_UPLOAD_LINK_MIN:-}
+      KOVAR_PLATFORMS: ${KOVAR_PLATFORMS:-}
+      KOVAR_NUMBERS_CHECKPOINTS: ${KOVAR_NUMBERS_CHECKPOINTS:-}
+      KOVAR_WATCH_IGNORE: ${KOVAR_WATCH_IGNORE:-}
+      JOB_DEFAULT_AGENT: ${JOB_DEFAULT_AGENT:-}
+      KOVAR_SEARCH_MODEL: ${KOVAR_SEARCH_MODEL:-}
+      # The voice (the mic): Gemini Live, held here so the key never reaches the browser. AI only.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      KOVAR_VOICE_MODEL: ${KOVAR_VOICE_MODEL:-}
+      KOVAR_VOICE: ${KOVAR_VOICE:-}
+      KOVAR_VOICE_SEARCH: ${KOVAR_VOICE_SEARCH:-}
     volumes:
       - ${WORKSPACES_HOST_DIR}:/workspace
       - opencode-config:/opencode-config
-      - zync-auth:/zync-auth
-      - zync-connections:/zync-connections
-    # `default`: opencode and the scheduler. `tunnel`: cloudflared. Not on dokploy-network, so other
-    # Dokploy apps can't reach it, and no port is published.
+      - kovar-data:/kovar-data
+    # `default`: opencode and the scheduler. `tunnel`: cloudflared, when used.
     networks: [default, tunnel]
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:3001/zync/api/health"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:3001/kovar/api/health"]
       interval: 30s
       timeout: 5s
       retries: 3
 
   opencode:
     <<: *common
+    profiles: [ai]
     command: ["opencode"]
     expose:
       - "4096"
     networks: [default]
+    # Your AI providers' keys, whichever you use (Anthropic, OpenAI, OpenRouter, a company gateway…),
+    # as NAME=value lines in ai.env next to this file: only this container gets them. Reference them
+    # as {env:NAME} in the AI server's config (Settings → AI server).
+    env_file:
+      - path: ai.env
+        required: false
     environment:
       <<: *env
-      # Provider keys: set whichever you use in Dokploy → Environment. Referenced as {env:…}
-      # from opencode/opencode.json (seeded into the opencode-config volume on first start).
-      CODEX_ILIAD_API_KEY: ${CODEX_ILIAD_API_KEY:-}
-      SCW_SECRET_KEY: ${SCW_SECRET_KEY:-}
-      SCW_PROJECT_ID: ${SCW_PROJECT_ID:-}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       OPENCODE_LOG_LEVEL: ${OPENCODE_LOG_LEVEL:-info}
-      # Forwarded to zync's MCP server (connected accounts, read through the api's internal port).
-      ZYNC_INTERNAL_TOKEN: ${ZYNC_INTERNAL_TOKEN:-}
-      ZYNC_API_INTERNAL_URL: http://api:3002
+      # Forwarded to kovar's MCP server, which reaches kovar only through the api's internal port.
+      KOVAR_INTERNAL_TOKEN: ${KOVAR_INTERNAL_TOKEN:-}
+      KOVAR_API_INTERNAL_URL: http://api:${KOVAR_INTERNAL_PORT:-3002}
     volumes:
       - ${WORKSPACES_HOST_DIR}:/workspace
       - opencode-config:/home/node/.config/opencode
@@ -90,24 +106,24 @@ services:
 
   scheduler:
     <<: *common
+    profiles: [ai]
     command: ["scheduler"]
     environment:
       <<: *env
-      JOB_TIMEOUT_MIN: ${JOB_TIMEOUT_MIN:-30}
-      NTFY_URL: ${NTFY_URL:-https://ntfy.sh}
-      NTFY_TOPIC: ${NTFY_TOPIC:-}
-      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      JOB_TIMEOUT_MIN: ${JOB_TIMEOUT_MIN:-}
+      JOB_DEFAULT_AGENT: ${JOB_DEFAULT_AGENT:-}
     depends_on:
       - opencode
 
-  # The only way in: an outbound tunnel to Cloudflare (Zero Trust → Networks → Tunnels → your
-  # tunnel's token), public hostname → http://api:3001, behind an Access application.
+  # A way in without an open port: an outbound tunnel to Cloudflare (Zero Trust → Networks → Tunnels
+  # → your tunnel's token), public hostname → http://api:3001, ideally behind an Access application.
   cloudflared:
     image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
     restart: unless-stopped
     command: ["tunnel", "--no-autoupdate", "run"]
     environment:
-      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set CLOUDFLARE_TUNNEL_TOKEN (Cloudflare Zero Trust tunnel)}
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
     # Its own network, shared with `api` only: whatever route is set in the Cloudflare dashboard,
     # the tunnel can't reach opencode or the scheduler directly.
     networks: [tunnel]
@@ -115,8 +131,7 @@ services:
       - api
 
 volumes:
-  zync-auth:
-  zync-connections:
+  kovar-data:
   opencode-config:
   opencode-data:
 
