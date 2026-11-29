@@ -7,7 +7,10 @@ import { useConfirm, useToast } from '../components/Dialog'
 import { LazyCodeEditor } from '../components/LazyCodeEditor'
 import { SaveStatus } from '../components/SaveStatus'
 import { StatusBadge } from '../components/StatusBadge'
+import { Trans } from '../components/Trans'
 import { errorMessage } from '../helpers/format'
+import { t } from '../i18n/t'
+import { IconRetry } from '../icons'
 import type { SaveState } from '../types/save'
 import { jsonError } from './helpers'
 
@@ -52,7 +55,7 @@ export function OpencodeConfig() {
     const content = textRef.current ?? text ?? ''
     const err = jsonError(content)
     if (err) {
-      toast(`Not saved — ${err}`, 'bad')
+      toast(t('settings.opencodeConfig.notSavedErr', { err }), 'bad')
       return false
     }
     setState('saving')
@@ -60,16 +63,16 @@ export function OpencodeConfig() {
       const res = await api.saveOpencodeConfig(content, base)
       setBase(res.mtime)
       setState((textRef.current ?? content) === content ? 'saved' : 'dirty')
-      toast('opencode.json saved — restart the AI server to apply')
+      toast(t('settings.opencodeConfig.opencodeJsonSavedRestart'))
       return true
     } catch (caught) {
       setState('dirty')
       const msg = errorMessage(caught)
       if (/changed on disk/i.test(msg)) {
         const ok = await confirm({
-          title: 'Config changed on disk',
-          body: 'Someone (or opencode at start-up) changed opencode.json since you opened it. Load that version? Your edits here are discarded.',
-          confirmLabel: 'Load latest',
+          title: t('settings.opencodeConfig.configChangedOnDisk'),
+          body: t('settings.opencodeConfig.someoneOrOpencodeAt'),
+          confirmLabel: t('settings.opencodeConfig.loadLatest'),
           destructive: true,
         })
         if (ok) await reload()
@@ -81,9 +84,9 @@ export function OpencodeConfig() {
   const restart = async () => {
     if (state !== 'saved') {
       const ok = await confirm({
-        title: 'Save and restart?',
-        body: 'You have unsaved changes. Save them first so the AI server restarts with them.',
-        confirmLabel: 'Save and restart',
+        title: t('settings.opencodeConfig.saveAndRestart'),
+        body: t('settings.opencodeConfig.youHaveUnsavedChanges'),
+        confirmLabel: t('settings.opencodeConfig.saveAndRestart2'),
       })
       if (!ok || !(await save())) return
     }
@@ -91,7 +94,7 @@ export function OpencodeConfig() {
     try {
       const h = await api.restartOpencode()
       qc.setQueryData(['opencode-health'], h)
-      toast(`AI server restarted${h.version ? ` · v${h.version}` : ''}`)
+      toast(h.version ? t('common.aiServerRestartedVersion', { version: h.version }) : t('common.aiServerRestarted'))
     } catch (err) {
       toast(errorMessage(err), 'bad')
     } finally {
@@ -111,50 +114,57 @@ export function OpencodeConfig() {
 
   const h = health.data
   return (
-    <section className="card" style={{ gap: 14 }} aria-label="AI server config">
+    <section className="card" style={{ gap: 'var(--sp-4)' }} aria-label={t('settings.opencodeConfig.aiServerConfig')}>
       <div className="card-h" style={{ marginBottom: 0 }}>
-        <span className="t">AI server · opencode.json</span>
+        <span className="t">{t('settings.opencodeConfig.aiServerOpencodeJson')}</span>
         <span className="row g8">
           {h?.healthy ? (
-            <StatusBadge state="ok">Running{h.version ? ` · v${h.version}` : ''}</StatusBadge>
+            <StatusBadge state="ok">
+              {t('common.running')}
+              {h.version ? t('settings.opencodeConfig.vVersion', { version: h.version }) : ''}
+            </StatusBadge>
           ) : health.isLoading ? (
-            <StatusBadge state="scheduled">Checking</StatusBadge>
+            <StatusBadge state="scheduled">{t('settings.opencodeConfig.checking')}</StatusBadge>
           ) : (
-            <StatusBadge state="failed">Unreachable</StatusBadge>
+            <StatusBadge state="failed">{t('settings.opencodeConfig.unreachable')}</StatusBadge>
           )}
         </span>
       </div>
       <div className="row between wrap g12">
         <div className="col g4" style={{ minWidth: 0 }}>
           <span className="small muted">
-            Models, providers, MCP servers, plugins, agents and permissions.{' '}
+            {t('settings.opencodeConfig.modelsProvidersMcpServers')}
             <a className="link" href="https://opencode.ai/docs/config/" target="_blank" rel="noreferrer">
-              [Docs ↗]
+              {t('settings.opencodeConfig.docs')}
             </a>
           </span>
           <span className="mono-s muted trunc" title={data?.path}>
             {data?.path ?? '…'}
-            {data && !data.exists && ' · not created yet'}
+            {data && !data.exists && t('settings.opencodeConfig.notCreatedYet')}
           </span>
         </div>
         <div className="row g8">
-          <SaveStatus state={state} style={{ marginRight: 4 }} />
+          <SaveStatus state={state} style={{ marginInlineEnd: 'var(--sp-1)' }} />
           <Button size="sm" disabled={!!invalid} onClick={format}>
-            Format
+            {t('common.format')}
           </Button>
           <Button size="sm" disabled={state === 'saved'} onClick={() => void reload()}>
-            Revert
+            {t('settings.opencodeConfig.revert')}
           </Button>
           <Button size="sm" variant="primary" disabled={state !== 'dirty' || !!invalid} onClick={() => void save()}>
-            Save <span className="kbd kbd-on-accent">⌘S</span>
+            {t('settings.opencodeConfig.save')}
+            <span className="kbd kbd-on-accent">⌘S</span>
           </Button>
           <Button size="sm" variant="soft" busy={restarting} onClick={() => void restart()}>
-            {restarting ? 'Restarting…' : '[↻] Restart AI server'}
+            {!restarting && <IconRetry size={12} />}
+            {restarting ? t('common.restarting') : t('settings.opencodeConfig.restartAiServer')}
           </Button>
         </div>
       </div>
       {error && <span className="help err">{error.message}</span>}
-      {invalid && state !== 'saved' && <span className="help err mono-s">JSON error · {invalid}</span>}
+      {invalid && state !== 'saved' && (
+        <span className="help err mono-s">{t('settings.opencodeConfig.jsonErrorInvalid', { invalid })}</span>
+      )}
       <div className="code-wrap">
         {text === null ? (
           <div className="skel" style={{ height: 420 }} />
@@ -163,7 +173,7 @@ export function OpencodeConfig() {
             <LazyCodeEditor
               key={version}
               value={text}
-              ariaLabel="opencode.json"
+              ariaLabel={t('common.opencodeJson')}
               onSave={() => void save()}
               onChange={(v) => {
                 textRef.current = v
@@ -175,9 +185,7 @@ export function OpencodeConfig() {
         )}
       </div>
       <p className="small muted" style={{ margin: 0 }}>
-        zync adds its own <span className="mono-s">zync-jobs</span> MCP server and <span className="mono-s">job</span>{' '}
-        agent every time the AI server starts, so keep those entries. Saving doesn’t change the running server — Restart
-        applies it.
+        <Trans k="settings.opencodeConfig.kovarEntries" tags={{ mono: (c) => <span className="mono-s">{c}</span> }} />
       </p>
     </section>
   )

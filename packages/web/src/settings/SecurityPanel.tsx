@@ -9,6 +9,7 @@ import { useConfirm, useToast } from '../components/Dialog'
 import { RecoveryCodes } from '../components/RecoveryCodes'
 import { TextInput } from '../components/TextInput'
 import { passkeyError } from '../helpers/auth'
+import { t } from '../i18n/t'
 import { PasskeyRow } from './PasskeyRow'
 import { SessionRow } from './SessionRow'
 
@@ -42,60 +43,65 @@ export function SecurityPanel() {
 
   if (codes)
     return (
-      <Card title="New recovery codes" meta="Shown once">
+      <Card title={t('settings.securityPanel.newRecoveryCodes')} meta={t('settings.securityPanel.shownOnce')}>
         <RecoveryCodes codes={codes} onDone={() => setCodes(null)} />
       </Card>
     )
 
   const left = status.data?.recoveryCodesLeft
   return (
-    <Card title="Security" meta="Passkeys · sessions · recovery">
+    <Card title={t('settings.securityPanel.security')} meta={t('settings.securityPanel.passkeysSessionsRecovery')}>
       <div className="col g16">
         <div className="col">
-          <span className="flabel">Passkeys</span>
+          <span className="flabel">{t('settings.securityPanel.passkeys')}</span>
           {passkeys.data?.map((p) => (
             <PasskeyRow
               key={p.id}
               passkey={p}
               onRemove={async () => {
                 const ok = await confirm({
-                  title: `Remove “${p.name}”?`,
-                  body: 'That device will no longer sign in to zync.',
-                  confirmLabel: 'Remove passkey',
+                  title: t('settings.securityPanel.removeName', { name: p.name }),
+                  body: t('settings.securityPanel.thatDeviceWillNo'),
+                  confirmLabel: t('settings.securityPanel.removePasskey'),
                   destructive: true,
                 })
-                if (ok) await run(() => withPasskeyCheck(() => api.removePasskey(p.id)), 'Passkey removed')
+                if (ok)
+                  await run(
+                    () => withPasskeyCheck(() => api.removePasskey(p.id)),
+                    t('settings.securityPanel.passkeyRemoved'),
+                  )
               }}
             />
           ))}
           <form
             className="row g8"
-            style={{ marginTop: 10 }}
+            style={{ marginTop: 'var(--sp-3)' }}
             onSubmit={(e) => {
               e.preventDefault()
-              void run(() => withPasskeyCheck(() => registerPasskey(name.trim())), 'Passkey added').then(() =>
-                setName(''),
-              )
+              void run(
+                () => withPasskeyCheck(() => registerPasskey(name.trim())),
+                t('settings.securityPanel.passkeyAdded'),
+              ).then(() => setName(''))
             }}
           >
             <TextInput
               compact
               className="grow"
-              placeholder="Name, e.g. iPhone or YubiKey"
-              aria-label="New passkey name"
+              placeholder={t('settings.securityPanel.nameEGIphone')}
+              aria-label={t('settings.securityPanel.newPasskeyName')}
               maxLength={60}
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
             <Button type="submit" size="sm" busy={busy}>
-              Add passkey
+              {t('settings.securityPanel.addPasskey')}
             </Button>
           </form>
-          <span className="help">Add one per device (or a security key) so losing one never locks you out.</span>
+          <span className="help">{t('settings.securityPanel.addOnePerDevice')}</span>
         </div>
 
         <div className="col">
-          <span className="flabel">Signed-in browsers</span>
+          <span className="flabel">{t('settings.securityPanel.signedInBrowsers')}</span>
           {sessions.data?.map((s) => (
             <SessionRow
               key={s.id}
@@ -104,22 +110,27 @@ export function SecurityPanel() {
                 void run(async () => {
                   await api.revokeSession(s.id)
                   if (s.current) window.location.assign('/login')
-                }, 'Signed out')
+                }, t('settings.securityPanel.signedOut'))
               }
             />
           ))}
         </div>
 
         <div className="row g8 wrap">
-          <Button size="sm" busy={busy} onClick={() => void run(api.revokeOtherSessions, 'Other browsers signed out')}>
-            Sign out everywhere else
+          <Button
+            size="sm"
+            busy={busy}
+            onClick={() => void run(api.revokeOtherSessions, t('settings.securityPanel.otherBrowsersSignedOut'))}
+          >
+            {t('settings.securityPanel.signOutEverywhereElse')}
           </Button>
           <Button
             size="sm"
             busy={busy}
             onClick={() => void run(async () => setCodes((await withPasskeyCheck(api.newRecoveryCodes)).recoveryCodes))}
           >
-            New recovery codes{left === undefined ? '' : ` (${left} left)`}
+            {t('settings.securityPanel.newRecoveryCodes')}
+            {left === undefined ? '' : t('settings.securityPanel.leftLeft', { left })}
           </Button>
           <span className="grow" />
           <Button
@@ -131,7 +142,7 @@ export function SecurityPanel() {
               })
             }
           >
-            Sign out
+            {t('settings.securityPanel.signOut')}
           </Button>
         </div>
       </div>

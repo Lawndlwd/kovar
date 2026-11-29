@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Button } from '../components/Button'
 import { TextButton } from '../components/TextButton'
 import { passkeyError } from '../helpers/auth'
+import { t } from '../i18n/t'
 import { signInWithPasskey } from './passkeys'
 import { RecoveryForm } from './RecoveryForm'
 
@@ -16,7 +17,7 @@ export function PasskeySignIn({ onSignedIn }: { onSignedIn: () => void }) {
       <div className="col g12">
         <RecoveryForm onSignedIn={onSignedIn} />
         <TextButton className="muted" onClick={() => setRecovery(false)}>
-          [← Use a passkey]
+          {t('auth.passkeySignIn.useAPasskey')}
         </TextButton>
       </div>
     )
@@ -25,6 +26,7 @@ export function PasskeySignIn({ onSignedIn }: { onSignedIn: () => void }) {
       <Button
         variant="primary"
         size="lg"
+        className="join-go"
         busy={busy}
         autoFocus
         onClick={async () => {
@@ -40,7 +42,7 @@ export function PasskeySignIn({ onSignedIn }: { onSignedIn: () => void }) {
           }
         }}
       >
-        Sign in with passkey
+        {t('auth.passkeySignIn.signInWithA')}
       </Button>
       {err && (
         <span className="small danger-t" role="alert">
@@ -48,7 +50,7 @@ export function PasskeySignIn({ onSignedIn }: { onSignedIn: () => void }) {
         </span>
       )}
       <TextButton className="muted" onClick={() => setRecovery(true)}>
-        [Use a recovery code]
+        {t('auth.passkeySignIn.useARecoveryCode')}
       </TextButton>
     </div>
   )

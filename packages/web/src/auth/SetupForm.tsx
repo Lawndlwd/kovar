@@ -3,7 +3,9 @@ import { useState } from 'react'
 import { Button } from '../components/Button'
 import { Field } from '../components/Field'
 import { TextInput } from '../components/TextInput'
+import { Trans } from '../components/Trans'
 import { passkeyError } from '../helpers/auth'
+import { t } from '../i18n/t'
 import { registerFirstPasskey } from './passkeys'
 
 /** First visit: the setup code from the server log, then this device's passkey. */
@@ -29,25 +31,29 @@ export function SetupForm({ onDone }: { onDone: (recoveryCodes: string[]) => voi
       }}
     >
       <p className="small" style={{ margin: 0 }}>
-        zync has no passkey yet. The server printed a one-time <b>setup code</b> in its log when it started (valid one
-        hour; restart it for a new one). Only someone who can read that log can claim this zync.
+        <Trans k="auth.setupForm.noPasskeyYet" tags={{ b: (c) => <b>{c}</b> }} />
       </p>
-      <Field label="Setup code" error={err}>
+      <Field label={t('auth.setupForm.setupCode2')} error={err}>
         <TextInput
           autoFocus
           mono
           autoComplete="one-time-code"
-          placeholder="XXXX-XXXX-XXXX-XXXX"
+          placeholder={t('auth.setupForm.xxxxXxxxXxxxXxxx')}
           value={code}
           invalid={!!err}
           onChange={(e) => setCode(e.target.value)}
         />
       </Field>
-      <Field label="Name this passkey" help="So you can tell your devices apart later.">
-        <TextInput placeholder="e.g. MacBook" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
+      <Field label={t('auth.setupForm.nameThisPasskey')} help={t('auth.setupForm.soYouCanTell')}>
+        <TextInput
+          placeholder={t('auth.setupForm.eGMacbook')}
+          value={name}
+          maxLength={60}
+          onChange={(e) => setName(e.target.value)}
+        />
       </Field>
       <Button type="submit" variant="primary" busy={busy} disabled={!code.trim()}>
-        Create passkey
+        {t('auth.setupForm.createPasskey')}
       </Button>
     </form>
   )

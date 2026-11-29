@@ -4,7 +4,9 @@ import { Navigate, useSearchParams } from 'react-router'
 
 import { api } from '../api'
 import { RecoveryCodes } from '../components/RecoveryCodes'
+import { Wordmark } from '../components/Wordmark'
 import { safeNext } from '../helpers/auth'
+import { t } from '../i18n/t'
 import { PasskeySignIn } from './PasskeySignIn'
 import { SetupForm } from './SetupForm'
 
@@ -26,19 +28,18 @@ export function LoginPage() {
   else body = <PasskeySignIn onSignedIn={enter} />
 
   return (
-    <div className="z app-root welcome">
-      <div className="welcome-in col g24" style={{ width: 'min(440px, 100%)' }}>
-        <div className="wordmark">
-          <i />
-          ZYNC
-        </div>
-        <div className="col g8">
-          <h1 className="display">
-            {codes ? 'Save your recovery codes' : status.data?.setupRequired ? 'Set up zync' : 'Sign in'}
-          </h1>
-          <p className="lede">Private workspace. Passkeys only — nothing to guess, nothing to phish.</p>
-        </div>
-        <section className="card plain">{body}</section>
+    <div className="z app-root join">
+      <div className="join-in">
+        <Wordmark />
+        <h1 className="join-h">
+          {codes
+            ? t('auth.loginPage.saveYourRecoveryCodes')
+            : status.data?.setupRequired
+              ? t('auth.loginPage.setUpKovar')
+              : t('auth.loginPage.signIn')}
+        </h1>
+        <span className="join-p">{t('auth.loginPage.privateWorkspacePasskeysOnly')}</span>
+        <div className="join-form">{body}</div>
       </div>
     </div>
   )
