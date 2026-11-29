@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { t } from '../i18n/t'
 import { Button } from './Button'
 import { Toggle } from './Toggle'
 
@@ -10,20 +11,19 @@ import { Toggle } from './Toggle'
 export function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void }) {
   const [saved, setSaved] = useState(false)
   const [copied, setCopied] = useState(false)
-  const text = `zync recovery codes — each works once\n\n${codes.join('\n')}\n`
+  const text = `${t('components.recoveryCodes.fileHeading')}\n\n${codes.join('\n')}\n`
   const download = () => {
     const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
     const a = document.createElement('a')
     a.href = url
-    a.download = 'zync-recovery-codes.txt'
+    a.download = 'kovar-recovery-codes.txt'
     a.click()
     URL.revokeObjectURL(url)
   }
   return (
     <div className="col g16">
       <p className="small" style={{ margin: 0 }}>
-        If you lose your passkeys, these codes are the only way back in. Each works once. Keep them somewhere safe and
-        offline (a password manager, a printout) — they won’t be shown again.
+        {t('components.recoveryCodes.ifYouLoseYour')}
       </p>
       <ol className="recovery-codes">
         {codes.map((c) => (
@@ -42,19 +42,19 @@ export function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () =
             )
           }
         >
-          {copied ? 'Copied' : 'Copy'}
+          {copied ? t('common.copied') : t('components.recoveryCodes.copy')}
         </Button>
         <Button size="sm" onClick={download}>
-          Download .txt
+          {t('components.recoveryCodes.downloadTxt')}
         </Button>
       </div>
       <div className="row between g12 wrap">
         <span className="row g8 small">
-          <Toggle label="I saved my recovery codes" checked={saved} onChange={setSaved} />
-          I saved them somewhere safe
+          <Toggle label={t('components.recoveryCodes.iSavedMyRecovery')} checked={saved} onChange={setSaved} />
+          {t('components.recoveryCodes.iSavedThemSomewhere')}
         </span>
         <Button variant="primary" disabled={!saved} onClick={onDone}>
-          Continue
+          {t('components.recoveryCodes.continue')}
         </Button>
       </div>
     </div>

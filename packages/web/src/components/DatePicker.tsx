@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState } from 'react'
 
 import { formatDateValue, parseDateValue, ymd } from '../helpers/dates'
-import { CalendarIcon } from '../icons'
+import { t } from '../i18n/t'
+import { IconCalendar } from '../icons'
 import { MonthCalendar } from './MonthCalendar'
 import { Popover } from './Popover'
 
@@ -14,9 +15,9 @@ export function DatePicker({
   withTime,
   optionalTime,
   noPast,
-  placeholder = 'No date',
+  placeholder = t('components.datePicker.noDate'),
   compact,
-  ariaLabel = 'Date',
+  ariaLabel = t('components.datePicker.date'),
   className = '',
   invalid,
 }: {
@@ -52,7 +53,7 @@ export function DatePicker({
         onClick={() => setOpen((o) => !o)}
       >
         <span className={`trunc${label ? '' : ' muted'}`}>{label || placeholder}</span>
-        <CalendarIcon />
+        <IconCalendar />
       </button>
       <Popover anchor={btn} open={open} onClose={close} className="menu datepick" role="dialog">
         <MonthCalendar
@@ -62,9 +63,9 @@ export function DatePicker({
           optionalTime={optionalTime && !withTime}
           notBefore={noPast ? new Date() : undefined}
           onAllDay={() => onChange(ymd(date ?? new Date()))}
-          onPick={(d, t, setTime) => {
+          onPick={(d, hm, setTime) => {
             const useTime = timed || setTime
-            onChange(useTime ? `${ymd(d)}T${t}` : ymd(d))
+            onChange(useTime ? `${ymd(d)}T${hm}` : ymd(d))
             if (!useTime) {
               close()
               btn.current?.focus()

@@ -2,19 +2,23 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import { useEventListener } from '../hooks/useEventListener'
-import { IconCross } from '../icons'
+import { t, language } from '../i18n/t'
 import { Button } from './Button'
 import type { ConfirmOptions } from './Dialog'
 import { Field } from './Field'
-import { IconButton } from './IconButton'
 import { TextInput } from './TextInput'
 
+/**
+ * The design's confirm modal: a title, what will happen, an optional fact line ("NOT POSTED ANYWHERE"),
+ * then Cancel (focused when it destroys something) and the action.
+ */
 export function ConfirmDialog({
   title,
   body,
-  confirmLabel = 'Confirm',
+  confirmLabel = t('components.confirmDialog.confirm'),
   destructive,
   typeToConfirm,
+  detail,
   onClose,
 }: ConfirmOptions & { onClose: (v: boolean) => void }) {
   const [typed, setTyped] = useState('')
@@ -43,28 +47,27 @@ export function ConfirmDialog({
           if (ok) onClose(true)
         }}
       >
-        <div className="row between">
-          <span id="dlg-t" className="mono">
-            {title}
-          </span>
-          <IconButton small label="Close" onClick={() => onClose(false)}>
-            <IconCross size={13} sw={1.6} />
-          </IconButton>
-        </div>
-        {body && (
-          <div className="small" style={{ margin: 0 }}>
-            {body}
-          </div>
-        )}
+        <h2 id="dlg-t" className="dialog-h">
+          {title}
+        </h2>
+        {body && <div className="dialog-body">{body}</div>}
+        {detail && <span className="dialog-detail">{detail}</span>}
         {typeToConfirm && (
-          <Field label={`Type “${typeToConfirm}” to confirm`}>
+          <Field label={t('components.confirmDialog.typeTypetoconfirmToConfirm', { typeToConfirm })}>
             <TextInput autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} />
           </Field>
         )}
-        <div className="row g8" style={{ justifyContent: 'flex-end' }}>
-          <Button onClick={() => onClose(false)}>Cancel</Button>
-          <Button autoFocus={!typeToConfirm} type="submit" variant={destructive ? 'destroy' : 'primary'} disabled={!ok}>
-            {confirmLabel}
+        <div className="dialog-actions">
+          <Button className="dialog-cancel" autoFocus={!typeToConfirm && destructive} onClick={() => onClose(false)}>
+            {t('components.confirmDialog.cancel')}
+          </Button>
+          <Button
+            autoFocus={!typeToConfirm && !destructive}
+            type="submit"
+            variant={destructive ? 'destroy' : 'primary'}
+            disabled={!ok}
+          >
+            {confirmLabel.toLocaleUpperCase(language)}
           </Button>
         </div>
       </form>

@@ -1,27 +1,25 @@
 import type { ReactNode } from 'react'
 
+import type { LinkTarget } from '../../types/links'
 import type { Person } from '../../types/people'
+import type { SlashCommand } from './slashCommands'
 
+/** `@` mentions a person; `[[` links a file or a piece; `/` inserts a block. */
 export type Trigger = {
-  kind: '@' | '[['
+  kind: '@' | '[[' | '/'
   query: string
-  /** Document range the picked item replaces (the trigger and the query typed after it). */
+  /** Document range the pick replaces (the trigger and the query typed after it). */
   from: number
   to: number
 }
 
 export type PickItem = {
   key: string
-  group: 'People' | 'Pages' | 'Recent pages'
   icon: ReactNode
   text: ReactNode
   meta: string
-  insert: { person: Person } | { path: string; name: string }
-}
+} & ({ person: Person } | { link: LinkTarget } | { command: SlashCommand })
 
 export type Live = {
   people: Person[]
-  dir: string
-  ws?: string | undefined
-  openLink: (path: string, beside: boolean) => void
 }

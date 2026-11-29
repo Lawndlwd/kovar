@@ -1,6 +1,8 @@
 import { useCallback, useRef, useState } from 'react'
 
-import { IconFile, IconFolder } from '../icons'
+import { tagTone } from '../helpers/tags'
+import { t } from '../i18n/t'
+import { IconCross, IconFile, IconFolder } from '../icons'
 import { Popover } from './Popover'
 
 const NO_SUGGESTIONS: string[] = []
@@ -14,8 +16,8 @@ export function TagInput({
   onChange,
   variant = 'label',
   suggestions = NO_SUGGESTIONS,
-  addLabel = '+ add',
-  placeholder = 'Type and press Enter',
+  addLabel = t('components.tagInput.add'),
+  placeholder = t('components.tagInput.typeAndPressEnter'),
   ariaLabel,
 }: {
   values: string[]
@@ -44,21 +46,22 @@ export function TagInput({
     setQ('')
     setHi(0)
   }
-  const chip = variant === 'label' ? 'label' : 'tag chip-tag'
+  // Labels wear their own colour (the same label, the same colour everywhere); file paths stay plain.
+  const chip = (v: string) => (variant === 'label' ? `label ctag t${tagTone(v)}` : 'tag chip-tag')
 
   return (
     <div className="row g6 wrap" role="group" aria-label={ariaLabel}>
       {values.map((v) => (
-        <span key={v} className={`${chip} removable`} title={v}>
+        <span key={v} className={`${chip(v)} removable`} title={v}>
           {variant === 'tag' && (v.endsWith('/') ? <IconFolder size={11} /> : <IconFile size={11} />)}
           <span className="trunc">{v}</span>
           <button
             type="button"
             className="x"
-            aria-label={`Remove ${v}`}
+            aria-label={t('components.tagInput.removeV', { v })}
             onClick={() => onChange(values.filter((x) => x !== v))}
           >
-            ×
+            <IconCross size={8} />
           </button>
         </span>
       ))}
@@ -70,7 +73,7 @@ export function TagInput({
             autoFocus
             value={q}
             placeholder={placeholder}
-            aria-label={`Add to ${ariaLabel}`}
+            aria-label={t('components.tagInput.addToArialabel', { ariaLabel })}
             onChange={(e) => {
               const v = e.target.value
               if (v.endsWith(',')) add(v)

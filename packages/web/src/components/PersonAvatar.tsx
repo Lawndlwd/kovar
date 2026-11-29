@@ -1,5 +1,6 @@
 import { textOn } from '../helpers/color'
 import { initials } from '../helpers/format'
+import { t } from '../i18n/t'
 import { IconSpark } from '../icons'
 import type { Person } from '../types/people'
 
@@ -20,13 +21,14 @@ export function PersonAvatar({
   const sz = size ? ` av-${size}` : ''
   if (id === 'ai')
     return (
-      <span className={`av av-ai${sz} ${className}`} title="@ai">
+      <span className={`av av-ai${sz} ${className}`} title={t('components.personAvatar.ai')}>
         <IconSpark size={size ? 13 : 11} />
       </span>
     )
+  if (p?.avatar) return <img className={`av${sz} ${className}`} src={p.avatar} alt={name} title={`@${id} · ${name}`} />
   if (id === 'me')
     return (
-      <span className={`av av-me${sz} ${className}`} title={`@me · ${name}`}>
+      <span className={`av av-me${sz} ${className}`} title={t('components.personAvatar.meName', { name })}>
         {initials(name)}
       </span>
     )

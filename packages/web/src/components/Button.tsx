@@ -2,7 +2,7 @@ import { type ButtonHTMLAttributes, forwardRef } from 'react'
 
 import { buttonClass, type Size, type Variant } from '../helpers/buttons'
 
-// zync buttons. Every clickable control in the app goes through these — never a bare <button>.
+// kovar buttons. Every clickable control in the app goes through these — never a bare <button>.
 
 export type ButtonProps = {
   variant?: Variant

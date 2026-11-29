@@ -7,9 +7,9 @@ import { EditorView, highlightActiveLine, highlightActiveLineGutter, keymap, lin
 import { tags as t } from '@lezer/highlight'
 import { useEffect, useEffectEvent, useRef } from 'react'
 
-// Code editor in the zync style (CodeMirror 6). Uncontrolled: remount via `key` to load new content.
+// Code editor in the kovar style (CodeMirror 6). Uncontrolled: remount via `key` to load new content.
 
-const zyncTheme = EditorView.theme({
+const kovarTheme = EditorView.theme({
   '&': {
     color: 'var(--ink)',
     backgroundColor: 'var(--raised)',
@@ -20,7 +20,7 @@ const zyncTheme = EditorView.theme({
   },
   '&.cm-focused': { outline: 'none', border: '1px solid var(--accent)', boxShadow: '0 0 0 3px var(--accent-soft)' },
   '.cm-scroller': { fontFamily: 'var(--f-mono)', lineHeight: '1.65', overflow: 'auto' },
-  '.cm-content': { padding: '12px 0', caretColor: 'var(--ink)' },
+  '.cm-content': { padding: 'var(--sp-3) 0', caretColor: 'var(--ink)' },
   '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--ink)' },
   '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': {
     backgroundColor: 'var(--accent-soft) !important',
@@ -46,7 +46,7 @@ const zyncTheme = EditorView.theme({
   '.cm-lintRange-error': { backgroundImage: 'none', textDecoration: 'underline wavy var(--danger)' },
 })
 
-const zyncHighlight = HighlightStyle.define([
+const kovarHighlight = HighlightStyle.define([
   { tag: t.propertyName, color: 'var(--accent)', fontWeight: '500' },
   { tag: t.string, color: 'var(--sage-3)' },
   { tag: [t.number, t.bool, t.null], color: 'var(--danger)' },
@@ -88,8 +88,8 @@ export function CodeEditor({
           highlightActiveLineGutter(),
           json(),
           linter(jsonParseLinter(), { delay: 300 }),
-          syntaxHighlighting(zyncHighlight),
-          zyncTheme,
+          syntaxHighlighting(kovarHighlight),
+          kovarTheme,
           EditorView.contentAttributes.of({ 'aria-label': label }),
           keymap.of([
             {

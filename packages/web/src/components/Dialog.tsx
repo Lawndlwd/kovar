@@ -1,7 +1,8 @@
 import { createContext, type ReactNode, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { IconCheck, IconCross } from '../icons'
+import { t } from '../i18n/t'
+import { IconAlert, IconCheck, IconCross, IconInfo } from '../icons'
 import { ConfirmDialog } from './ConfirmDialog'
 import { IconButton } from './IconButton'
 
@@ -14,6 +15,8 @@ export type ConfirmOptions = {
   destructive?: boolean
   /** Ask the user to type this exact text before confirming (big destructive actions). */
   typeToConfirm?: string
+  /** A short fact under the body, in mono ("NOT POSTED ANYWHERE · NO NUMBER GIVEN YET"). */
+  detail?: string
 }
 
 type Toast = {
@@ -28,6 +31,15 @@ type Ctx = {
 }
 
 const DialogContext = createContext<Ctx | null>(null)
+
+/** How long a toast stays (errors stay until dismissed). */
+const TOAST_MS = 5000
+
+const TOAST_GLYPH: Record<Toast['tone'], ReactNode> = {
+  ok: <IconCheck size={11} />,
+  bad: <IconAlert size={12} />,
+  quiet: <IconInfo size={12} />,
+}
 
 export function useConfirm() {
   const c = useContext(DialogContext)
@@ -53,10 +65,11 @@ export function DialogProvider({ children }: { children: ReactNode }) {
       }),
     [],
   )
+  // One at a time, as the design has it: a new toast replaces the old. Errors stay until dismissed.
   const toast = useCallback((text: ReactNode, tone: Toast['tone'] = 'ok') => {
     const id = ++seq.current
-    setToasts((t) => [...t, { id, text, tone }])
-    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4200)
+    setToasts([{ id, text, tone }])
+    if (tone !== 'bad') window.setTimeout(() => setToasts((item) => item.filter((x) => x.id !== id)), TOAST_MS)
   }, [])
   const ctx = useMemo(() => ({ confirm, toast }), [confirm, toast])
 
@@ -75,15 +88,17 @@ export function DialogProvider({ children }: { children: ReactNode }) {
       {toasts.length > 0 &&
         createPortal(
           <div className="toasts" role="status" aria-live="polite">
-            {toasts.map((t) => (
-              <div key={t.id} className={`toast${t.tone === 'ok' ? '' : ` ${t.tone}`}`}>
-                {t.tone === 'bad' ? <IconCross size={14} sw={2} /> : <IconCheck size={14} sw={2} />}
-                <span className="toast-text">{t.text}</span>
+            {toasts.map((item) => (
+              <div key={item.id} className={`toast${item.tone === 'ok' ? '' : ` ${item.tone}`}`}>
+                <span className="toast-dot" aria-hidden="true">
+                  {TOAST_GLYPH[item.tone]}
+                </span>
+                <span className="toast-text">{item.text}</span>
                 <IconButton
                   small
-                  label="Dismiss"
+                  label={t('components.dialog.dismiss')}
                   style={{ color: 'inherit' }}
-                  onClick={() => setToasts((x) => x.filter((y) => y.id !== t.id))}
+                  onClick={() => setToasts((x) => x.filter((y) => y.id !== item.id))}
                 >
                   <IconCross size={12} sw={1.6} />
                 </IconButton>

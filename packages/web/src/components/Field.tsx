@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-// Text entry in the zync style: dashed field, solid accent ring on focus, brick on error.
+// Text entry in the kovar style: dashed field, solid accent ring on focus, brick on error.
 
 export function Field({
   label,

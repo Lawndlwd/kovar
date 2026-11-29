@@ -6,74 +6,80 @@ import '@milkdown/crepe/theme/common/style.css'
 import '@milkdown/crepe/theme/frame.css'
 import { editorViewCtx } from '@milkdown/kit/core'
 import type { EditorView } from '@milkdown/kit/prose/view'
-import { useQuery } from '@tanstack/react-query'
-import { useContext, useEffect, useEffectEvent, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { replaceRange } from '@milkdown/kit/utils'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import { api } from '../../api'
-import { pageTitle, relativeLink } from '../../helpers/docLinks'
-import { dirname } from '../../helpers/paths'
 import { highlight, matchesAll, queryWords } from '../../helpers/textMatch'
-import { fileUrl } from '../../helpers/urls'
-import { usePeople } from '../../hooks/usePeople'
-import { IconFile } from '../../icons'
-import { ShellContext } from '../../shell/ShellContext'
+import { t } from '../../i18n/t'
+import { IconFile, IconPieces } from '../../icons'
+import type { LinkTarget } from '../../types/links'
+import type { Person } from '../../types/people'
 import { PersonAvatar } from '../PersonAvatar'
+import { CREPE_TEXT } from './crepeText'
+import { embedsPlugin } from './embedsPlugin'
+import { filesOf, insertFiles, type Upload } from './files'
 import { findTrigger, linksKey, linksPlugin } from './helpers'
+import { imageTitles } from './imageTitles'
 import { PickMenu } from './PickMenu'
+import { runSlash, SLASH_COMMANDS } from './slashCommands'
 import type { Live, PickItem, Trigger } from './types'
 
 /**
  * Notion-style WYSIWYG markdown editor. Uncontrolled: remount (via key) to load new content.
  *
- * With `ws`, typing `@` mentions a person (`@id`) or links a page, `[[` links a page, and clicking a
- * link to a workspace file opens it (⌘/Ctrl-click: beside). `dir` is the folder this document lives
- * in, so links are written relative to it.
+ * Typing `@` mentions one of `people` (a studio's members and agents), written `@handle`; typing `[[`
+ * searches `links` (the studio's files and pieces) by name and puts in a link to the one picked;
+ * typing `/` mid-sentence or in a list inserts a block (Crepe's own / menu takes a line starting with
+ * "/"). With
+ * `upload`, dropped or pasted files (and the image block's upload) are stored by it and shown in
+ * the page.
  */
+const NOBODY: Person[] = []
+const NO_LINKS: LinkTarget[] = []
+
 export function MarkdownEditor({
   value,
   onChange,
-  ws,
-  dir = '',
+  people = NOBODY,
+  links = NO_LINKS,
+  upload,
 }: {
   value: string
   onChange: (md: string) => void
-  ws?: string
-  dir?: string
+  people?: Person[]
+  links?: LinkTarget[]
+  upload?: Upload
 }) {
   const root = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<EditorView | null>(null)
-  const navigate = useNavigate()
-  const shell = useContext(ShellContext)
-  const people = usePeople()
-  const { data: files } = useQuery({
-    queryKey: ['files', ws],
-    queryFn: () => api.files(ws ?? ''),
-    enabled: !!ws,
-    staleTime: 30_000,
-  })
-
-  // The ProseMirror plugin is created once; it reads the latest props through these.
-  const live = useEffectEvent((): Live => ({
-    people,
-    dir,
-    ws,
-    openLink: (path, beside) => {
-      if (!ws) return
-      const to = fileUrl(ws, path)
-      if (beside && shell) shell.openBeside(to)
-      else void navigate(to)
-    },
-  }))
+  // The ProseMirror plugin is created once; it reads the latest people through this.
+  const live = useEffectEvent((): Live => ({ people }))
   const initial = useEffectEvent(() => value)
   const change = useEffectEvent((md: string) => onChange(md))
+  const uploader = useEffectEvent((): Upload | undefined => upload)
+  // Inserts markdown at a position, once the editor exists.
+  const insertMd = useRef<((markdown: string, pos: number) => void) | null>(null)
+  // Files dropped or pasted: handled before the editor's own image handling, which would split the
+  // text for pictures and drop anything else.
+  const takeFiles = (
+    data: DataTransfer | null,
+    at: (v: EditorView) => number,
+    e: { preventDefault: () => void; stopPropagation: () => void },
+  ) => {
+    const dropped = filesOf(data)
+    const put = insertMd.current
+    if (!upload || !view || !put || dropped.length === 0) return
+    e.preventDefault()
+    e.stopPropagation()
+    void insertFiles(view, dropped, at(view), upload, put)
+  }
 
   const [trigger, setTrigger] = useState<Trigger | null>(null)
   const dismissed = useRef<number | null>(null)
   const onViewUpdate = useEffectEvent((v: EditorView) => {
-    const t = ws ? findTrigger(v.state) : null
-    if (!t || t.from !== dismissed.current) dismissed.current = null
-    setTrigger(t && t.from !== dismissed.current && v.hasFocus() ? t : null)
+    const item = findTrigger(v.state)
+    if (!item || item.from !== dismissed.current) dismissed.current = null
+    setTrigger(item && item.from !== dismissed.current && v.hasFocus() ? item : null)
   })
 
   useEffect(() => {
@@ -83,8 +89,33 @@ export function MarkdownEditor({
     // still being torn down, and they must not share the DOM.
     const el = document.createElement('div')
     host.append(el)
-    const crepe = new Crepe({ root: el, defaultValue: initial() })
+    const onUpload = async (file: File) => {
+      const up = uploader()
+      if (!up) return URL.createObjectURL(file)
+      return (await up(file)).url
+    }
+    const crepe = new Crepe({
+      root: el,
+      defaultValue: initial(),
+      featureConfigs: {
+        [Crepe.Feature.Placeholder]: CREPE_TEXT.placeholder,
+        [Crepe.Feature.Toolbar]: CREPE_TEXT.toolbar,
+        [Crepe.Feature.LinkTooltip]: CREPE_TEXT.linkTooltip,
+        [Crepe.Feature.CodeMirror]: CREPE_TEXT.codeMirror,
+        [Crepe.Feature.ImageBlock]: {
+          ...CREPE_TEXT.imageBlock,
+          onUpload,
+          blockOnUpload: onUpload,
+          inlineOnUpload: onUpload,
+        },
+        // The + and drag handle sit in the editor's own left gutter (kovar.css), close to the line.
+        [Crepe.Feature.BlockEdit]: { ...CREPE_TEXT.blockEdit, blockHandle: { getOffset: () => 4 } },
+      },
+    })
+    crepe.editor.use(imageTitles)
+    crepe.editor.use(embedsPlugin)
     crepe.editor.use(linksPlugin(live, onViewUpdate))
+    insertMd.current = (md, pos) => crepe.editor.action(replaceRange(md, { from: pos, to: pos }))
     let ready = false
     let cancelled = false
     crepe.on((l) =>
@@ -119,26 +150,30 @@ export function MarkdownEditor({
     const words = queryWords(trigger.query)
     const m = (s: string) => !words.length || matchesAll(s, words)
     if (trigger.kind === '@')
-      for (const p of people.filter((person) => m(`${person.name} ${person.id}`)).slice(0, words.length ? 5 : 4))
+      for (const p of people.filter((person) => m(`${person.name} ${person.id}`)).slice(0, 6))
         items.push({
           key: `p:${p.id}`,
-          group: 'People',
           icon: <PersonAvatar id={p.id} people={people} />,
           text: highlight(p.name, words),
           meta: `@${p.id}`,
-          insert: { person: p },
+          person: p,
         })
-    for (const f of (files?.entries ?? []).filter((file) => m(file.path)).slice(0, words.length ? 8 : 5)) {
-      const folder = dirname(f.path)
-      items.push({
-        key: `f:${f.path}`,
-        group: words.length ? 'Pages' : 'Recent pages',
-        icon: <IconFile size={14} />,
-        text: highlight(pageTitle(f.name), words),
-        meta: folder,
-        insert: { path: f.path, name: f.name },
-      })
-    }
+    else if (trigger.kind === '/')
+      for (const c of SLASH_COMMANDS.filter((x) => m(`${x.label} ${x.words} ${x.meta}`)))
+        items.push({ key: `c:${c.id}`, icon: c.icon, text: highlight(c.label, words), meta: c.meta, command: c })
+    else
+      for (const l of links.filter((x) => m(x.label)).slice(0, 8))
+        items.push({
+          key: `${l.kind}:${l.id}`,
+          icon: l.kind === 'file' ? <IconFile size={15} /> : <IconPieces size={15} />,
+          text: highlight(l.label, words),
+          meta:
+            l.meta ??
+            (l.kind === 'file'
+              ? t('components.markdown.markdownEditor.file')
+              : t('components.markdown.markdownEditor.piece')),
+          link: l,
+        })
   }
 
   // Back to the first item whenever the query changes.
@@ -152,19 +187,21 @@ export function MarkdownEditor({
 
   const pick = (item: PickItem) => {
     if (!view || !trigger) return
-    const { schema } = view.state
-    const { insert } = item
-    let tr
-    if ('person' in insert) tr = view.state.tr.insertText(`@${insert.person.id} `, trigger.from, trigger.to)
+    if ('command' in item) runSlash(view, item.command, trigger.from, trigger.to)
+    else if ('person' in item)
+      view.dispatch(view.state.tr.insertText(`@${item.person.id} `, trigger.from, trigger.to).scrollIntoView())
     else {
-      const link = schema.marks.link
-      if (!link) return
-      tr = view.state.tr.replaceWith(trigger.from, trigger.to, [
-        schema.text(pageTitle(insert.name), [link.create({ href: relativeLink(dir, insert.path) })]),
-        schema.text(' '),
-      ])
+      // The name, linked; a file linked alone on its line then shows under it.
+      const { schema } = view.state
+      const linkType = schema.marks.link
+      const tr = view.state.tr.replaceWith(
+        trigger.from,
+        trigger.to,
+        schema.text(item.link.label, linkType ? [linkType.create({ href: item.link.href })] : []),
+      )
+      if (linkType) tr.removeStoredMark(linkType)
+      view.dispatch(tr.insertText(' ').scrollIntoView())
     }
-    view.dispatch(tr.scrollIntoView())
     view.focus()
   }
 
@@ -175,6 +212,14 @@ export function MarkdownEditor({
       <div
         ref={root}
         className="md-editor"
+        onDropCapture={(e) =>
+          takeFiles(
+            e.dataTransfer,
+            (v) => v.posAtCoords({ left: e.clientX, top: e.clientY })?.pos ?? v.state.selection.to,
+            e,
+          )
+        }
+        onPasteCapture={(e) => takeFiles(e.clipboardData, (v) => v.state.selection.to, e)}
         onKeyDownCapture={(e) => {
           if (!open) return
           const stop = () => {
@@ -199,7 +244,23 @@ export function MarkdownEditor({
         }}
         onBlur={() => setTrigger(null)}
       />
-      {open && view && <PickMenu view={view} at={trigger.from} items={items} sel={sel} setSel={setSel} onPick={pick} />}
+      {open && view && (
+        <PickMenu
+          view={view}
+          at={trigger.from}
+          heading={
+            trigger.kind === '@'
+              ? t('components.markdown.markdownEditor.people')
+              : trigger.kind === '/'
+                ? t('components.markdown.markdownEditor.insert')
+                : t('components.markdown.markdownEditor.filesAndPieces')
+          }
+          items={items}
+          sel={sel}
+          setSel={setSel}
+          onPick={pick}
+        />
+      )}
     </>
   )
 }

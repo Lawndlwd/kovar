@@ -1,6 +1,7 @@
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useCallback, useRef, useState } from 'react'
 
 import { useScrollActiveIntoView } from '../hooks/useScrollActiveIntoView'
+import { t } from '../i18n/t'
 import { IconCheck, IconChevDown } from '../icons'
 import { Popover } from './Popover'
 
@@ -14,14 +15,14 @@ export type Option<T extends string> = {
 }
 
 /**
- * Listbox select in the zync style (`.select` trigger + `.menu`). Keyboard: ↑↓ Home End, Enter/Space
+ * Listbox select in the kovar style (`.select` trigger + `.menu`). Keyboard: ↑↓ Home End, Enter/Space
  * to pick, Esc to close, type to jump. Optional search box for long lists.
  */
 export function Select<T extends string>({
   value,
   options,
   onChange,
-  placeholder = 'Choose…',
+  placeholder = t('components.select.choose'),
   compact,
   searchable,
   footer,
@@ -129,8 +130,8 @@ export function Select<T extends string>({
               className="input monoin"
               style={{ height: 30 }}
               autoFocus
-              placeholder="Find…"
-              aria-label="Filter options"
+              placeholder={t('components.select.find')}
+              aria-label={t('components.select.filterOptions')}
               value={q}
               onChange={(e) => {
                 setQ(e.target.value)
@@ -140,7 +141,7 @@ export function Select<T extends string>({
             />
           </div>
         )}
-        <div ref={list} className="col" style={{ gap: 2, overflowY: 'auto', maxHeight: 280 }}>
+        <div ref={list} className="col" style={{ gap: 'var(--sp-1)', overflowY: 'auto', maxHeight: 280 }}>
           {shown.map((o, i) => {
             const on = o.value === value
             return (
@@ -162,8 +163,8 @@ export function Select<T extends string>({
             )
           })}
           {!shown.length && (
-            <span className="small muted" style={{ padding: '6px 10px' }}>
-              No matches
+            <span className="small muted" style={{ padding: 'var(--sp-2) var(--sp-3)' }}>
+              {t('components.select.noMatches')}
             </span>
           )}
         </div>
