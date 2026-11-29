@@ -30,7 +30,7 @@ TypeScript 7, ESM everywhere.
   every request passes (Host, Cloudflare Access, same-origin, passkey session; agent keys reach only
   `/ws/:ws/studio`), passkeys, recovery codes, sessions. `internal.ts`: the AI's port (studios as the
   agent "ai"). `events.ts`: live updates over SSE (file changes, and `.kovar/studio` after a studio
-  write). `spa.ts` serves the web build and proxies the rest to opencode (the chat UI).
+  write). `spa.ts` serves the web build and forwards `/api/*` to opencode (the chat talks to it).
 - `packages/web` — React 19 + React Compiler, TanStack Query, react-router 7, Vite. `api.ts` is the
   only HTTP client. One component per file. `src/studio/` holds the studio's views (setup, pieces
   board/table, piece page, Inbox, dashboard, calendar, sprints, Library, settings); also `jobs/`,
@@ -62,10 +62,18 @@ web (TanStack Query) ──► api /ws/:ws/studio ──► @kovar/db (SQLite) �
   the SMTP password is sealed (AES-GCM) with `secret.key` next to `kovar.db` and never sent back.
   Invites are stored (hashed codes, 7 days), emailed when they carry an address, and put a member
   straight into the studio (workspace) and role they were invited to.
+- Email to contacts (`api/src/studio/outreach-routes.ts`, `api/src/mail/outbox.ts`, Settings › Contacts and
+  Emails): a studio's contacts, templates and send history live in the database; owners and producers
+  only, never agents. Sending writes one email per contact and goes out one at a time in the
+  background, at most `KOVAR_MAIL_DAILY_LIMIT` a day per studio. Each email carries the contact's
+  own unsubscribe link (`/kovar/api/unsubscribe/<token>`, public, plus `List-Unsubscribe` one-click);
+  unsubscribed contacts are skipped. "Write with AI" drafts a template with the tool-less `writer`
+  agent; the person edits and saves it, the AI never sends.
 
 ## Where things live
 
-- Routes: `/w/:ws/studio/...`, `/w/:ws/{memory,jobs,opencode,settings}` (`web/src/routes.tsx`).
+- Routes: `/w/:ws/studio/...`, `/w/:ws/{memory,jobs,opencode,settings}` (`web/src/routes.tsx`). Settings
+  is one page, `/w/:ws/settings/<section>`, its menu grouped and filtered by role (`helpers/settingsSections.ts`).
 - Job files: `<ws>/.opencode/jobs/<name>.md` + `<name>.runs.jsonl`.
 - Product AI config: `ai-server/` (seeded into the server's config dir; not this `.opencode/`):
   skills `studio`, `studio-numbers` (vidIQ, read-only), `schedule-job`.
@@ -79,4 +87,20 @@ the api registers no AI routes (chat, memory, jobs, opencode), opens no internal
 `GET /kovar/api/config.js` tells the browser (`window.__KOVAR__`, read by `web/src/helpers/features.ts`)
 so the AI's views, menus and shortcuts never render. Docker Compose makes the AI (`ai`) and the
 Cloudflare tunnel (`tunnel`) optional profiles; provider keys live in `ai.env`, read only by opencode.
+
+## The chat
+
+`web/src/chat/` is kovar's own chat: assistant-ui draws it (`useExternalStoreRuntime`), fed by our bridge
+`hooks/useChatSession.ts`, which reads a session through `@opencode/client` (pinned to the server's
+version, 2.2.5) and follows opencode's event stream (`/api/event`), writing streamed text in as it comes
+(`helpers/chatThread.ts`) and re-reading the messages after other events. Permission questions and forms
+are kovar components. The browser reaches opencode only at `/api/*`, through the api, which adds its
+password; opencode's own web UI is never served.
+
+Each conversation is its creator's: `ChatSessionStore` (@kovar/db) records the owner when kovar opens a
+session (`chat-routes`, and the voice's agents and lookups), and `opencode-gate` stands in front of
+`/api/*`. A session someone else owns answers 404; one with no owner (a scheduled job's run) is the
+workspace's. Listing sessions goes through kovar (`/ws/:ws/chat/sessions`, the asker's own), the live
+`/api/event` stream is filtered per person (`helpers/chat-access.ts`), and everything else on opencode's
+API is refused.
 

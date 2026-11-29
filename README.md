@@ -25,7 +25,10 @@ paste the links.
 - **Members, roles, agents**: owners, producers, reviewers, viewers, optionally limited to some
   channels; agents (the AI, Claude Code with a key) write but never approve, post or change
   settings.
-- **Chat**: the real [opencode](https://opencode.ai) web UI docked in the app (⌘J), opened on the
+- **Chat**: kovar's own chat with [opencode](https://opencode.ai) (⌘J), in the app's language and
+  look: answers stream in with their thinking and the tools they used, permission questions and forms
+  are answered in place, `/` lists commands, and each conversation picks its model and agent. Each
+  person's conversations are their own: no one else can list, open or follow them. Opened on the
   current workspace, with kovar's studio tools. Its config is editable in **Settings → AI**.
 - **Memory**: what the AI knows about you and how you work, as small markdown pages (rules,
   preferences, habits, facts), global or per workspace, read on every message.
@@ -42,7 +45,7 @@ built in.
 browser ─► your HTTPS (a reverse proxy or a Cloudflare tunnel) ─► api :3001 ┐
              /, /w/*        the web app                                  │
              /kovar/api/*    studios, jobs, memory, settings REST          ├─ all mount WORKSPACES_HOST_DIR
-             everything else → forwarded to opencode :4096 (the chat UI) │  at /workspace
+             /api/*          forwarded to opencode :4096 (the chat)        │  at /workspace
                                └─ kovar-jobs MCP → .opencode/jobs/*.md    │
            scheduler ─► opencode API → runs jobs, logs, notifies         ┘
 ```
@@ -108,7 +111,7 @@ The AI server config starts from `ai-server/opencode.json` in this repo: on the 
 `opencode-config` volume it is copied there and kovar merges in its own pieces (kovar-jobs MCP, job agent,
 skills). From then on edit it in the app (Settings → AI server) and press Restart; the repo file is only
 the seed. Keep secrets out of it — reference them as `{env:NAME}` and put NAME in `ai.env`.
-Provider logins done in the chat UI persist in the `opencode-data` volume.
+Provider logins persist in the `opencode-data` volume.
 
 > **Security:** with the AI on, the chat (and every job) can run any shell command on the mounted
 > folders, so access is layered:
