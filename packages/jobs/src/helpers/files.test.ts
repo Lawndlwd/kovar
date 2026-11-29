@@ -1,15 +1,15 @@
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { checkMdFile, exists, freeFileName, listMdFiles, readJson, writeJson } from './files.js'
+import { checkMdFile, exists, listMdFiles, readJson, writeFileAtomic, writeJson } from './files.js'
 
 let dir: string
 
 beforeEach(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), 'zync-files-'))
+  dir = await mkdtemp(path.join(tmpdir(), 'kovar-files-'))
 })
 
 describe('checkMdFile', () => {
@@ -36,18 +36,6 @@ describe('listMdFiles', () => {
   })
 })
 
-describe('freeFileName', () => {
-  it('numbers the name when it is taken', async () => {
-    await writeFile(path.join(dir, 'Plan.md'), '')
-    expect(await freeFileName(dir, 'Plan')).toBe('Plan 2.md')
-  })
-
-  it("keeps the file's own name", async () => {
-    await writeFile(path.join(dir, 'Plan.md'), '')
-    expect(await freeFileName(dir, 'Plan', 'Plan.md')).toBe('Plan.md')
-  })
-})
-
 describe('readJson / writeJson', () => {
   it('round-trips pretty JSON with a trailing newline', async () => {
     const file = path.join(dir, 'x.json')
@@ -60,6 +48,24 @@ describe('readJson / writeJson', () => {
     const file = path.join(dir, 'bad.json')
     await writeFile(file, '{')
     await expect(readJson(file)).rejects.toBeInstanceOf(SyntaxError)
+  })
+})
+
+describe('writeFileAtomic', () => {
+  it('replaces the content and leaves no temp file behind', async () => {
+    const file = path.join(dir, 'card.md')
+    await writeFileAtomic(file, 'one')
+    await writeFileAtomic(file, 'two')
+    expect(await readFile(file, 'utf8')).toBe('two')
+    expect(await readdir(dir)).toEqual(['card.md'])
+  })
+
+  it('creates only when asked to be exclusive, keeping what is there', async () => {
+    const file = path.join(dir, 'job.md')
+    await writeFileAtomic(file, 'first', { exclusive: true })
+    await expect(writeFileAtomic(file, 'second', { exclusive: true })).rejects.toMatchObject({ code: 'EEXIST' })
+    expect(await readFile(file, 'utf8')).toBe('first')
+    expect(await readdir(dir)).toEqual(['job.md'])
   })
 })
 

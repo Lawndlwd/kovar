@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
 
 import { Cron } from 'croner'
@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { badRequest, codeOf, errorMessage, notFound } from './errors.js'
 import { parseFrontmatter, stringifyFrontmatter } from './frontmatter.js'
 import { defaultTimezone } from './helpers/dates.js'
+import { writeFileAtomic } from './helpers/files.js'
 
 export const JOBS_DIR = path.join('.opencode', 'jobs')
 export const TRIGGER_DIR = path.join(JOBS_DIR, '.trigger')
@@ -34,7 +35,7 @@ const atField = z.preprocess(
   }),
 )
 
-export const JobMetaSchema = z
+const JobMetaSchema = z
   .object({
     name: z.string().regex(JOB_NAME_RE, { message: 'name must be lowercase kebab-case (a-z, 0-9, -)' }),
     schedule: z.string().trim().min(1).optional(),
@@ -48,14 +49,12 @@ export const JobMetaSchema = z
     context: z.array(z.string()).default([]),
     notify: z.enum(['always', 'failure', 'never']).default('always'),
     enabled: z.boolean().default(true),
-    // Set on jobs generated from a kanban card ("<board>/<cardId>"); the scheduler moves the card.
-    card: z.string().min(1).optional(),
   })
   .refine((j) => Boolean(j.schedule) !== Boolean(j.at), {
     message: 'set exactly one of "schedule" (cron) or "at" (one-shot date-time)',
   })
 
-export type JobMeta = z.infer<typeof JobMetaSchema>
+type JobMeta = z.infer<typeof JobMetaSchema>
 
 export type Job = {
   instructions: string
@@ -91,7 +90,6 @@ export function serializeJob(job: Job): string {
   if (job.context.length) meta.context = job.context
   meta.notify = job.notify
   meta.enabled = job.enabled
-  if (job.card) meta.card = job.card
   return stringifyFrontmatter(meta, job.instructions)
 }
 
@@ -153,7 +151,7 @@ export async function readJob(wsPath: string, name: string): Promise<Job> {
 export async function writeJob(wsPath: string, job: Job, opts: { overwrite?: boolean } = {}): Promise<string> {
   const file = jobPath(wsPath, job.name)
   await mkdir(path.dirname(file), { recursive: true })
-  await writeFile(file, serializeJob(job), { flag: opts.overwrite ? 'w' : 'wx' }).catch((err: unknown) => {
+  await writeFileAtomic(file, serializeJob(job), { exclusive: !opts.overwrite }).catch((err: unknown) => {
     if (codeOf(err) === 'EEXIST') throw new Error(`Job "${job.name}" already exists; use update_job`)
     throw err
   })
@@ -170,5 +168,5 @@ export async function requestRun(wsPath: string, name: string): Promise<void> {
   await readJob(wsPath, name)
   const dir = path.join(wsPath, TRIGGER_DIR)
   await mkdir(dir, { recursive: true })
-  await writeFile(path.join(dir, checkName(name)), new Date().toISOString())
+  await writeFileAtomic(path.join(dir, checkName(name)), new Date().toISOString())
 }

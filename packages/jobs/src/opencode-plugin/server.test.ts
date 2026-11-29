@@ -17,7 +17,7 @@ beforeEach(async () => {
 
 const toolsOf = (dir: string) => new Map(memoryTools(dir, root).map((t) => [t.name, t]))
 
-describe('zync opencode plugin', () => {
+describe('kovar opencode plugin', () => {
   it('maps a folder to its workspace', () => {
     expect(workspaceOf(path.join(ws, 'Notes'), root)).toBe(ws)
     expect(workspaceOf(root, root)).toBeUndefined()
@@ -25,16 +25,9 @@ describe('zync opencode plugin', () => {
     expect(workspaceOf('/elsewhere', root)).toBeUndefined()
   })
 
-  it('offers the memory and people tools with JSON schemas', () => {
+  it('offers the memory tools with JSON schemas', () => {
     const tools = toolsOf(ws)
-    expect([...tools.keys()]).toEqual([
-      'memory_save',
-      'memory_read',
-      'memory_search',
-      'memory_delete',
-      'person_read',
-      'person_note',
-    ])
+    expect([...tools.keys()]).toEqual(['memory_save', 'memory_read', 'memory_search', 'memory_delete'])
     expect(tools.get('memory_save')?.input).toMatchObject({
       type: 'object',
       required: expect.arrayContaining(['title', 'content', 'description', 'type', 'scope']),

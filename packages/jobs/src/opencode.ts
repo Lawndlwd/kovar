@@ -5,6 +5,7 @@ import { z } from 'zod'
 
 import { sleep } from './helpers/async.js'
 import { parseJson } from './helpers/json.js'
+import { readSettings } from './settings.js'
 
 // Only the fields we read; everything else opencode sends is kept but ignored.
 const ErrorSchema = z.looseObject({ type: z.string().optional(), message: z.string().optional() })
@@ -23,7 +24,7 @@ const RawEventSchema = z.looseObject({
   location: z.looseObject({ directory: z.string().optional() }).optional(),
   data: z.looseObject({ sessionID: z.string().optional() }).optional(),
 })
-/** One message of the event stream, flattened to what zync reads. */
+/** One message of the event stream, flattened to what kovar reads. */
 export type OpencodeEvent = { type?: string; sessionID?: string; directory?: string }
 
 export type OpencodeOptions = {
@@ -39,9 +40,7 @@ export type SessionResult = {
 }
 
 /** HTTP Basic credentials for the opencode server: the user is always "opencode" (v2). */
-export function opencodeAuthHeader(
-  password = process.env.OPENCODE_PASSWORD || process.env.OPENCODE_SERVER_PASSWORD,
-): string | undefined {
+export function opencodeAuthHeader(password = readSettings().ai?.password): string | undefined {
   return password ? `Basic ${Buffer.from(`opencode:${password}`).toString('base64')}` : undefined
 }
 
@@ -77,7 +76,7 @@ export class OpencodeClient {
   private readonly authHeader?: string
 
   constructor(opts: OpencodeOptions = {}) {
-    this.baseUrl = (opts.baseUrl || process.env.OPENCODE_URL || 'http://127.0.0.1:4096').replace(/\/$/, '')
+    this.baseUrl = (opts.baseUrl || readSettings().ai?.url || 'http://127.0.0.1:4096').replace(/\/$/, '')
     const auth = opencodeAuthHeader(opts.password)
     if (auth) this.authHeader = auth
   }

@@ -3,7 +3,6 @@ import path from 'node:path'
 import { Plugin } from '@opencode/plugin'
 import { z } from 'zod'
 
-import { buildBecomingPrompt } from '../becoming/prompt.js'
 import { errorMessage } from '../errors.js'
 import {
   buildMemoryPrompt,
@@ -18,19 +17,16 @@ import {
   searchMemory,
   workspaceMemoryDir,
 } from '../memory/index.js'
-import { createPerson, findPerson, readPersonNotes, writePersonNotes } from '../people/index.js'
-import { buildTrainingPrompt } from '../training/prompt.js'
+import { importPeopleNotes } from '../memory/legacy-notes.js'
 import { workspacesRoot } from '../workspaces.js'
 
-// zync's opencode plugin (v2 plugin API): the AI's memory (see memory/). configure.mjs adds this
+// kovar's opencode plugin (v2 plugin API): the AI's memory (see memory/). configure.mjs adds this
 // folder (dist/opencode-plugin, loaded through its server.js) to the opencode config's `plugins`.
 // opencode starts one instance per location (folder), so `ctx.location.directory` is the folder of
 // the sessions it serves. It
-//   - adds the memory block (people notes, pinned memories, index) to every model request, and the
-//     Becoming block (identities, guards) when the workspace has identities, and the Training block
-//     (goal, routines, today) once the training profile is set up,
+//   - adds the memory block (pinned memories, index) to every model request,
 //   - nudges the AI to save when the user says "remember…", "from now on…",
-//   - gives it memory_* and person_* tools.
+//   - gives it memory_* tools, and turns old person notes into memories once (legacy-notes.ts).
 
 type ToolDef = {
   name: string
@@ -74,16 +70,11 @@ const REMEMBER =
   /\b(remember|don'?t forget|keep in mind|from now on|note that|i prefer|i like|i hate|i usually|souviens|retiens|n'oublie pas|dorénavant|désormais)\b/i
 
 const NUDGE =
-  'The latest user message may contain something to remember (a preference, a rule, a fact about someone). If it is durable, save it now with memory_save or person_note.'
+  'The latest user message may contain something to remember (a preference, a rule, a fact about someone). If it is durable, save it now with memory_save.'
 
-/** The system blocks for a folder: memory, plus Becoming and Training when the workspace uses them. */
+/** The system blocks for a folder: memory prompt. */
 export async function systemBlocks(ctx: MemoryContext): Promise<string[]> {
-  const blocks = [await buildMemoryPrompt(ctx)]
-  const becoming = ctx.wsPath ? await buildBecomingPrompt(ctx.wsPath) : ''
-  if (becoming) blocks.push(becoming)
-  const training = ctx.wsPath ? await buildTrainingPrompt(ctx.wsPath) : ''
-  if (training) blocks.push(training)
-  return blocks
+  return [await buildMemoryPrompt(ctx)]
 }
 
 export function memoryTools(directory: string, root: string): ToolDef[] {
@@ -160,14 +151,12 @@ export function memoryTools(directory: string, root: string): ToolDef[] {
 
     tool({
       name: 'memory_search',
-      description: 'Search your memories and people notes by words.',
+      description: 'Search your memories by words.',
       args: { query: z.string() },
       execute: async (a) => {
         const hits = await searchMemory(a.query, ctx)
         if (!hits.length) return 'Nothing found.'
-        return hits
-          .map((h) => `## ${h.kind === 'person' ? `person ${h.title}` : `${h.title} [${h.scope}]`}\n${h.snippet}`)
-          .join('\n\n')
+        return hits.map((h) => `## ${h.title} [${h.scope}]\n${h.snippet}`).join('\n\n')
       },
     }),
 
@@ -180,47 +169,16 @@ export function memoryTools(directory: string, root: string): ToolDef[] {
         return `Deleted memory "${a.title}".`
       },
     }),
-
-    tool({
-      name: 'person_read',
-      description: 'Read your full note about a person (the user is "me").',
-      args: { person: z.string().describe('Person id ("me", "sofia") or name.') },
-      execute: async (a) => {
-        const p = await findPerson(a.person, root)
-        if (!p) return `Unknown person "${a.person}".`
-        return (await readPersonNotes(p.id, root)) || `No notes about ${p.name} yet.`
-      },
-    }),
-
-    tool({
-      name: 'person_note',
-      description:
-        'Write what you know about a person: who they are, their role, how to work with them, their preferences. ' +
-        'The user is "me"; "ai" is the note about how you should work. Replaces the note: person_read it first and send the full, merged note. ' +
-        'A name that is not a known person adds them to People.',
-      args: {
-        person: z.string().describe('Person id ("me", "sofia") or name.'),
-        note: z.string().describe('The complete note, in markdown.'),
-      },
-      execute: async (a) => {
-        let p = await findPerson(a.person, root)
-        let added = ''
-        if (!p) {
-          p = await createPerson({ name: a.person.replace(/^@/, '').trim() }, root)
-          added = ` Added ${p.name} to People as @${p.id}.`
-        }
-        await writePersonNotes(p.id, a.note, root)
-        return `Saved the note about ${p.name} (@${p.id}).${added}`
-      },
-    }),
   ]
 }
 
+/** @public opencode loads the plugin by its default export. */
 export default Plugin.define({
-  id: 'zync.memory',
+  id: 'kovar.memory',
   async setup(ctx) {
     const root = workspacesRoot()
     const directory = ctx.location.directory
+    await importPeopleNotes(root).catch((err: unknown) => console.error('[kovar-memory] importing old notes', err))
     /** Sessions whose latest user message looks like "remember this". */
     const nudge = new Map<string, boolean>()
 
@@ -234,7 +192,7 @@ export default Plugin.define({
           e.system.push({ type: 'text', text })
         if (nudge.get(e.sessionID)) e.system.push({ type: 'text', text: NUDGE })
       } catch (err) {
-        console.error('[zync-memory]', err)
+        console.error('[kovar-memory]', err)
       }
     })
 

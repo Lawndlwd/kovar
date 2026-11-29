@@ -1,8 +1,9 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import path from 'node:path'
 
 import { z } from 'zod'
 
+import { writeFileAtomic } from './helpers/files.js'
 import { parseJson } from './helpers/json.js'
 import { JOBS_DIR } from './job-file.js'
 
@@ -10,7 +11,7 @@ import { JOBS_DIR } from './job-file.js'
 // when the run ends: <ws>/.opencode/jobs/.running/<name>.json. The scheduler is its own process;
 // this is how the api (and so the app) knows a run is in progress and which AI session to watch.
 
-export const RUNNING_DIR = path.join(JOBS_DIR, '.running')
+const RUNNING_DIR = path.join(JOBS_DIR, '.running')
 
 const ActiveRunSchema = z.object({
   sessionId: z.string(),
@@ -24,16 +25,28 @@ const fileOf = (wsPath: string, name: string) => path.join(wsPath, RUNNING_DIR, 
 
 export async function markRunning(wsPath: string, name: string, run: ActiveRun): Promise<void> {
   await mkdir(path.join(wsPath, RUNNING_DIR), { recursive: true })
-  await writeFile(fileOf(wsPath, name), `${JSON.stringify(run)}\n`)
+  await writeFileAtomic(fileOf(wsPath, name), `${JSON.stringify(run)}\n`)
 }
 
 export async function clearRunning(wsPath: string, name: string): Promise<void> {
   await rm(fileOf(wsPath, name), { force: true })
 }
 
-/** Forget every run of a workspace: the scheduler starting again has none in progress. */
-export async function clearAllRunning(wsPath: string): Promise<void> {
-  await rm(path.join(wsPath, RUNNING_DIR), { recursive: true, force: true })
+/**
+ * Every run marked as in progress in a workspace, by job name. A scheduler starting again resumes
+ * watching these: their AI sessions kept going in opencode while it was down.
+ */
+export async function listRunning(wsPath: string): Promise<Array<{ name: string; run: ActiveRun }>> {
+  const files = await readdir(path.join(wsPath, RUNNING_DIR)).catch(() => [] as string[])
+  const out: Array<{ name: string; run: ActiveRun }> = []
+  for (const file of files) {
+    if (!file.endsWith('.json') || file.startsWith('.')) continue
+    const name = file.slice(0, -'.json'.length)
+    const run = await readRunning(wsPath, name)
+    if (run) out.push({ name, run })
+    else await clearRunning(wsPath, name)
+  }
+  return out
 }
 
 /** The run in progress, or null (also for a missing or unreadable file). */

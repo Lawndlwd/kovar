@@ -1,5 +1,5 @@
 {
-  "name": "@zync/jobs",
+  "name": "@kovar/jobs",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -12,7 +12,8 @@
     }
   },
   "bin": {
-    "zync-jobs-mcp": "./dist/mcp.js"
+    "kovar-jobs-mcp": "./dist/mcp.js",
+    "kovar-studio-mcp": "./dist/studio-mcp.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

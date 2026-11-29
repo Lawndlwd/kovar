@@ -4,7 +4,7 @@ import path from 'node:path'
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { clearAllRunning, markRunning, readRunning } from './active-runs.js'
+import { clearRunning, listRunning, markRunning, readRunning } from './active-runs.js'
 import { validateJob, writeJob } from './job-file.js'
 import { OpencodeClient, type SessionResult } from './opencode.js'
 import { readRuns } from './runs.js'
@@ -35,12 +35,29 @@ beforeEach(async () => {
 })
 
 describe('running jobs', () => {
-  it('reads back what was marked, and nothing once cleared', async () => {
+  it('reads back what was marked, lists it, and nothing once cleared', async () => {
     const run = { sessionId: 'ses_1', started: '2026-09-28T07:00:00.000Z', trigger: 'manual' as const }
     await markRunning(ws.path, 'daily', run)
     expect(await readRunning(ws.path, 'daily')).toEqual(run)
-    await clearAllRunning(ws.path)
+    expect(await listRunning(ws.path)).toEqual([{ name: 'daily', run }])
+    await clearRunning(ws.path, 'daily')
     expect(await readRunning(ws.path, 'daily')).toBeNull()
+    expect(await listRunning(ws.path)).toEqual([])
+  })
+
+  it('a restarted scheduler resumes watching a run and records its result', async () => {
+    const started = new Date(Date.now() - 60_000).toISOString()
+    await markRunning(ws.path, 'daily', { sessionId: 'ses_old', started, trigger: 'schedule' })
+    // A marker whose job file is gone is dropped.
+    await markRunning(ws.path, 'deleted', { sessionId: 'ses_x', started, trigger: 'manual' })
+    const client = new FakeOpencode()
+    client.done = true
+    const scheduler = new Scheduler(client, { root })
+    await scheduler.resumeRunning()
+    expect(await readRunning(ws.path, 'deleted')).toBeNull()
+    await scheduler.poll()
+    expect(await readRunning(ws.path, 'daily')).toBeNull()
+    expect((await readRuns(ws.path, 'daily'))[0]).toMatchObject({ status: 'ok', sessionId: 'ses_old' })
   })
 
   it('the scheduler marks a run with its session while it runs, and clears it when it ends', async () => {

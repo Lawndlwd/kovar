@@ -9,7 +9,7 @@ import { appendRun, readRuns, type RunRecord } from './runs.js'
 
 let ws: string
 beforeEach(async () => {
-  ws = await mkdtemp(path.join(tmpdir(), 'zync-runs-'))
+  ws = await mkdtemp(path.join(tmpdir(), 'kovar-runs-'))
   await mkdir(path.dirname(runsPath(ws, 'daily')), { recursive: true })
 })
 

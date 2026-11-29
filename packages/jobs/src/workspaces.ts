@@ -2,17 +2,19 @@ import { mkdir, readdir, realpath, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { readSettings } from './settings.js'
+
 export type Workspace = {
   name: string
   path: string
 }
 
-// Local dev fallback: <repo>/data/workspaces (same as scripts/dev-opencode.sh).
+// Local dev fallback: <repo>/data/workspaces (same as ai-server/dev.sh).
 // Docker sets WORKSPACES_ROOT=/workspace explicitly.
 const DEV_ROOT = fileURLToPath(new URL('../../../data/workspaces', import.meta.url))
 
 export function workspacesRoot(): string {
-  return path.resolve(process.env.WORKSPACES_ROOT || DEV_ROOT)
+  return path.resolve(readSettings().workspacesRoot ?? DEV_ROOT)
 }
 
 const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._ -]*$/
@@ -21,11 +23,19 @@ export function isValidWorkspaceName(name: string): boolean {
   return NAME_RE.test(name) && !name.includes('..')
 }
 
-/** Every visible subdirectory of the root is a workspace. */
+/** Every visible subdirectory of the root is a workspace, a link to a folder elsewhere included. */
 export async function listWorkspaces(root = workspacesRoot()): Promise<Workspace[]> {
   const entries = await readdir(root, { withFileTypes: true }).catch(() => [])
-  return entries
-    .filter((e) => e.isDirectory() && !e.name.startsWith('.'))
+  const visible = entries.filter((e) => !e.name.startsWith('.'))
+  const isDir = await Promise.all(
+    visible.map(async (e) =>
+      e.isSymbolicLink()
+        ? ((await stat(path.join(root, e.name)).catch(() => null))?.isDirectory() ?? false)
+        : e.isDirectory(),
+    ),
+  )
+  return visible
+    .filter((_, i) => isDir[i])
     .map((e) => ({ name: e.name, path: path.join(root, e.name) }))
     .toSorted((a, b) => a.name.localeCompare(b.name))
 }
@@ -84,6 +94,6 @@ export async function safeResolve(wsPath: string, rel: string): Promise<string> 
   return target
 }
 
-export class PathError extends Error {
+class PathError extends Error {
   status = 400
 }

@@ -2,7 +2,7 @@ import { appendFile, open } from 'node:fs/promises'
 
 import { runsPath } from './job-file.js'
 
-export type RunStatus = 'ok' | 'failed' | 'timeout' | 'skipped'
+type RunStatus = 'ok' | 'failed' | 'timeout' | 'skipped'
 
 export type RunRecord = {
   ts: string

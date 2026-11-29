@@ -1,9 +1,8 @@
-import { access, readdir, readFile, writeFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
+import { access, link, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { notFound } from '../errors.js'
-import { safeName } from './names.js'
-
 export const exists = (p: string) =>
   access(p).then(
     () => true,
@@ -27,21 +26,33 @@ export async function listMdFiles(dir: string): Promise<string[]> {
   return entries.filter((e) => e.isFile() && e.name.endsWith('.md') && !e.name.startsWith('.')).map((e) => e.name)
 }
 
-/** "Title.md", or "Title 2.md" … when taken (ignoring `current`, the file being renamed). */
-export async function freeFileName(dir: string, title: string, current?: string): Promise<string> {
-  const base = safeName(title)
-  for (let i = 1; ; i++) {
-    const file = i === 1 ? `${base}.md` : `${base} ${i}.md`
-    if (file === current || !(await exists(path.join(dir, file)))) return file
-  }
-}
-
 /** A JSON file's parsed content. Rejects when it is missing or malformed. */
 export async function readJson(file: string): Promise<unknown> {
   return JSON.parse(await readFile(file, 'utf8'))
 }
 
+/**
+ * Writes `file` all at once: readers (the api, the scheduler, the AI) see the old content or the
+ * new, never half a file, even if the process dies mid-write. The temp file is hidden, so file
+ * lists never show it. With `exclusive`, an existing `file` is left alone and EEXIST is thrown.
+ */
+export async function writeFileAtomic(
+  file: string,
+  data: string | Uint8Array,
+  opts: { exclusive?: boolean } = {},
+): Promise<void> {
+  const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${randomUUID()}.tmp`)
+  await writeFile(tmp, data)
+  try {
+    // A hard link fails when the name is taken, so creation stays first-writer-wins.
+    if (opts.exclusive) await link(tmp, file)
+    else await rename(tmp, file)
+  } finally {
+    await rm(tmp, { force: true })
+  }
+}
+
 /** Pretty-printed JSON with a trailing newline. */
 export async function writeJson(file: string, value: unknown): Promise<void> {
-  await writeFile(file, `${JSON.stringify(value, null, 2)}\n`)
+  await writeFileAtomic(file, `${JSON.stringify(value, null, 2)}\n`)
 }
