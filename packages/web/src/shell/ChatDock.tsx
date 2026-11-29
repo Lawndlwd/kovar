@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 
-import { useEventListener } from '../hooks/useEventListener'
-import { useInterval } from '../hooks/useInterval'
+import { Loading } from '../components/Loading'
+import { loadChunk } from '../helpers/chunks'
+import { sessionUrl } from '../helpers/urls'
 import { t } from '../i18n/t'
 import {
   IconAgents,
@@ -16,7 +17,9 @@ import {
   IconSpark,
 } from '../icons'
 import type { DockMode, ViewContext } from '../types/shell'
-import { lastChatSession, rememberChatSession, sessionFromPath } from './chatSession'
+
+// The chat and its libraries load the first time it opens, not with the app.
+const ChatPanel = lazy(() => loadChunk(() => import('../chat/ChatPanel').then((m) => ({ default: m.ChatPanel }))))
 
 const CTX_ICON = {
   jobs: <IconRuns size={12} />,
@@ -27,14 +30,16 @@ const CTX_ICON = {
 }
 
 /**
- * The AI dock: opencode's web UI in an iframe that is always mounted (one per visited workspace,
- * so sessions survive navigation). Rail = 52px strip; split = resizable column; full = replaces Main.
+ * The AI dock: kovar's chat (chat/ChatPanel) with the workspace's current conversation. Rail = 52px
+ * strip; split = resizable column; full = replaces Main. The chat mounts once opened and stays, so a
+ * reply keeps streaming while the dock is folded away.
  */
 export function ChatDock({
   ws,
   mode,
   width,
-  frames,
+  sessionId,
+  onSession,
   view,
   onOpen,
   onFull,
@@ -43,40 +48,20 @@ export function ChatDock({
   ws: string
   mode: DockMode
   width: string
-  frames: Record<string, string>
+  /** The conversation shown: null for a new one (started by its first message), undefined while checking. */
+  sessionId: string | null | undefined
+  onSession: (id: string | null) => void
   view: ViewContext | null
   onOpen: () => void
   onFull: () => void
   onCollapse: () => void
 }) {
-  const [loaded, setLoaded] = useState<Record<string, boolean>>({})
   const [hiddenCtx, setHiddenCtx] = useState<string | null>(null)
+  // Mounted the first time the dock opens, then kept (hidden in the rail).
+  const [opened, setOpened] = useState(mode !== 'rail')
+  if (!opened && mode !== 'rail') setOpened(true)
   const ctxKey = view ? `${view.kind}:${view.label}` : null
   const showCtx = view && hiddenCtx !== ctxKey
-  const src = frames[ws]
-  const frameBox = useRef<HTMLDivElement>(null)
-
-  // Settings changed one of the chat's preferences: reload it so opencode reads them again.
-  useEventListener('kovar:chat-reload', () => {
-    for (const f of frameBox.current?.querySelectorAll('iframe') ?? []) f.contentWindow?.location.reload()
-  })
-
-  // Remember which conversation each workspace's chat is showing, so a reload reopens it. Paused
-  // while the dock is hidden: the conversation can't change then.
-  useInterval(
-    () => {
-      for (const f of frameBox.current?.querySelectorAll<HTMLIFrameElement>('iframe[data-ws]') ?? []) {
-        try {
-          const id = sessionFromPath(f.contentWindow?.location.pathname ?? '')
-          const name = f.dataset.ws
-          if (id && name && id !== lastChatSession(name)) rememberChatSession(name, id)
-        } catch {
-          // not loaded yet
-        }
-      }
-    },
-    mode === 'rail' ? null : 1500,
-  )
 
   return (
     <>
@@ -119,8 +104,8 @@ export function ChatDock({
           <button
             className="ibtn ibtn-s hide-narrow"
             aria-label={t('shell.chatDock.popOutChat')}
-            disabled={!src}
-            onClick={() => src && window.open(src, `kovar-chat-${ws}`)}
+            disabled={!sessionId}
+            onClick={() => sessionId && window.open(sessionUrl(ws, sessionId), `kovar-chat-${ws}`)}
           >
             <IconPopout />
           </button>
@@ -128,35 +113,15 @@ export function ChatDock({
             <IconCollapseDock />
           </button>
         </div>
-        <div className="frame" ref={frameBox}>
-          {Object.entries(frames).map(([name, url]) => (
-            <iframe
-              // oxlint-disable-next-line react/iframe-missing-sandbox -- opencode's web UI is same-origin and trusted; needs scripts + same-origin for localStorage
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-              key={name}
-              data-ws={name}
-              title={t('shell.chatDock.aiChatName', { name })}
-              src={url}
-              allow="clipboard-read; clipboard-write; microphone"
-              style={{ display: name === ws ? undefined : 'none' }}
-              onLoad={() => setLoaded((l) => ({ ...l, [name]: true }))}
-            />
-          ))}
-        </div>
+        {opened && sessionId !== undefined ? (
+          <Suspense fallback={<Loading />}>
+            <ChatPanel key={sessionId ?? 'new'} ws={ws} sessionId={sessionId} onSession={onSession} />
+          </Suspense>
+        ) : (
+          <Loading />
+        )}
         <div className="row between mono-s muted hide-narrow" style={{ padding: '0 var(--sp-4) var(--sp-3)' }}>
-          <span className="row g6">
-            <i
-              className={loaded[ws] ? undefined : 'pulse'}
-              style={{
-                width: 7,
-                height: 7,
-                borderRadius: '50%',
-                background: loaded[ws] ? 'var(--sage-2)' : 'var(--line)',
-                display: 'inline-block',
-              }}
-            />
-            {loaded[ws] ? t('shell.chatDock.connected') : t('shell.chatDock.connecting')}
-          </span>
+          <span />
           <span>{mode === 'full' ? t('shell.chatDock.escToReturn') : t('shell.chatDock.dragDividerDoubleClick')}</span>
         </div>
       </section>
@@ -173,17 +138,6 @@ export function ChatDock({
           </button>
           <span className="kbd">⌘J</span>
           <span className="vlab">{t('shell.chatDock.aiWs', { ws })}</span>
-          <span
-            style={{
-              marginTop: 'auto',
-              width: 8,
-              height: 8,
-              borderRadius: '50%',
-              background: loaded[ws] ? 'var(--sage-2)' : 'var(--line)',
-            }}
-            className="pulse"
-            title={loaded[ws] ? t('shell.chatDock.aiServerConnected') : t('shell.chatDock.aiServerConnecting')}
-          />
         </aside>
       )}
     </>
