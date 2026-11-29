@@ -23,12 +23,11 @@ a click — does not belong in an effect. The React Compiler lint rules (`set-st
 | Reset state when a prop/key changes | Key the component (`key={id}`), or adjust during render (below). |
 | React to a click/keypress/submit | Do it in the event handler. |
 | Focus an element when it appears | `autoFocus` on the control. |
-| Listen to window/document events | `useEventListener` / `useHotkeys`. Custom events (`zync:*`): declare them in `WindowEventMap` (`src/types/events.d.ts`), then `useEventListener`. |
+| Listen to window/document events | `useEventListener` / `useHotkeys`. Custom events (`kovar:*`): declare them in `WindowEventMap` (`src/types/events.d.ts`), then `useEventListener`. |
 | Esc to close a side panel, ⌘↵ to submit | `usePanelEscape(onClose, { onSubmit })`. |
 | Re-render on a clock | `useNow(ms)`; a periodic task: `useInterval(fn, ms \| null)`. |
 | Debounce a value (search box) | `useDebouncedValue(value, ms)`. |
 | Autosave an editor | `useDebouncedSave()` → `schedule(docKey, value, save)`. |
-| Show a file, reload on external change | `useFileSnapshot(data, { ownMtime, dirty })`. |
 | Remount an uncontrolled editor on external change | `useExternalReload(value, busy)`. |
 | Follow a media query | `useMediaQuery(query)` — also for `prefers-color-scheme`, never a hand-written `matchMedia` listener. |
 | Keep the highlighted row visible | `useScrollActiveIntoView(ref, index)`. |
@@ -111,6 +110,6 @@ async setup with a `cancelled` flag.
 ## Verify
 
 ```sh
-pnpm lint && pnpm --filter @zync/web test
+pnpm lint && pnpm --filter @kovar/web test
 ```
 Hook changes need a `renderHook` test (see `dev-testing`).

@@ -19,12 +19,12 @@ kind (component, hook, helper, type) and its topic, without opening view files.
 | You're adding… | Put it in |
 |---|---|
 | A React component | Its own file, `PascalCase.tsx`, named like the component, named export. |
-| A subcomponent only one parent uses | Its own file in the feature folder, named by role: `overview/Overview.tsx` + `overview/RunResults.tsx`, `boards/BoardView.tsx` + `boards/KColumn.tsx`. |
+| A subcomponent only one parent uses | Its own file in the feature folder, named by role: `studio/PieceView.tsx` + `studio/ReviewBar.tsx`, `studio/PiecesView.tsx` + `studio/PiecesBoard.tsx`. |
 | A hook (`useX`) | `packages/web/src/hooks/useX.ts`, one per file, with `useX.test.ts`. Exception: a context's provider + its `useX` accessor stay together. |
 | A pure function used by 2+ features | `src/helpers/<topic>.ts` (`dates`, `paths`, `format`, `math`, `runs`, `files`, `names`…), tested in `<topic>.test.ts`. |
 | A pure function used by one feature | `<feature>/helpers.ts` (e.g. `calendar/helpers.ts`). |
-| A domain type (web) | `packages/web/src/types/<domain>.ts` (`boards`, `calendar`, `memory`, `people`, `jobs`, `files`, `opencode`, `workspace`…). |
-| A domain type (jobs) | Next to the code that owns the file format (`boards/types.ts`), re-exported from `index.ts`. |
+| A domain type (web) | `packages/web/src/types/<domain>.ts` (`studio`, `memory`, `jobs`, `opencode`, `workspace`…). |
+| A domain type (jobs) | Next to the code that owns it (`memory/types.ts`; studio types in `@kovar/db` `studio-types.ts`), re-exported from `index.ts`. |
 | A component's props type | In the component's file. |
 | A shared constant (`MONTHS`, `WEEKDAYS`, `SWATCHES`) | In the helpers file of its topic. |
 | An API call | A typed method on `api` in `web/src/api.ts` (see `dev-data-fetching`). |
@@ -39,7 +39,7 @@ Context providers keep their accessor hooks (`components/Dialog.tsx` → `useCon
 ## Rules
 
 ### One component, one hook per file
-✅ `boards/BoardView.tsx` exports `BoardView`; its `KColumn` lives in `boards/KColumn.tsx`.
+✅ `studio/PiecesBoard.tsx` exports `PiecesBoard`; its `PieceTile` lives in `studio/PieceTile.tsx`.
 ❌ Two `function Foo(…) { return <…/> }` in one `.tsx`. ❌ `function useThing()` inside a view file.
 
 ### No helpers in component files
@@ -54,18 +54,18 @@ grep -rn "function <name>\|const <name> =" packages/*/src/helpers packages/*/src
 ✅ Same logic twice → extract once, call from both. Near-duplicates that differ on purpose (e.g. a
 date-only `due` means end of day, a date-only calendar item means start of day) get one helper with
 a parameter or two clearly named helpers side by side, with a comment on the difference.
-✅ api imports from `@zync/jobs` instead of copying (`errorMessage`, `httpError`, `statusOf`…).
+✅ api imports from `@kovar/jobs` instead of copying (`errorMessage`, `httpError`, `statusOf`…).
 ❌ `err instanceof Error ? err.message : String(err)` inline — use `errorMessage(err)`.
 ❌ Bare `matter.stringify` — use `stringifyFrontmatter` (jobs `frontmatter.ts`).
 
 ### Names are unique within a folder
 Two components called `Row` in `files/` can't both become `files/Row.tsx`. Name by role:
-`ConfigRow`, `PropertyRow`. A component and a type shouldn't share a name either (`BoardCard`
-type vs `BoardTile` component).
+`PropertyRow`. A component and a type shouldn't share a name either (`PieceSummary` type vs
+`PieceTile` component).
 
 ### Entry points stay put
 jobs `dist/mcp.js`, `dist/scheduler.js`, `dist/opencode-plugin.js` are referenced by Docker,
-`opencode/configure.mjs` and existing user configs. Split their logic into folders; keep the root
+`ai-server/configure.mjs` and existing user configs. Split their logic into folders; keep the root
 file as a thin entry.
 
 ## Moving code safely
@@ -89,7 +89,7 @@ hook or a small module in `shell/`, not a helper.
 ## Splitting a file: what bites
 
 - **Import cycles.** A subcomponent that imports a constant back from its parent (`DONE_PREVIEW`
-  from `BoardView`, `TIMES` from `DatePicker`) creates a cycle. Move the constant to the child
+  from a view, `TIMES` from `DatePicker`) creates a cycle. Move the constant to the child
   (only user) or to the feature's `helpers.ts`.
 - **Mutually recursive components** (a tree's folder renders nodes, a node renders a folder): pass
   the recursive part as a render prop (`<TreeNode>{(path, depth) => <TreeDir …/>}</TreeNode>`) so

@@ -21,7 +21,7 @@ never trade a real type for a cast to get there.
 ✅ `type Card = { title: string; labels: string[] }`
 ❌ `interface Card { … }` — the lint rule is `consistent-type-definitions: type`.
 
-✅ `import type { Board } from './api'` / `import { api, type Board } from './api'`
+✅ `import type { Piece } from '@kovar/db'` / `import { PieceStore, type Piece } from '@kovar/db'`
 ❌ importing a type as a value (breaks under `verbatimModuleSyntax`).
 
 ✅ Optional means "may be absent": `due?: string`. If you need to pass `undefined` explicitly, say so:
@@ -74,7 +74,7 @@ remove the branch.
 ### Boundaries
 
 ✅ Validate at the edge, once: API bodies with the zod schemas in `api/src/body.ts`; file contents in
-`@zync/jobs` next to the code that owns the format. Inside, trust the types.
+`@kovar/jobs` next to the code that owns the format. Inside, trust the types.
 ❌ Re-checking the same shape in every function; coercing `req.body` by hand.
 
 ### Modules

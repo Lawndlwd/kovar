@@ -33,37 +33,35 @@ Override per query only with a reason (e.g. `staleTime: Infinity` for config you
 
 ### Keys
 
-✅ `[area, ws, …specifics]`: `['file', ws, path]`, `['tree', ws, dir, hidden]`, `['board', ws, boardPath]`,
-`['calendar', ws, from, to]`, `['jobs', ws]`, `['runs', ws, job]`. Same data → same key everywhere, so
-one invalidation reaches every view. Global (not per workspace): `['people']`, `['config']`,
-`['memory', 'global']`, `['person-notes', id]`.
+✅ `[area, ws, …specifics]`: `['studio', ws, 'pieces']`, `['studio', ws, 'piece', id]`,
+`['studio', ws, 'library']`, `['jobs', ws]`, `['runs', ws, job]`. Everything of a studio starts with
+`['studio', ws]`, so one invalidation (after a write, or the live event) refreshes it all. Same data →
+same key everywhere. Global (not per workspace): `['config']`, `['memory', 'global']`.
 ❌ Two spellings of the same resource; volatile values in keys that aren't request inputs.
 
 ### Live refresh over polling
 
 `useWorkspaceEvents` (`hooks/`) subscribes to `/events` (SSE; chokidar on the workspace) and invalidates
-by path: `file`/`tree` for the path and its folder, `board`/`boards` for `.md`/`.board.json`,
-`calendar` for `.md` and jobs, `jobs`/`runs` for `.opencode/jobs/`, `memory` for `.zync/memory/`,
-`recent` for visible files.
+by path: `.kovar/studio` (announced by the api after every studio write) → `['studio', ws]`,
+`jobs`/`runs` for `.opencode/jobs/`, `memory` for `.kovar/memory/`.
 
-✅ New data derived from workspace files → add its key to that invalidation, no `refetchInterval`.
-✅ Poll only what has no file event: global memory and people notes (outside the workspace),
-server health, the chat session tracker. Pause polling when hidden (`useInterval(fn, null)`).
-❌ `refetchInterval` on boards, files, calendar or anything inside the workspace.
+✅ A new studio write → `announce(ws.path, '.kovar/studio')` in its route (`c.changed()`), no polling.
+✅ Poll only what has no live event: global memory (outside the workspace), server health, the
+chat session tracker. Pause polling when hidden (`useInterval(fn, null)`).
+❌ `refetchInterval` on studio data or anything inside the workspace.
 
 ### Cancellation
 
 ✅ Pass TanStack's `signal` through for requests that can be superseded (search as you type, paging a
-calendar range): `queryFn: ({ signal }) => api.search(ws, q, signal)`.
+range): `queryFn: ({ signal }) => api.something(ws, q, signal)`.
 
 ### Writes
 
 ✅ After a mutation, `await qc.invalidateQueries({ queryKey: [...] })` for what it changed (SSE will
 also arrive; invalidating keeps the UI snappy).
-✅ Optimistic updates: `setQueryData` with a pure helper (see `helpers/boards.ts` `applyLocal`), roll
-back on error, then invalidate.
-✅ Saves that must not clobber another writer send the base `mtime` and handle 409 (reload or ask
-with `useConfirm`).
+✅ Writes go through `useStudioWrite` (busy state, invalidation, the error as a toast).
+✅ Saves that must not clobber another writer send the version they started from and handle 409
+(a studio page: `PageEditor`; a memory or config file: the base `mtime`).
 ✅ Debounced editor saves use `useDebouncedSave` (see `dev-react-effects`).
 
 ## Common mistakes
@@ -76,6 +74,6 @@ with `useConfirm`).
 ## Verify
 
 ```sh
-pnpm --filter @zync/web test && pnpm lint
+pnpm --filter @kovar/web test && pnpm lint
 ```
 Test pure helpers (key builders, optimistic reducers) directly; `api.test.ts` shows how to stub `fetch`.

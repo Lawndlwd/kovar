@@ -1,7 +1,7 @@
-# Zync — rules for coding agents
+# Kovar — rules for coding agents
 
 These are rules for working **on this repository's code**. They are not about the product's own AI
-(the opencode server zync runs for users); that one never reads this file (see "Leak guard").
+(the opencode server kovar runs for users); that one never reads this file (see "Leak guard").
 
 ## Hard rules
 
@@ -18,13 +18,24 @@ These are rules for working **on this repository's code**. They are not about th
    for the shared hooks in `packages/web/src/hooks/`. See `dev-react-effects`.
 6. **Premium components only.** No raw `<input>`, `<button>`, `<select>`, `<textarea>`,
    `window.confirm/prompt`. Use `packages/web/src/components/` (Button, Field, Select, DatePicker,
-   Dialog's `useConfirm`/`useToast`…). Card and memory editing is a side panel, never a modal.
-7. **A card is a file.** A board card is its `.md` file: title = file name, frontmatter = properties,
-   body = the page, edited with `CardDocument`. Never a "Description" field.
+   Dialog's `useConfirm`/`useToast`…). Editing a new piece, a file, a sprint or a memory is a side
+   panel, never a modal; a piece itself is its own page.
+7. **Studio data is in the database.** Pieces, pages, comments, posts, files and sprints live in
+   `@kovar/db`, written through the studio routes (role-checked, recorded as events, announced
+   live), never in workspace files. A piece's text is its pages, edited with the page editor;
+   never a "Description" field. kovar never posts to a social account.
 8. **One thing per file.** One component or hook per file; helpers in `src/helpers/<topic>.ts`,
    web domain types in `src/types/`; the same logic never exists twice. See `dev-code-structure`.
 9. **Tests with the change.** New logic gets a test next to it (`*.test.ts`), behavior-level.
 10. **No commits, no pushes** unless asked. Leave the diff for review.
+11. **UI text lives in `locales/en.json`.** Labels, buttons, `aria-label`s, toasts, empty states and
+    errors written in the web app go through `t('…')` (or `<Trans>` for markup inside a sentence), never
+    as literals; `i18n/hardcodedText.test.ts` fails on them. See `.opencode/knowledges/i18n.md`.
+12. **Nothing deployment-specific in code.** Every setting is read in `packages/jobs/src/settings.ts`
+    (shared) or `packages/api/src/settings.ts`, typed and checked, with its default, and listed in
+    `.env.example` (`api/src/settings.test.ts` fails otherwise); never `process.env` elsewhere. No
+    host, domain, provider or person is built in. The web app reads what's on (the AI, the voice,
+    platforms, checkpoints) from `helpers/features.ts`; AI parts render only when `FEATURES.ai`.
 
 ## Skills
 
@@ -41,7 +52,8 @@ Load the one that matches the file you're about to touch (`.opencode/skills/*/SK
 | `dev-testing` | writing or fixing tests |
 | `dev-lint-typecheck` | a lint or typecheck error you're not sure how to fix |
 
-Architecture overview: `.opencode/knowledges/architecture.md`.
+Architecture overview: `.opencode/knowledges/architecture.md`; UI text and languages:
+`.opencode/knowledges/i18n.md`.
 
 ## Commands
 
@@ -52,10 +64,11 @@ pnpm lint:fix       # oxlint --fix, then fix the rest by hand
 pnpm test           # vitest in every package (turbo)
 pnpm build          # tsc (api, jobs) + vite (web)
 pnpm dev            # api + web + scheduler; `pnpm dev:opencode` for the AI server
+pnpm dev:preview    # a throwaway copy on :5174: no sign-in, its own database
 ```
 
 ## Leak guard
 
 `pnpm dev:opencode` runs the product's opencode server with its working directory inside this repo
 (`data/workspaces`). It sets `OPENCODE_DISABLE_PROJECT_CONFIG=1` so that server never loads this
-file, `CLAUDE.md` or `.opencode/`. Docker is unaffected: only `opencode/` is copied into the image.
+file, `CLAUDE.md` or `.opencode/`. Docker is unaffected: only `ai-server/` is copied into the image.

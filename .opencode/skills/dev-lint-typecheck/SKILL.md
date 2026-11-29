@@ -42,7 +42,7 @@ ignore; everything is an error.
 | `import/no-cycle` | Two modules import each other | Move the shared piece into a lower module (a constant into its only user or `helpers.ts`; recursion via a render prop — see `dev-code-structure`). |
 | `oxc/no-map-spread` | `{ ...x, y }` inside `.map` | Build the object differently, or `Object.assign` a fresh/owned object. |
 | knip "unused export" | Exported but only used locally | Drop `export`. Unused file/dependency → delete it. Common right after moving code: the old re-export or a now-local constant. |
-| TS "not assignable to `keyof WindowEventMap`" | A custom `zync:*` window event | Declare it in `web/src/types/events.d.ts`, then `useEventListener`. |
+| TS "not assignable to `keyof WindowEventMap`" | A custom `kovar:*` window event | Declare it in `web/src/types/events.d.ts`, then `useEventListener`. |
 | TS2322 `undefined` not assignable (indexed access) | `noUncheckedIndexedAccess` | Handle the missing case (`?? fallback`, early return). |
 
 ## Disable comments

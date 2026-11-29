@@ -1,4 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": [".opencode/knowledges/architecture.md"]
+  "instructions": [
+    ".opencode/knowledges/architecture.md",
+    ".opencode/knowledges/i18n.md"
+  ]
 }

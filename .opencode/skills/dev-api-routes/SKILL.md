@@ -1,12 +1,12 @@
 ---
 name: dev-api-routes
-description: Express 5 route rules for packages/api — async handlers, zod body validation, safe paths inside workspaces, error mapping, keeping logic in @zync/jobs. Use when adding or changing API endpoints or anything that touches paths on disk.
+description: Express 5 route rules for packages/api — async handlers, zod body validation, safe paths inside workspaces, error mapping, keeping logic in @kovar/jobs. Use when adding or changing API endpoints or anything that touches paths on disk.
 ---
 
 # API routes
 
-`packages/api` is a thin HTTP layer over `@zync/jobs`. Routes parse input, call the domain library,
-and shape the response. File formats and business rules live in `@zync/jobs`.
+`packages/api` is a thin HTTP layer over `@kovar/jobs`. Routes parse input, call the domain library,
+and shape the response. File formats and business rules live in `@kovar/jobs`.
 
 ## When to use
 
@@ -21,7 +21,7 @@ and shape the response. File formats and business rules live in `@zync/jobs`.
 `next(err)`.
 ✅ Workspace routes start with `const ws = await wsOf(req)` (validates the workspace name).
 ✅ Status codes: `201` + body on create, `204` on delete/no content, `202` for queued work.
-❌ Business logic in routes (parsing frontmatter, computing schedules) — put it in `@zync/jobs` and
+❌ Business logic in routes (parsing frontmatter, computing schedules) — put it in `@kovar/jobs` and
 test it there.
 
 ### Validate input with zod
@@ -36,7 +36,7 @@ test it there.
 
 ✅ Any path from a request goes through `safeResolve(ws.path, rel)` (jobs `workspaces.ts`): it rejects
 `..`, absolute paths and symlink escapes.
-✅ Names that become file names (jobs, skills, people ids) are validated against their kebab-case
+✅ Names that become file names (jobs, skills, memories) are validated against their kebab-case
 pattern before use (`checkName`, `isValidWorkspaceName`) → 400.
 ❌ `path.join(ws.path, req.params.name)` without validation — that is a path traversal.
 ✅ Serving user files raw: images/PDF as-is; everything else gets `Content-Security-Policy: sandbox`
@@ -45,7 +45,7 @@ so HTML/SVG can't script the app's origin.
 ### Errors
 
 ✅ Throw; don't answer errors inline. Use `httpError(status, msg)` / `badRequest` / `notFound` /
-`conflict` from `@zync/jobs` (api imports them — never a local copy);
+`conflict` from `@kovar/jobs` (api imports them — never a local copy);
 the handler in `middleware/error-handler.ts` maps ZodError → 400, `err.status` → itself, ENOENT → 404, EEXIST → 409,
 anything else → 500 (logged). Body is always `{ error: string }` (plus fields a client needs, e.g.
 409 conflicts carry the current `mtime`).
@@ -72,10 +72,10 @@ anything — don't add auth checks to routes, and don't bypass the guard.
 test in `auth/auth.test.ts` proving it leaks nothing. Today: the sign-in page and its API only.
 ✅ Sensitive account changes call `needRecent()` (a passkey check in the last 10 minutes).
 ✅ Secrets are never stored or logged in clear: tokens and codes as SHA-256, passkeys as public
-keys, in `ZYNC_AUTH_DIR` (a volume the AI can't read — never under `WORKSPACES_ROOT`).
+keys, in `KOVAR_DATA_DIR` (a volume the AI can't read — never under `WORKSPACES_ROOT`).
 ❌ Reading identity from headers other than the verified Access token and the session cookie;
 trusting `X-Forwarded-*`; `SameSite=Lax`/non-`__Host-` cookies; `ALLOW_NO_AUTH`-style switches
-(the only one is `ZYNC_INSECURE_DEV`, refused in production and bound to 127.0.0.1).
+(the only one is `KOVAR_INSECURE_DEV`, refused in production and bound to 127.0.0.1).
 
 ### Conflicts
 
@@ -91,5 +91,5 @@ trusting `X-Forwarded-*`; `SameSite=Lax`/non-`__Host-` cookies; `ALLOW_NO_AUTH`-
 ## Verify
 
 ```sh
-pnpm --filter @zync/api test && pnpm --filter @zync/jobs test && pnpm lint && pnpm typecheck
+pnpm --filter @kovar/api test && pnpm --filter @kovar/jobs test && pnpm lint && pnpm typecheck
 ```

@@ -27,7 +27,7 @@ Vitest runs in every package (`pnpm test` via turbo). Tests sit next to the code
 | Pure functions (`helpers/*.ts`, `<feature>/helpers.ts`, jobs `helpers/`, api `search.ts`) | Plain calls, table-style cases. |
 | Web hooks (`src/hooks/*`, every hook lives there) | `renderHook` from `@testing-library/react`, `// @vitest-environment jsdom` at the top. |
 | Components | Only when behavior can't be tested through a hook/helper; RTL queries by role/label. |
-| `@zync/jobs` file logic | Real files in a temp dir (`mkdtemp(path.join(tmpdir(), 'zync-…'))`). |
+| `@kovar/jobs` file logic | Real files in a temp dir (`mkdtemp(path.join(tmpdir(), 'kovar-…'))`). |
 | API routes | `supertest` against `createApp()` with a temp `WORKSPACES_ROOT` (see `app.test.ts`). |
 | `api.ts` client | Stub `fetch` with `vi.stubGlobal` and real `Response` objects. |
 
@@ -71,6 +71,6 @@ defined at module level (lint: `consistent-function-scoping`).
 
 ```sh
 pnpm test                       # everything
-pnpm --filter @zync/web test    # one package
+pnpm --filter @kovar/web test    # one package
 npx vitest run src/hooks        # from a package dir, one folder
 ```
