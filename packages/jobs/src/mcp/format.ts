@@ -1,6 +1,5 @@
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 
-import { type Card } from '../boards/index.js'
 import { errorMessage } from '../errors.js'
 import { defaultTimezone } from '../helpers/dates.js'
 import { type Job, nextRuns } from '../job-file.js'
@@ -44,19 +43,5 @@ export function describeJob(job: Job) {
     enabled: job.enabled,
     nextRuns: runs,
     warning: job.enabled && runs.length === 0 ? 'This job will never run (date in the past?)' : undefined,
-  }
-}
-
-export function cardSummary(c: Card) {
-  return {
-    file: c.file,
-    title: c.title,
-    status: c.status,
-    assignee: c.assignee ?? null,
-    due: c.due,
-    duration: c.duration,
-    labels: c.labels.length ? c.labels : undefined,
-    runAt: c.runAt,
-    ai: c.ai,
   }
 }
