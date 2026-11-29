@@ -8,10 +8,15 @@ import { TextInput } from '../components/TextInput'
 import { errorMessage } from '../helpers/format'
 import { wsUrl } from '../helpers/urls'
 import { useDismiss } from '../hooks/useDismiss'
-import { IconChevDown, IconPlus } from '../icons'
+import { t, language } from '../i18n/t'
+import { IconPlus, IconUpDown } from '../icons'
 import { useShell } from './ShellContext'
 
-export function WorkspaceSwitcher() {
+/**
+ * The studio card at the top of the sidebar: the workspace's initial, its name and what it is
+ * ("STUDIO · 2 CHANNELS"); click to switch to another workspace or make a new one.
+ */
+export function WorkspaceSwitcher({ sub }: { sub: string }) {
   const { ws } = useShell()
   const navigate = useNavigate()
   const qc = useQueryClient()
@@ -30,14 +35,27 @@ export function WorkspaceSwitcher() {
 
   return (
     <div ref={ref} style={{ position: 'relative' }}>
-      <button className="ws" aria-label="Switch workspace" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <i />
-        {ws}
-        <IconChevDown />
+      <button
+        type="button"
+        className="ws-card"
+        aria-label={t('shell.workspaceSwitcher.wsSwitchWorkspace', { ws })}
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="ws-card-i" aria-hidden="true">
+          {ws.charAt(0).toLocaleUpperCase(language)}
+        </span>
+        <span className="ws-card-t">
+          <span className="ws-card-n" dir="auto">
+            {ws}
+          </span>
+          <span className="ws-card-s">{sub}</span>
+        </span>
+        <IconUpDown />
       </button>
       {open && (
-        <div className="menu pop" style={{ top: 38, left: 0 }} role="menu">
-          <span className="mh">Workspaces</span>
+        <div className="menu pop" style={{ top: 'calc(100% + 6px)', left: 0, right: 0 }} role="menu">
+          <span className="mh">{t('shell.workspaceSwitcher.workspaces')}</span>
           {workspaces?.map((w) => (
             <button
               key={w.name}
@@ -58,7 +76,7 @@ export function WorkspaceSwitcher() {
           {creating ? (
             <form
               className="col g6"
-              style={{ padding: 6 }}
+              style={{ padding: 'var(--sp-2)' }}
               onSubmit={async (e) => {
                 e.preventDefault()
                 try {
@@ -76,21 +94,21 @@ export function WorkspaceSwitcher() {
                 mono
                 compact
                 autoFocus
-                placeholder="workspace name"
-                aria-label="New workspace name"
+                placeholder={t('shell.workspaceSwitcher.workspaceName')}
+                aria-label={t('shell.workspaceSwitcher.newWorkspaceName')}
                 value={name}
                 invalid={!!err}
                 onChange={(e) => setName(e.target.value)}
               />
               {err && <span className="help err">{err}</span>}
               <Button variant="primary" size="sm" type="submit" disabled={!name.trim()}>
-                Create
+                {t('shell.workspaceSwitcher.create')}
               </Button>
             </form>
           ) : (
             <button className="mi" role="menuitem" onClick={() => setCreating(true)}>
               <IconPlus />
-              New workspace…
+              {t('shell.workspaceSwitcher.newWorkspace')}
             </button>
           )}
         </div>

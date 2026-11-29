@@ -1,11 +1,19 @@
-import type { CSSProperties } from 'react'
-
 import { clamp } from '../helpers/math'
 import { basename } from '../helpers/paths'
 import { wsUrl } from '../helpers/urls'
-import type { ViewContext } from '../types/shell'
+import { t } from '../i18n/t'
+import type { DockMode, ViewContext } from '../types/shell'
 
-const TAB_SECTIONS = new Set(['overview', 'boards', 'chat', 'calendar'])
+const STUDIO_LABELS: Partial<Record<string, string>> = {
+  inbox: t('shell.helpers.studio.inbox'),
+  dashboard: t('shell.helpers.studio.dashboard'),
+  settings: t('shell.helpers.studio.settings'),
+  library: t('shell.helpers.studio.library'),
+  calendar: t('shell.helpers.studio.calendar'),
+  sprints: t('shell.helpers.studio.sprints'),
+}
+
+const TAB_SECTIONS = new Set(['studio', 'chat'])
 
 /** Whether the phone tab bar has its own tab for this address (otherwise it lives under "More"). */
 export const isTabPath = (ws: string, pathname: string) =>
@@ -16,24 +24,16 @@ export function viewOf(ws: string, pathname: string): ViewContext | null {
   const [section, ...tail] = rest.split('/')
   const sub = tail.map(decodeURIComponent).join('/')
   switch (section) {
-    case 'overview':
-      return { kind: 'overview', label: 'Overview' }
-    case 'files':
-      return sub ? { kind: 'file', label: basename(sub) } : { kind: 'files', label: 'Files' }
-    case 'boards':
-      return sub ? { kind: 'board', label: basename(sub) } : { kind: 'boards', label: 'Boards' }
+    case 'studio':
+      return { kind: 'studio', label: STUDIO_LABELS[tail[0] ?? ''] ?? t('common.pieces') }
     case 'jobs':
-      return { kind: 'jobs', label: 'Jobs' }
-    case 'calendar':
-      return { kind: 'calendar', label: 'Calendar' }
+      return { kind: 'jobs', label: t('common.jobs') }
     case 'opencode':
-      return { kind: 'opencode', label: sub ? basename(sub) : 'OpenCode' }
-    case 'people':
-      return { kind: 'people', label: 'People' }
+      return { kind: 'opencode', label: sub ? basename(sub) : t('shell.helpers.opencode') }
     case 'memory':
-      return { kind: 'memory', label: 'Memory' }
+      return { kind: 'memory', label: t('common.memory') }
     case 'settings':
-      return { kind: 'settings', label: 'Settings' }
+      return { kind: 'settings', label: t('common.settings') }
     case undefined:
     default:
       return null
@@ -60,24 +60,16 @@ export function shiftSizes(start: number[], index: number, deltaPx: number, widt
   return next
 }
 
-/** Drop paths inside another selected folder: acting on the folder covers them. */
-export const topLevel = (paths: string[]) => paths.filter((p) => !paths.some((q) => q !== p && p.startsWith(`${q}/`)))
-
-/** The paths being dragged: the whole selection when the dragged item is part of it. */
-export const draggedPaths = (dt: DataTransfer): string[] => {
-  try {
-    const many = JSON.parse(dt.getData('text/zync-paths') || '[]')
-    if (Array.isArray(many) && many.length) return many
-  } catch {}
-  const one = dt.getData('text/zync-path')
-  return one ? [one] : []
-}
-
-export function depthProps(depth: number): { cls: string; style?: CSSProperties } {
-  if (depth === 0) return { cls: '' }
-  if (depth <= 2) return { cls: ` d${depth}` }
-  return { cls: '', style: { paddingLeft: 22 + 18 * (depth - 1) } }
-}
-
 /** Drag handle between Main and the split dock (30–60% of the app width). */
 export const clampDockPct = (p: number) => clamp(p, 0.3, 0.6)
+
+/** Whether the sidebar shows as icons: "1" when its own setting says so; and beside the chat, its own. */
+export type SideIcons = '0' | '1'
+
+/**
+ * The sidebar as icons or in full. With the chat beside the page it follows `besideChat` (icons
+ * unless you widened it there); otherwise your own `collapsed` choice. Opening or closing the chat
+ * never changes either choice, so the sidebar comes back as you left it.
+ */
+export const sideAsIcons = (dock: DockMode, collapsed: SideIcons, besideChat: SideIcons) =>
+  dock === 'split' ? besideChat === '1' : collapsed === '1'

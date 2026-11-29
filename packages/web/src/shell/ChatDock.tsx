@@ -2,17 +2,16 @@ import { useRef, useState } from 'react'
 
 import { useEventListener } from '../hooks/useEventListener'
 import { useInterval } from '../hooks/useInterval'
+import { t } from '../i18n/t'
 import {
-  IconBoard,
-  IconCalendar,
-  IconClock,
+  IconAgents,
   IconCollapseDock,
+  IconCross,
   IconExpand,
-  IconFile,
-  IconGrid,
   IconMemory,
-  IconPeople,
+  IconPieces,
   IconPopout,
+  IconRuns,
   IconSettings,
   IconSpark,
 } from '../icons'
@@ -20,17 +19,11 @@ import type { DockMode, ViewContext } from '../types/shell'
 import { lastChatSession, rememberChatSession, sessionFromPath } from './chatSession'
 
 const CTX_ICON = {
-  overview: <IconGrid size={11} />,
-  file: <IconFile size={11} />,
-  files: <IconFile size={11} />,
-  board: <IconBoard size={11} />,
-  boards: <IconBoard size={11} />,
-  jobs: <IconClock size={11} />,
-  calendar: <IconCalendar size={11} />,
-  opencode: <IconSpark size={11} />,
-  people: <IconPeople size={11} />,
-  memory: <IconMemory size={11} />,
-  settings: <IconSettings size={11} />,
+  jobs: <IconRuns size={12} />,
+  opencode: <IconAgents size={12} />,
+  memory: <IconMemory size={12} />,
+  settings: <IconSettings size={12} />,
+  studio: <IconPieces size={12} />,
 }
 
 /**
@@ -64,7 +57,7 @@ export function ChatDock({
   const frameBox = useRef<HTMLDivElement>(null)
 
   // Settings changed one of the chat's preferences: reload it so opencode reads them again.
-  useEventListener('zync:chat-reload', () => {
+  useEventListener('kovar:chat-reload', () => {
     for (const f of frameBox.current?.querySelectorAll('iframe') ?? []) f.contentWindow?.location.reload()
   })
 
@@ -90,26 +83,34 @@ export function ChatDock({
       <section
         className={`dock${mode === 'rail' ? ' hidden' : ''}${mode === 'full' ? ' full' : ''}`}
         style={mode === 'split' ? { width, flexShrink: 0 } : undefined}
-        aria-label="AI chat"
+        aria-label={t('shell.chatDock.aiChat')}
       >
         <div className="dock-h">
           <span className="av av-ai">
             <IconSpark size={11} />
           </span>
-          <span className="mono">AI · {ws}</span>
+          <span className="mono">{t('shell.chatDock.aiWs', { ws })}</span>
           {showCtx && (
-            <span className="tag trunc" style={{ height: 24, minWidth: 0 }} title="What Main is showing">
+            <span
+              className="tag trunc"
+              style={{ height: 24, minWidth: 0 }}
+              title={t('shell.chatDock.whatMainIsShowing')}
+            >
               {CTX_ICON[view.kind]}
-              <span className="trunc">Context: {view.label}</span>
-              <button aria-label="Remove context" className="muted" onClick={() => setHiddenCtx(ctxKey)}>
-                ×
+              <span className="trunc">{t('shell.chatDock.contextLabel', { label: view.label })}</span>
+              <button
+                aria-label={t('shell.chatDock.removeContext')}
+                className="muted"
+                onClick={() => setHiddenCtx(ctxKey)}
+              >
+                <IconCross size={9} />
               </button>
             </span>
           )}
           <span className="grow" />
           <button
             className="ibtn ibtn-s hide-narrow"
-            aria-label={mode === 'full' ? 'Exit full screen chat (Esc)' : 'Full screen chat (⌘⇧J)'}
+            aria-label={mode === 'full' ? t('shell.chatDock.exitFullScreenChat') : t('shell.chatDock.fullScreenChatJ')}
             aria-pressed={mode === 'full'}
             onClick={onFull}
           >
@@ -117,13 +118,13 @@ export function ChatDock({
           </button>
           <button
             className="ibtn ibtn-s hide-narrow"
-            aria-label="Pop out chat"
+            aria-label={t('shell.chatDock.popOutChat')}
             disabled={!src}
-            onClick={() => src && window.open(src, `zync-chat-${ws}`)}
+            onClick={() => src && window.open(src, `kovar-chat-${ws}`)}
           >
             <IconPopout />
           </button>
-          <button className="ibtn ibtn-s" aria-label="Collapse chat (⌘J)" onClick={onCollapse}>
+          <button className="ibtn ibtn-s" aria-label={t('shell.chatDock.collapseChatJ')} onClick={onCollapse}>
             <IconCollapseDock />
           </button>
         </div>
@@ -134,7 +135,7 @@ export function ChatDock({
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               key={name}
               data-ws={name}
-              title={`AI chat – ${name}`}
+              title={t('shell.chatDock.aiChatName', { name })}
               src={url}
               allow="clipboard-read; clipboard-write; microphone"
               style={{ display: name === ws ? undefined : 'none' }}
@@ -142,7 +143,7 @@ export function ChatDock({
             />
           ))}
         </div>
-        <div className="row between mono-s muted hide-narrow" style={{ padding: '0 14px 12px' }}>
+        <div className="row between mono-s muted hide-narrow" style={{ padding: '0 var(--sp-4) var(--sp-3)' }}>
           <span className="row g6">
             <i
               className={loaded[ws] ? undefined : 'pulse'}
@@ -154,24 +155,24 @@ export function ChatDock({
                 display: 'inline-block',
               }}
             />
-            {loaded[ws] ? 'Connected' : 'Connecting…'}
+            {loaded[ws] ? t('shell.chatDock.connected') : t('shell.chatDock.connecting')}
           </span>
-          <span>{mode === 'full' ? 'Esc to return' : 'Drag divider · double-click to reset 45%'}</span>
+          <span>{mode === 'full' ? t('shell.chatDock.escToReturn') : t('shell.chatDock.dragDividerDoubleClick')}</span>
         </div>
       </section>
 
       {mode === 'rail' && (
-        <aside className="chatrail" aria-label="AI chat (collapsed)">
+        <aside className="chatrail" aria-label={t('shell.chatDock.aiChatCollapsed')}>
           <button
             className="ibtn"
             style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
-            aria-label="Open AI chat (⌘J)"
+            aria-label={t('shell.chatDock.openAiChatJ')}
             onClick={onOpen}
           >
             <IconSpark size={16} />
           </button>
           <span className="kbd">⌘J</span>
-          <span className="vlab">AI · {ws}</span>
+          <span className="vlab">{t('shell.chatDock.aiWs', { ws })}</span>
           <span
             style={{
               marginTop: 'auto',
@@ -181,7 +182,7 @@ export function ChatDock({
               background: loaded[ws] ? 'var(--sage-2)' : 'var(--line)',
             }}
             className="pulse"
-            title={loaded[ws] ? 'AI server connected' : 'AI server connecting'}
+            title={loaded[ws] ? t('shell.chatDock.aiServerConnected') : t('shell.chatDock.aiServerConnecting')}
           />
         </aside>
       )}

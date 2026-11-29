@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { MemoryRouter, Route, Routes, UNSAFE_LocationContext, UNSAFE_RouteContext } from 'react-router'
 
+import { t } from '../i18n/t'
 import { workspaceViews } from '../routes'
 import { PaneNavBridge } from './PaneNavBridge'
 import { PaneReporter } from './PaneReporter'
@@ -29,7 +30,7 @@ export function PaneRouter({
           <Routes>
             <Route path="/w/:ws">
               {workspaceViews()}
-              <Route path="*" element={<p className="page small muted">Nothing to show here.</p>} />
+              <Route path="*" element={<p className="page small muted">{t('shell.paneRouter.nothingToShowHere')}</p>} />
             </Route>
           </Routes>
         </MemoryRouter>

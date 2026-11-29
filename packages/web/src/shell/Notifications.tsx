@@ -6,6 +6,7 @@ import { ago } from '../helpers/dates'
 import { wsUrl } from '../helpers/urls'
 import { useDismiss } from '../hooks/useDismiss'
 import { usePref } from '../hooks/usePref'
+import { t } from '../i18n/t'
 import { IconBell } from '../icons'
 import type { WorkspaceData } from '../types/workspace'
 import { useShell } from './ShellContext'
@@ -13,7 +14,7 @@ import { useShell } from './ShellContext'
 /** Bell = recent AI runs; unread = failures since you last opened it. */
 export function Notifications({ data }: { data: WorkspaceData }) {
   const { ws } = useShell()
-  const [seen, setSeen] = usePref<string>(`zync:seenRuns:${ws}`, '0')
+  const [seen, setSeen] = usePref<string>(`kovar:seenRuns:${ws}`, '0')
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
@@ -28,7 +29,9 @@ export function Notifications({ data }: { data: WorkspaceData }) {
       <button
         className="ibtn"
         style={{ position: 'relative' }}
-        aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}
+        aria-label={
+          unread ? t('shell.notifications.notificationsUnread', { unread }) : t('shell.notifications.notifications')
+        }
         aria-expanded={open}
         onClick={() => {
           setOpen((o) => !o)
@@ -39,11 +42,11 @@ export function Notifications({ data }: { data: WorkspaceData }) {
         {unread > 0 && <span className="dot-n">{unread}</span>}
       </button>
       {open && (
-        <div className="menu pop" style={{ top: 42, right: 0, width: 360 }}>
-          <span className="mh">AI runs</span>
+        <div className="menu pop" style={{ top: 42, insetInlineEnd: 0, width: 360 }}>
+          <span className="mh">{t('shell.notifications.aiRuns')}</span>
           {!items.length && (
-            <span className="small muted" style={{ padding: '6px 10px' }}>
-              No runs yet.
+            <span className="small muted" style={{ padding: 'var(--sp-2) var(--sp-3)' }}>
+              {t('shell.notifications.noRunsYet')}
             </span>
           )}
           {items.map((r) => (
@@ -55,7 +58,7 @@ export function Notifications({ data }: { data: WorkspaceData }) {
           ))}
           <span className="sepline" />
           <Link to={wsUrl(ws, 'jobs')} className="mi link" onClick={close}>
-            [All runs ↗]
+            {t('shell.notifications.allRuns')}
           </Link>
         </div>
       )}

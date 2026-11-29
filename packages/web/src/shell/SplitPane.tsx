@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 import { IconButton } from '../components/IconButton'
+import { t } from '../i18n/t'
 import { IconCross } from '../icons'
 import { PaneHeader } from './PaneHeader'
 import { PaneIdContext } from './paneId'
@@ -38,12 +39,14 @@ export function SplitPane({
     <section
       className={`pane${active ? ' active' : ''}`}
       style={style}
-      aria-label={`Split pane: ${typeof title === 'string' ? title : 'view'}`}
+      aria-label={t('shell.splitPane.splitPane', {
+        title: typeof title === 'string' ? title : t('shell.splitPane.view'),
+      })}
       onPointerDownCapture={onSelect}
       onFocusCapture={onSelect}
     >
       <PaneHeader title={title} active={active}>
-        <IconButton small label="Make this the main view" onClick={onMakeMain}>
+        <IconButton small label={t('shell.splitPane.makeThisTheMain')} onClick={onMakeMain}>
           <svg
             width="14"
             height="14"
@@ -56,7 +59,7 @@ export function SplitPane({
             <path d="M2.5 5.5h9M9 3l2.5 2.5L9 8M13.5 10.5h-9M7 8l-2.5 2.5L7 13" />
           </svg>
         </IconButton>
-        <IconButton small label="Close pane" onClick={onClose}>
+        <IconButton small label={t('shell.splitPane.closePane')} onClick={onClose}>
           <IconCross size={13} sw={1.6} />
         </IconButton>
       </PaneHeader>

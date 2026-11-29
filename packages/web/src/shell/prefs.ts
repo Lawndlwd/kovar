@@ -2,7 +2,7 @@
 // localStorage is unavailable. `setPref` notifies every `usePref` reading the same key.
 
 const memory = new Map<string, string>()
-const PREFS_EVENT = 'zync:prefs'
+const PREFS_EVENT = 'kovar:prefs'
 
 export function readPref(key: string, fallback: string): string {
   try {

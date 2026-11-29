@@ -1,8 +1,9 @@
+import { language } from '../i18n/t'
 import type { Theme } from '../types/shell'
 import { readPref, writePref } from './prefs'
 
 // The chat is opencode's web UI served on the app's own domain, so its per-browser preferences live
-// in this origin's localStorage and zync can set them. These keys are opencode internals (web UI
+// in this origin's localStorage and kovar can set them. These keys are opencode internals (web UI
 // 1.18): if a future opencode renames one, the matching control here simply stops having an effect.
 
 const KEY = {
@@ -15,7 +16,7 @@ const KEY = {
 }
 
 export const DEFAULT_CHAT_THEME = 'matrix'
-const FOLLOW = 'zync:chatFollowTheme'
+const FOLLOW = 'kovar:chatFollowTheme'
 
 // opencode v2's built-in themes; the live list is read from opencode's command catalog when present.
 const BUILTIN = [
@@ -93,7 +94,7 @@ function json(key: string): unknown {
 
 /** Ask the docked chat to reload so it picks up changed preferences. */
 export function reloadChat() {
-  window.dispatchEvent(new Event('zync:chat-reload'))
+  window.dispatchEvent(new Event('kovar:chat-reload'))
 }
 
 // ── theme ──────────────────────────────────────────────────────────────────
@@ -110,7 +111,10 @@ export function chatThemes(): Array<{ id: string; name: string }> {
         })
     : []
   if (live.length) return live
-  return BUILTIN.map((id) => ({ id, name: id.replaceAll('-', ' ').replaceAll(/\b\w/g, (c) => c.toUpperCase()) }))
+  return BUILTIN.map((id) => ({
+    id,
+    name: id.replaceAll('-', ' ').replaceAll(/\b\w/g, (c) => c.toLocaleUpperCase(language)),
+  }))
 }
 
 export const chatTheme = () => get(KEY.theme)
@@ -125,9 +129,9 @@ export function setChatTheme(id: string) {
 
 // ── light / dark ───────────────────────────────────────────────────────────
 
-export const followsZyncTheme = () => readPref(FOLLOW, '1') === '1'
+export const followsKovarTheme = () => readPref(FOLLOW, '1') === '1'
 
-export function setFollowsZyncTheme(on: boolean, theme: Theme) {
+export function setFollowsKovarTheme(on: boolean, theme: Theme) {
   writePref(FOLLOW, on ? '1' : '0')
   if (on) set(KEY.scheme, theme)
 }
@@ -139,8 +143,8 @@ export const chatScheme = (): Theme => {
 export const setChatScheme = (s: Theme) => set(KEY.scheme, s)
 
 /**
- * Runs before the chat loads and whenever zync's theme changes: Matrix for a browser that never
- * picked a chat theme, and the chat's light/dark following zync's. Returns true if anything changed.
+ * Runs before the chat loads and whenever kovar's theme changes: Matrix for a browser that never
+ * picked a chat theme, and the chat's light/dark following kovar's. Returns true if anything changed.
  */
 export function applyChatDefaults(theme: Theme): boolean {
   let changed = false
@@ -148,7 +152,7 @@ export function applyChatDefaults(theme: Theme): boolean {
     setChatTheme(DEFAULT_CHAT_THEME)
     changed = true
   }
-  if (followsZyncTheme() && get(KEY.scheme) !== theme) {
+  if (followsKovarTheme() && get(KEY.scheme) !== theme) {
     set(KEY.scheme, theme)
     changed = true
   }

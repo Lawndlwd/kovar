@@ -1,5 +1,6 @@
 import type { RefObject } from 'react'
 
+import { t } from '../i18n/t'
 import { shiftSizes } from './helpers'
 
 /**
@@ -32,7 +33,7 @@ export function PaneDivider({
       className="divider pane-divider"
       role="separator"
       aria-orientation="vertical"
-      aria-label="Resize panes"
+      aria-label={t('shell.paneDivider.resizePanes')}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(((sizes[index] ?? 0) / sizes.reduce((a, b) => a + b, 0)) * 100)}

@@ -1,5 +1,6 @@
 import type { RefObject } from 'react'
 
+import { t } from '../i18n/t'
 import { clampDockPct } from './helpers'
 
 export function DockDivider({
@@ -18,7 +19,7 @@ export function DockDivider({
       className="divider"
       role="separator"
       aria-orientation="vertical"
-      aria-label="Resize chat panel"
+      aria-label={t('shell.dockDivider.resizeChatPanel')}
       aria-valuemin={30}
       aria-valuemax={60}
       aria-valuenow={Math.round(pct * 100)}

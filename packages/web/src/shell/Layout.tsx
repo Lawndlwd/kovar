@@ -1,5 +1,7 @@
+import { useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
+  Navigate,
   NavigationType,
   Outlet,
   useLocation,
@@ -10,26 +12,25 @@ import {
 } from 'react-router'
 
 import { api } from '../api'
-import { Spotlight } from '../components/Spotlight'
-import { runningCards } from '../helpers/boards'
 import { isTyping } from '../helpers/dom'
+import { FEATURES } from '../helpers/features'
 import { chatUrlFor, sessionUrl, wsUrl } from '../helpers/urls'
 import { useHotkeys } from '../hooks/useHotkeys'
 import { useNarrow } from '../hooks/useNarrow'
-import { PALETTE_SEEN_PREF } from '../hooks/useOnboarding'
 import { usePaneSizes } from '../hooks/usePaneSizes'
 import { usePref } from '../hooks/usePref'
 import { useTheme } from '../hooks/useTheme'
 import { useWorkspaceData } from '../hooks/useWorkspaceData'
 import { useWorkspaceEvents } from '../hooks/useWorkspaceEvents'
-import type { Tip } from '../types/onboarding'
-import type { Creating, Pane, Shell } from '../types/shell'
+import { t } from '../i18n/t'
+import type { Pane, Shell } from '../types/shell'
+import { VoiceProvider } from '../voice/VoiceProvider'
 import { applyChatDefaults, reloadChat } from './chatAppearance'
 import { ChatDock } from './ChatDock'
 import { lastChatSession, rememberChatSession, sessionExists } from './chatSession'
 import { CommandPalette } from './CommandPalette'
 import { DockDivider } from './DockDivider'
-import { isTabPath, viewOf } from './helpers'
+import { isTabPath, type SideIcons, sideAsIcons, viewOf } from './helpers'
 import { newPaneId } from './newPaneId'
 import { PaneDivider } from './PaneDivider'
 import { PaneHeader } from './PaneHeader'
@@ -49,42 +50,41 @@ export function Layout() {
   const navigate = useNavigate()
   const [search] = useSearchParams()
   const data = useWorkspaceData(ws)
+  const { data: workspaces } = useQuery({ queryKey: ['workspaces'], queryFn: api.workspaces })
   const [theme, setTheme] = useTheme()
   const narrow = useNarrow()
 
-  const [splitPref, setSplitPref] = usePref<'rail' | 'split'>('zync:dock', 'rail')
-  const [pctPref, setPctPref] = usePref<string>('zync:dockPct', '0.45')
-  const [sideCollapsed, setSideCollapsed] = usePref<'0' | '1'>('zync:sideIcons', '0')
+  const [splitPref, setSplitPref] = usePref<'rail' | 'split'>('kovar:dock', 'rail')
+  const [pctPref, setPctPref] = usePref<string>('kovar:dockPct', '0.45')
+  const [sideCollapsed, setSideCollapsed] = usePref<'0' | '1'>('kovar:sideIcons', '0')
+  // Beside the chat the sidebar has its own setting (icons until you widen it), so opening or closing
+  // the chat never changes the one you chose for the page alone.
+  const [sideBesideChat, setSideBesideChat] = usePref<SideIcons>('kovar:sideIconsChat', '1')
   const [palette, setPalette] = useState(false)
-  const [tip, setTip] = useState<Tip | null>(null)
-  // Opening the palette is a "Get started" step; nothing else records it.
-  const [, setPaletteSeen] = usePref<'0' | '1'>(PALETTE_SEEN_PREF, '0')
-  const openPalette = useCallback(() => {
-    setPalette(true)
-    setPaletteSeen('1')
-  }, [setPaletteSeen])
+  const openPalette = useCallback(() => setPalette(true), [])
   const [drawer, setDrawer] = useState(false)
   const [dragging, setDragging] = useState(false)
-  const [creating, setCreating] = useState<Creating | null>(null)
   const appRef = useRef<HTMLDivElement>(null)
   // One chat iframe per visited workspace, kept alive so conversations survive navigation.
   const [frames, setFrames] = useState<Record<string, string>>({})
 
-  const isChat = location.pathname.endsWith('/chat')
+  // Without the AI there is no chat: no dock, no full-screen chat, nothing to open with ⌘J.
+  const ai = FEATURES.ai
+  const isChat = ai && location.pathname.endsWith('/chat')
   const sessionParam = isChat ? search.get('session') : null
   // A phone shows one thing at a time: chat is its own screen, never a column beside the page.
-  const dock = isChat ? 'full' : narrow ? 'rail' : splitPref
+  const dock = isChat ? 'full' : narrow || !ai ? 'rail' : splitPref
   // Where full-screen chat returns to: the last non-chat address.
-  const [lastPath, setLastPath] = useState(() => wsUrl(ws, 'overview'))
+  const [lastPath, setLastPath] = useState(() => wsUrl(ws, 'studio'))
   const here = location.pathname + location.search
   if (!isChat && lastPath !== here) setLastPath(here)
 
   useWorkspaceEvents(ws)
-  // The chat's own light/dark (and a first theme) follow zync's — see shell/chatAppearance.
+  // The chat's own light/dark (and a first theme) follow kovar's — see shell/chatAppearance.
   useEffect(() => {
     if (applyChatDefaults(theme)) reloadChat()
   }, [theme])
-  useEffect(() => writePref('zync:lastWorkspace', ws), [ws])
+  useEffect(() => writePref('kovar:lastWorkspace', ws), [ws])
   // The mobile drawer closes on navigation.
   const [drawerAt, setDrawerAt] = useState(location.pathname)
   if (drawerAt !== location.pathname) {
@@ -92,16 +92,16 @@ export function Layout() {
     setDrawer(false)
   }
 
-  // The chat runs on zync's own origin (which the api proxies to opencode v2).
+  // The chat runs on kovar's own origin (which the api proxies to opencode v2).
   const chatOrigin = window.location.origin
   // A ?session= link points this workspace's chat at that conversation.
   const sessionFrame = sessionParam ? chatUrlFor(chatOrigin, sessionParam) : null
   if (sessionFrame && frames[ws] !== sessionFrame) setFrames((f) => ({ ...f, [ws]: sessionFrame }))
   const hasFrame = frames[ws] !== undefined
   useEffect(() => {
-    if (sessionParam || hasFrame) return
+    if (!ai || sessionParam || hasFrame) return
     // First time the chat opens for this workspace: resume the last conversation, or create one
-    // via zync's api (v2 has no URL for "a new chat in a folder").
+    // via kovar's api (v2 has no URL for "a new chat in a folder").
     let cancelled = false
     const saved = lastChatSession(ws)
     const open = async (): Promise<string | null> => {
@@ -124,7 +124,7 @@ export function Layout() {
     return () => {
       cancelled = true
     }
-  }, [chatOrigin, ws, sessionParam, hasFrame])
+  }, [ai, chatOrigin, ws, sessionParam, hasFrame])
 
   const toggleFull = useCallback(() => {
     if (isChat) void navigate(lastPath)
@@ -151,15 +151,12 @@ export function Layout() {
     else setSplitPref(splitPref === 'split' ? 'rail' : 'split')
   }, [isChat, navigate, setSplitPref, splitPref, toggleFull, lastPath])
 
-  const iconsMode = dock !== 'rail' || sideCollapsed === '1'
-  const startCreate = useCallback(
-    (c: Creating) => {
-      setCreating(c)
-      if (narrow || iconsMode) setDrawer(true)
-    },
-    [narrow, iconsMode],
-  )
-
+  // Icons only when the chat sits beside a page (split) or you collapsed it; full-screen chat keeps the full sidebar.
+  const iconsMode = sideAsIcons(dock, sideCollapsed, sideBesideChat)
+  const toggleSide = () => {
+    if (dock === 'split') setSideBesideChat(sideBesideChat === '1' ? '0' : '1')
+    else setSideCollapsed(sideCollapsed === '1' ? '0' : '1')
+  }
   // Split panes beside the main view (up to 2). The layout owns them and mirrors them into the URL
   // (?p1=…&p2=…, see shell/paneUrl), so a split can be shared, bookmarked and differ per tab.
   const navType = useNavigationType()
@@ -313,8 +310,6 @@ export function Layout() {
       toggleDock,
       toggleFull,
       openPalette,
-      showTip: setTip,
-      startCreate,
       openBeside,
       open,
       activePath,
@@ -330,7 +325,6 @@ export function Layout() {
       toggleDock,
       toggleFull,
       openPalette,
-      startCreate,
       openBeside,
       open,
       activePath,
@@ -351,13 +345,13 @@ export function Layout() {
       e.preventDefault()
       if (palette) setPalette(false)
       else openPalette()
-    } else if (mod && k === 'j') {
+    } else if (ai && mod && k === 'j') {
       e.preventDefault()
       if (e.shiftKey) toggleFull()
       else toggleDock()
     } else if (mod && e.key === '\\') {
       e.preventDefault()
-      setSideCollapsed(sideCollapsed === '1' ? '0' : '1')
+      toggleSide()
     } else if (e.key === 'Escape' && drawer) {
       setDrawer(false)
     } else if (e.key === 'Escape' && isChat && !palette) {
@@ -365,7 +359,14 @@ export function Layout() {
     } else if (!mod && !e.altKey && !isTyping(e.target) && !palette) {
       if (k === 'g') gAt.current = Date.now()
       else if (Date.now() - gAt.current < 1200) {
-        const to = { o: 'overview', f: 'files', b: 'boards', c: 'calendar', j: 'jobs' }[k]
+        const to = {
+          d: 'studio/dashboard',
+          i: 'studio/inbox',
+          p: 'studio/pieces',
+          c: 'studio/calendar',
+          l: 'studio/library',
+          ...(ai ? { j: 'jobs' } : {}),
+        }[k]
         gAt.current = 0
         if (to) void navigate(wsUrl(ws, to))
       }
@@ -374,111 +375,121 @@ export function Layout() {
 
   const pct = Number(pctPref) || 0.45
 
+  // A workspace that no longer exists (deleted, renamed, a stale link): back to the list.
+  if (workspaces && !workspaces.some((w) => w.name === ws)) return <Navigate to="/" replace />
+
   return (
     <ShellContext.Provider value={shell}>
-      <div className="z app-root">
-        <TopBar data={data} theme={theme} setTheme={setTheme} narrow={narrow} />
-        <div ref={appRef} className={`app${dragging ? ' dragging' : ''}`}>
-          {drawer && <div className="scrim" onClick={() => setDrawer(false)} />}
-          <Sidebar
-            ws={ws}
+      <VoiceProvider key={ws} ws={ws}>
+        <div className="z app-root">
+          <TopBar
             data={data}
-            icons={iconsMode}
-            drawer={drawer}
-            onNavigate={() => setDrawer(false)}
-            creating={creating}
-            setCreating={setCreating}
+            theme={theme}
+            setTheme={setTheme}
+            narrow={narrow}
+            sideIcons={iconsMode}
+            onToggleSide={toggleSide}
           />
-          {dock !== 'full' && (
-            <main
-              className="main guides"
-              onClickCapture={(e) => {
-                // ⌥-click any in-app link to open it beside the current view.
-                const a = e.target instanceof HTMLElement ? e.target.closest('a[href]') : null
-                const href = a?.getAttribute('href')
-                if (e.altKey && href?.startsWith('/w/')) {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  openBeside(href)
-                }
-              }}
-            >
-              <div ref={panesBox} className={`panes${panes.length ? ' split' : ''}`}>
-                <section
-                  className={`pane primary${panes.length && active === 'main' ? ' active' : ''}`}
-                  style={grow(0)}
-                  aria-label="Main view"
-                  onPointerDownCapture={() => setActive('main')}
-                  onFocusCapture={() => setActive('main')}
-                >
-                  {panes.length > 0 && (
-                    <PaneHeader title={viewOf(ws, location.pathname)?.label ?? ''} active={active === 'main'}>
-                      <button type="button" className="link muted" onClick={closeAll}>
-                        [Close split]
-                      </button>
-                    </PaneHeader>
-                  )}
-                  <div className="pane-scroll">
-                    <Outlet />
-                  </div>
-                </section>
-                {panes.map((p, i) => [
-                  <PaneDivider
-                    key={`d-${p.id}`}
-                    index={i}
-                    sizes={paneSizes}
-                    setSizes={setPaneSizes}
-                    container={panesBox}
-                    setDragging={setDragging}
-                  />,
-                  <SplitPane
-                    key={p.id}
-                    id={p.id}
-                    style={grow(i + 1)}
-                    path={p.path}
-                    title={viewOf(ws, splitPath(p.path).pathname)?.label ?? ''}
-                    onPath={(path) => setPanePath(p.id, path)}
-                    onEscape={(path) => escapeToMain(p.id, path)}
-                    onMakeMain={() => makeMain(p.id)}
-                    onClose={() => closePane(p.id)}
-                    active={active === p.id}
-                    onSelect={() => setActive(p.id)}
-                    register={(go) => registerNav(p.id, go)}
-                  />,
-                ])}
-              </div>
-            </main>
+          <div ref={appRef} className={`app${dragging ? ' dragging' : ''}`}>
+            {drawer && <div className="scrim" onClick={() => setDrawer(false)} />}
+            <Sidebar ws={ws} data={data} icons={iconsMode} drawer={drawer} onNavigate={() => setDrawer(false)} />
+            {dock !== 'full' && (
+              <main
+                className="main"
+                onClickCapture={(e) => {
+                  // ⌥-click any in-app link to open it beside the current view.
+                  const a = e.target instanceof HTMLElement ? e.target.closest('a[href]') : null
+                  const href = a?.getAttribute('href')
+                  if (e.altKey && href?.startsWith('/w/')) {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    openBeside(href)
+                  }
+                }}
+              >
+                <div ref={panesBox} className={`panes${panes.length ? ' split' : ''}`}>
+                  <section
+                    className={`pane primary${panes.length && active === 'main' ? ' active' : ''}`}
+                    style={grow(0)}
+                    aria-label={t('shell.layout.mainView')}
+                    onPointerDownCapture={() => setActive('main')}
+                    onFocusCapture={() => setActive('main')}
+                  >
+                    {panes.length > 0 && (
+                      <PaneHeader title={viewOf(ws, location.pathname)?.label ?? ''} active={active === 'main'}>
+                        <button type="button" className="link muted" onClick={closeAll}>
+                          {t('shell.layout.closeSplit')}
+                        </button>
+                      </PaneHeader>
+                    )}
+                    <div className="pane-scroll">
+                      <Outlet />
+                    </div>
+                  </section>
+                  {panes.map((p, i) => [
+                    <PaneDivider
+                      key={`d-${p.id}`}
+                      index={i}
+                      sizes={paneSizes}
+                      setSizes={setPaneSizes}
+                      container={panesBox}
+                      setDragging={setDragging}
+                    />,
+                    <SplitPane
+                      key={p.id}
+                      id={p.id}
+                      style={grow(i + 1)}
+                      path={p.path}
+                      title={viewOf(ws, splitPath(p.path).pathname)?.label ?? ''}
+                      onPath={(path) => setPanePath(p.id, path)}
+                      onEscape={(path) => escapeToMain(p.id, path)}
+                      onMakeMain={() => makeMain(p.id)}
+                      onClose={() => closePane(p.id)}
+                      active={active === p.id}
+                      onSelect={() => setActive(p.id)}
+                      register={(go) => registerNav(p.id, go)}
+                    />,
+                  ])}
+                </div>
+              </main>
+            )}
+            {ai && dock === 'split' && (
+              <DockDivider
+                appRef={appRef}
+                pct={pct}
+                setPct={(p) => setPctPref(p.toFixed(3))}
+                setDragging={setDragging}
+              />
+            )}
+            {ai && (
+              <ChatDock
+                ws={ws}
+                mode={dock}
+                width={`calc(${(pct * 100).toFixed(1)}% - 12px)`}
+                frames={frames}
+                view={viewOf(ws, splitPath(lastPath).pathname)}
+                onOpen={toggleDock}
+                onFull={toggleFull}
+                onCollapse={() => {
+                  setSplitPref('rail')
+                  if (isChat) void navigate(lastPath)
+                }}
+              />
+            )}
+          </div>
+          {narrow && (
+            <TabBar
+              ws={ws}
+              running={data.jobs.filter((j) => j.running).length}
+              moreOn={drawer || !isTabPath(ws, location.pathname)}
+              drawerOpen={drawer}
+              onMore={() => setDrawer((d) => !d)}
+              onNavigate={() => setDrawer(false)}
+            />
           )}
-          {dock === 'split' && (
-            <DockDivider appRef={appRef} pct={pct} setPct={(p) => setPctPref(p.toFixed(3))} setDragging={setDragging} />
-          )}
-          <ChatDock
-            ws={ws}
-            mode={dock}
-            width={`calc(${(pct * 100).toFixed(1)}% - 12px)`}
-            frames={frames}
-            view={viewOf(ws, splitPath(lastPath).pathname)}
-            onOpen={toggleDock}
-            onFull={toggleFull}
-            onCollapse={() => {
-              setSplitPref('rail')
-              if (isChat) void navigate(lastPath)
-            }}
-          />
+          {palette && <CommandPalette data={data} onClose={() => setPalette(false)} />}
         </div>
-        {narrow && (
-          <TabBar
-            ws={ws}
-            running={runningCards(data.cards).length}
-            moreOn={drawer || !isTabPath(ws, location.pathname)}
-            drawerOpen={drawer}
-            onMore={() => setDrawer((d) => !d)}
-            onNavigate={() => setDrawer(false)}
-          />
-        )}
-        {palette && <CommandPalette data={data} onClose={() => setPalette(false)} />}
-        {tip && <Spotlight key={tip.target} tip={tip} onClose={() => setTip(null)} />}
-      </div>
+      </VoiceProvider>
     </ShellContext.Provider>
   )
 }

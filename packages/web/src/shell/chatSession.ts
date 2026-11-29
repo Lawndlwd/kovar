@@ -2,9 +2,9 @@ import { readPref, writePref } from './prefs'
 
 // The docked chat reopens the conversation you were in, per workspace, instead of a fresh one on
 // every page load. The chat runs on the app's own origin (opencode v2), so its address is
-// readable here and its /api/* is proxied by zync.
+// readable here and its /api/* is proxied by kovar.
 
-const key = (ws: string) => `zync:chatSession:${ws}`
+const key = (ws: string) => `kovar:chatSession:${ws}`
 
 export const lastChatSession = (ws: string) => readPref(key(ws), '') || null
 

@@ -5,58 +5,55 @@ import { api } from '../api'
 import { initials } from '../helpers/format'
 import { wsUrl } from '../helpers/urls'
 import { useDismiss } from '../hooks/useDismiss'
-import { useOpenGuide } from '../hooks/useOpenGuide'
+import { t } from '../i18n/t'
 import type { Theme } from '../types/shell'
 import { useShell } from './ShellContext'
 
+const THEME_LABEL = {
+  system: t('shell.accountMenu.theme.system'),
+  light: t('shell.accountMenu.theme.light'),
+  dark: t('shell.accountMenu.theme.dark'),
+}
+
 export function AccountMenu({ name, theme, setTheme }: { name?: string; theme: Theme; setTheme: (t: Theme) => void }) {
   const { ws } = useShell()
-  const openGuide = useOpenGuide(ws)
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
   useDismiss(ref, open, close)
   const toggle = () => setOpen((o) => !o)
-  const label = name && name !== 'Me' ? name : 'Me'
+  const label = name && name !== 'Me' ? name : t('shell.accountMenu.me')
 
   return (
     <div ref={ref} style={{ position: 'relative' }}>
-      <button className="av av-l av-me" aria-label={`Account — ${label}`} aria-expanded={open} onClick={toggle}>
+      <button
+        className="av av-l av-me"
+        aria-label={t('shell.accountMenu.accountLabel', { label })}
+        aria-expanded={open}
+        onClick={toggle}
+      >
         {initials(label)}
       </button>
       {open && (
-        <div className="menu pop" style={{ top: 42, right: 0 }} role="menu">
-          <span className="mh">Theme</span>
-          {(['system', 'light', 'dark'] as const).map((t) => (
+        <div className="menu pop" style={{ top: 42, insetInlineEnd: 0 }} role="menu">
+          <span className="mh">{t('common.theme')}</span>
+          {(['system', 'light', 'dark'] as const).map((item) => (
             <button
-              key={t}
+              key={item}
               role="menuitemradio"
-              aria-checked={theme === t}
-              className={`mi${theme === t ? ' on' : ''}`}
-              onClick={() => setTheme(t)}
+              aria-checked={theme === item}
+              className={`mi${theme === item ? ' on' : ''}`}
+              onClick={() => setTheme(item)}
             >
               <span className="grow" style={{ textTransform: 'capitalize' }}>
-                {t}
+                {THEME_LABEL[item]}
               </span>
             </button>
           ))}
           <span className="sepline" />
           <Link to={wsUrl(ws, 'settings')} className="mi" onClick={close}>
-            Settings
+            {t('common.settings')}
           </Link>
-          <Link to={wsUrl(ws, 'people')} className="mi" onClick={close}>
-            People &amp; your name
-          </Link>
-          <button
-            role="menuitem"
-            className="mi"
-            onClick={() => {
-              close()
-              openGuide()
-            }}
-          >
-            Get started guide
-          </button>
           <span className="sepline" />
           <button
             role="menuitem"
@@ -67,7 +64,7 @@ export function AccountMenu({ name, theme, setTheme }: { name?: string; theme: T
               })
             }
           >
-            Sign out
+            {t('shell.accountMenu.signOut')}
           </button>
         </div>
       )}
