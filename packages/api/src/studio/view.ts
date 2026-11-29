@@ -31,6 +31,11 @@ export type PieceSummary = {
   updatedAt: number
 }
 
+/** A file as callers see it: where its bytes sit (the bucket key, or the path on disk) stays on the server. */
+export type FileView = Omit<StudioFile, 'key'>
+
+export const fileView = ({ key: _key, ...file }: StudioFile): FileView => file
+
 /** What the list adds to each piece: its files and its posts' numbers (left out: no cover, no views). */
 type Extra = { files?: StudioFile[]; numbers?: PostNumbers[] }
 

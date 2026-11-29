@@ -4,7 +4,7 @@ import express, { type Request, type Response, Router } from 'express'
 
 import { AuthenticationBody, CodeBody, InviteBody, RegistrationBody } from '../body.js'
 import type { Mailer } from '../mail/mailer.js'
-import { CEREMONY_COOKIE, cookie, parseCookies, SESSION_COOKIE } from './cookies.js'
+import { cookieJar, parseCookies } from './cookies.js'
 import { randomToken } from './crypto.js'
 import { clientIp, needOwner, sessionOf, userOf } from './guard.js'
 import { sendInvite } from './invite-mail.js'
@@ -19,8 +19,6 @@ const CEREMONY_MS = 5 * 60_000
 const denied = (msg = 'Not signed in') => httpError(401, msg)
 
 const device = (req: Request) => req.get('user-agent') ?? 'unknown'
-const ceremonyId = (req: Request) => parseCookies(req.get('cookie')).get(CEREMONY_COOKIE)
-const endCeremony = (res: Response) => res.append('Set-Cookie', cookie(CEREMONY_COOKIE, '', 0))
 const need = (req: Request) => {
   const s = sessionOf(req)
   if (!s) throw denied()
@@ -43,6 +41,9 @@ const pending = (i: Invite) => ({
 
 export function authRoutes(auth: Auth, mailer: Mailer): Router {
   const r = Router()
+  const jar = cookieJar(auth.cfg.origin)
+  const ceremonyId = (req: Request) => parseCookies(req.get('cookie')).get(jar.ceremony)
+  const endCeremony = (res: Response) => res.append('Set-Cookie', jar.set(jar.ceremony, '', 0))
   /** The names of the channels an invite limits them to; empty: every channel. */
   const seesOf = (i: Invite): string[] => {
     const config = i.workspace && i.channels.length > 0 ? new StudioStore(auth.db).config(i.workspace) : undefined
@@ -59,7 +60,7 @@ export function authRoutes(auth: Auth, mailer: Mailer): Router {
 
   const beginCeremony = (res: Response, kind: Parameters<Auth['startCeremony']>[0], session: Session | null) => {
     const c = auth.startCeremony(kind, session?.id ?? null)
-    res.append('Set-Cookie', cookie(CEREMONY_COOKIE, c.id, CEREMONY_MS))
+    res.append('Set-Cookie', jar.set(jar.ceremony, c.id, CEREMONY_MS))
     return c.challenge
   }
 
@@ -75,7 +76,7 @@ export function authRoutes(auth: Auth, mailer: Mailer): Router {
   const signIn = async (req: Request, res: Response, userId: string, how: string) => {
     auth.limiter.succeed(keys(req))
     const { token } = await auth.store.createSession(userId, { ip: ip(req), userAgent: device(req) })
-    res.append('Set-Cookie', cookie(SESSION_COOKIE, token, auth.cfg.maxAgeMs))
+    res.append('Set-Cookie', jar.set(jar.session, token, auth.cfg.maxAgeMs))
     auth.alert('New sign-in', `${how} · ${ip(req)} · ${device(req)}`)
   }
 
@@ -180,7 +181,7 @@ export function authRoutes(auth: Auth, mailer: Mailer): Router {
   r.post('/logout', async (req, res) => {
     const s = sessionOf(req)
     if (s) await auth.store.revokeSession(s.id)
-    res.append('Set-Cookie', cookie(SESSION_COOKIE, '', 0))
+    res.append('Set-Cookie', jar.set(jar.session, '', 0))
     res.status(204).end()
   })
 
@@ -410,7 +411,7 @@ export function authRoutes(auth: Auth, mailer: Mailer): Router {
   r.delete('/sessions/:id', async (req, res) => {
     const current = need(req)
     await auth.store.revokeSession(req.params.id)
-    if (req.params.id === current.id) res.append('Set-Cookie', cookie(SESSION_COOKIE, '', 0))
+    if (req.params.id === current.id) res.append('Set-Cookie', jar.set(jar.session, '', 0))
     res.status(204).end()
   })
 

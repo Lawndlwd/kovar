@@ -1,35 +1,53 @@
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
 import type { NextFunction, Request, Response } from 'express'
 
-/** The app's own pages (index.html): home, sign-in, invite, workspaces. */
-const isPage = (p: string) =>
+/**
+ * The app's own pages (index.html): home, sign-in, invite, workspaces. The one list: the gate
+ * (auth/guard.ts) sends a signed-out visitor of any of these to the sign-in page.
+ */
+export const isAppPage = (p: string) =>
   p === '/' || p === '/login' || p.startsWith('/invite/') || p === '/w' || p.startsWith('/w/')
 
-/** kovar's API, assets and page routes. `/` is shared: the app's home, opencode's inside the chat frame. */
-const isKovarPath = (p: string) => p.startsWith('/kovar/') || (p !== '/' && isPage(p))
-
-/** Paths the app serves itself; everything else belongs to opencode when the proxy is on. */
-export const isAppPath = (url: string) => {
+/**
+ * What the browser may reach on the AI server through kovar: its API only (the chat talks to it).
+ * opencode's own web UI is never served.
+ */
+export const isOpencodeApi = (url: string) => {
   const p = url.split('?', 1)[0] ?? ''
-  return p === '/' || isKovarPath(p)
+  return p === '/api' || p.startsWith('/api/')
 }
+
+/** index.html with its link-preview picture at the app's full address (`/og-image.png` → `https://…/og-image.png`). */
+export const absoluteLinkPicture = (html: string, origin: string) =>
+  html.replace(/(<meta property="og:image" content=")\//, `$1${origin.replace(/\/$/, '')}/`)
 
 /**
  * The web app's pages (index.html for its routes, with `csp` when given) and, when a proxy is
- * given, opencode for every other path.
+ * given, the AI server's /api/*. Anything else is not found.
  */
-export function appFallback(web: string | null, proxy: ((req: Request, res: Response) => void) | null, csp?: string) {
+export function appFallback(
+  web: string | null,
+  proxy: ((req: Request, res: Response) => void) | null,
+  csp?: string,
+  /** The app's address: link previews need the picture's full address (og:image). */
+  origin?: string,
+) {
+  let page: string | undefined
   return (req: Request, res: Response, next: NextFunction) => {
-    // opencode's own home page, when navigated to inside the chat frame.
-    const inFrame = req.get('sec-fetch-dest') === 'iframe'
-    if (web && req.method === 'GET' && isPage(req.path) && !(inFrame && req.path === '/')) {
+    if (web && req.method === 'GET' && isAppPage(req.path)) {
       if (csp) res.setHeader('Content-Security-Policy', csp)
       res.setHeader('Cache-Control', 'no-cache')
-      res.sendFile(path.join(web, 'index.html'))
+      if (!origin) {
+        res.sendFile(path.join(web, 'index.html'))
+        return
+      }
+      page ??= absoluteLinkPicture(readFileSync(path.join(web, 'index.html'), 'utf8'), origin)
+      res.type('html').send(page)
       return
     }
-    if (proxy && !isKovarPath(req.path)) {
+    if (proxy && isOpencodeApi(req.path)) {
       proxy(req, res)
       return
     }

@@ -2,9 +2,9 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 
-import { MailStore, SettingsStore } from '@kovar/db'
+import { ChatSessionStore, MailStore, SettingsStore } from '@kovar/db'
 import { createWorkspace, defaultTimezone, listWorkspaces, type OpencodeClient } from '@kovar/jobs'
-import express from 'express'
+import express, { type Request } from 'express'
 
 import { guard, userOf } from './auth/guard.js'
 import { pageCsp, securityHeaders } from './auth/headers.js'
@@ -15,17 +15,22 @@ import { chatRoutes } from './chat-routes.js'
 import { createEventsHandler } from './events.js'
 import { jobsRoutes } from './jobs-routes.js'
 import { createMailer, type Transport } from './mail/mailer.js'
+import { createOutbox, type Outbox } from './mail/outbox.js'
 import { mailRoutes } from './mail/routes.js'
 import { secretKey } from './mail/seal.js'
+import { createTemplateDrafter } from './mail/template-draft.js'
+import { unsubscribeRoutes } from './mail/unsubscribe-routes.js'
 import { globalMemoryRoutes, workspaceMemoryRoutes } from './memory-routes.js'
 import { errorHandler } from './middleware/error-handler.js'
 import { requestLog } from './middleware/request-log.js'
+import { eventFilterOf, opencodeGate } from './opencode-gate.js'
 import { opencodeProxy } from './opencode-proxy.js'
 import { opencodeRoutes, type RestartTiming } from './opencode-routes.js'
 import { opencodeSwReplacement } from './opencode-sw.js'
 import { orgRoutes } from './org-routes.js'
+import { PUBLIC_FILES } from './public-files.js'
 import { DEFAULT_FEATURES, type Features } from './settings.js'
-import { appFallback } from './spa.js'
+import { appFallback, isOpencodeApi } from './spa.js'
 import { studioActor } from './studio/agent-actor.js'
 import type { Actor } from './studio/context.js'
 import { diskStorage, type FileStorage } from './studio/file-storage.js'
@@ -40,14 +45,18 @@ export type AppOptions = {
   features?: Features
   /** How email leaves (tests replace SMTP). */
   mailTransport?: Transport
+  /** At most this many emails a studio sends its contacts in 24 hours (default 300). */
+  mailDailyLimit?: number
   webDist?: string
-  /** Forward opencode's web UI and API through this app (internal URL, e.g. http://opencode:4096). */
+  /** Forward the AI server's API (/api/*) through this app (internal URL, e.g. http://opencode:4096). */
   opencodeUrl?: string
   /** opencode's Basic auth header, added to everything forwarded there (see opencode-proxy). */
   opencodeAuth?: string
   /** The opencode config file editable from Settings. */
   opencodeConfigPath?: string
   opencodeClient?: OpencodeClient
+  /** The agent that drafts emails when opencode doesn't know the "writer" one yet. */
+  draftFallbackAgent?: string
   restartTiming?: RestartTiming
   /** kovar's own opencode skills (ai-server/skills), copied into the config folder at start-up. */
   opencodeSkillsDir?: string
@@ -76,6 +85,7 @@ export function createApp(opts: AppOptions) {
   app.set('workspacesRoot', opts.workspacesRoot)
   if (opts.logRequests) app.use(requestLog)
   const { auth } = opts
+  let outbox: Outbox | undefined
   if (auth) {
     // First, before any route: nothing is served to a request that doesn't pass the guard.
     app.use(securityHeaders(auth.cfg.origin.startsWith('https:')))
@@ -90,6 +100,12 @@ export function createApp(opts: AppOptions) {
     app.use(`${API}/org`, express.json(), orgRoutes(auth, settings))
     app.use(`${API}/auth`, authRoutes(auth, mailer))
     app.use(`${API}/mail`, express.json(), mailRoutes(auth, mailer, mailKey))
+    // An email to a contact links here to stop the studio's emails (public: the token is the secret).
+    app.use(
+      `${API}/unsubscribe`,
+      unsubscribeRoutes(auth.db, () => settings.orgName()),
+    )
+    outbox = createOutbox({ db: auth.db, mailer, origin: auth.cfg.origin, dailyLimit: opts.mailDailyLimit ?? 300 })
   }
 
   // Public (see guard.ts) so it says nothing but up or down: down when the database can't be read.
@@ -123,11 +139,25 @@ export function createApp(opts: AppOptions) {
     res.status(201).json(await createWorkspace(WorkspaceBody.parse(req.body).name, opts.workspacesRoot))
   })
 
+  // Each chat session belongs to the person who opened it (chat-routes, opencode-gate).
+  const peopleDb = auth?.db ?? opts.devStudio?.db
+  const chats = peopleDb ? new ChatSessionStore(peopleDb) : undefined
+  const personOf = (req: Request) => (auth ? userOf(auth, req)?.id : opts.devStudio?.actor.id)
+  // "Write with AI" for a studio's email templates.
+  const drafter =
+    features.ai && opts.opencodeClient
+      ? createTemplateDrafter(opts.opencodeClient, {
+          fallbackAgent: opts.draftFallbackAgent,
+          claim: (id, owner, workspace) => chats?.claim(id, owner, workspace),
+          forget: (id) => chats?.forget(id),
+        })
+      : undefined
+
   // The AI's parts: its memory, the chat, jobs and its config. Without the AI they don't exist.
   if (features.ai) {
     app.use(`${API}/memory`, globalMemoryRoutes(opts.workspacesRoot))
     app.use(`${API}/ws/:ws/memory`, workspaceMemoryRoutes(opts.workspacesRoot))
-    app.use(`${API}/ws/:ws/chat`, chatRoutes(opts.opencodeClient))
+    app.use(`${API}/ws/:ws/chat`, chatRoutes(opts.opencodeClient, chats, personOf))
   }
   const library = opts.library ?? diskStorage(path.resolve(opts.workspacesRoot, '../media'))
   const files = { storage: library, maxUpload: opts.maxUpload ?? 5 * 1024 ** 3, checkpoints: features.checkpoints }
@@ -145,6 +175,7 @@ export function createApp(opts: AppOptions) {
           return u ? { id: u.id, name: u.name, role: u.role } : undefined
         }),
         files,
+        { outbox, drafter },
       ),
     )
   else if (opts.devStudio) {
@@ -155,6 +186,7 @@ export function createApp(opts: AppOptions) {
         db,
         studioActor(db, () => actor),
         files,
+        { drafter },
       ),
     )
   }
@@ -173,15 +205,22 @@ export function createApp(opts: AppOptions) {
   app.get('/sw.js', opencodeSwReplacement)
 
   const web = opts.webDist && existsSync(opts.webDist) ? opts.webDist : null
-  const proxy = features.ai && opts.opencodeUrl ? opencodeProxy(opts.opencodeUrl, opts.opencodeAuth) : null
+  const proxy =
+    features.ai && opts.opencodeUrl ? opencodeProxy(opts.opencodeUrl, opts.opencodeAuth, eventFilterOf) : null
+  // Only what the chat needs reaches the AI server, and each person only their own sessions.
+  if (proxy && chats) {
+    const gate = opencodeGate(chats, personOf)
+    app.use((req, res, next) => (isOpencodeApi(req.path) ? gate(req, res, next) : next()))
+  }
   if (web) app.use('/kovar/assets', express.static(path.join(web, 'kovar/assets'), { immutable: true, maxAge: '1y' }))
-  // The app icon (web/public), on the paths browsers and phones ask for; public, for the sign-in page too.
-  for (const icon of ['favicon.svg', 'apple-touch-icon.png'])
-    if (web) app.get(`/${icon}`, (_req, res) => res.sendFile(path.join(web, icon), { maxAge: '1d' }))
+  // The app's icons, install manifest and link picture (web/public), on the paths browsers, phones and
+  // link previews ask for; public, for the sign-in page too.
+  for (const file of PUBLIC_FILES)
+    if (web) app.get(`/${file}`, (_req, res) => res.sendFile(path.join(web, file), { maxAge: '1d' }))
 
   const mediaHosts = library.kind === 's3' ? [library.origin] : []
   const csp = auth && web ? pageCsp(path.join(web, 'index.html'), mediaHosts) : undefined
-  app.use(appFallback(web, proxy, csp))
+  app.use(appFallback(web, proxy, csp, auth?.cfg.origin))
   app.use(errorHandler)
 
   return app

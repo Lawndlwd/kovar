@@ -1,10 +1,23 @@
-// Cookies: parsed by hand (two cookies, no dependency). The session cookie uses the __Host- prefix,
-// so the browser only accepts it over HTTPS, for this exact host, on path "/": no subdomain or
-// plain-HTTP page can set or overwrite it.
+// Cookies: parsed by hand (two cookies, no dependency). Over HTTPS they use the __Host- prefix and
+// Secure, so the browser only accepts them over HTTPS, for this exact host, on path "/": no subdomain
+// or plain-HTTP page can set or overwrite them. On http://localhost (development only: config.ts
+// refuses any other plain-HTTP address) Safari drops Secure cookies, and with them every sign-in and
+// invite, so there they go without the prefix and Secure.
 
-export const SESSION_COOKIE = '__Host-kovar-session'
-/** Binds a passkey ceremony (options → answer) to the browser that started it. */
-export const CEREMONY_COOKIE = '__Host-kovar-ceremony'
+/** The cookie names and how to write one, for the app at `origin`. */
+export function cookieJar(origin: string) {
+  const https = origin.startsWith('https:')
+  const name = (base: string) => (https ? `__Host-${base}` : base)
+  return {
+    /** The signed-in session. */
+    session: name('kovar-session'),
+    /** Binds a passkey ceremony (options → answer) to the browser that started it. */
+    ceremony: name('kovar-ceremony'),
+    /** A strict, script-proof cookie. `maxAgeMs` 0 deletes it. */
+    set: (cookieName: string, value: string, maxAgeMs: number) =>
+      `${cookieName}=${encodeURIComponent(value)}; Path=/;${https ? ' Secure;' : ''} HttpOnly; SameSite=Strict; Max-Age=${Math.floor(maxAgeMs / 1000)}`,
+  }
+}
 
 export function parseCookies(header: string | undefined): Map<string, string> {
   const out = new Map<string, string>()
@@ -23,7 +36,3 @@ export function parseCookies(header: string | undefined): Map<string, string> {
   }
   return out
 }
-
-/** A strict, script-proof cookie. `maxAgeMs` 0 deletes it. */
-export const cookie = (name: string, value: string, maxAgeMs: number) =>
-  `${name}=${encodeURIComponent(value)}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(maxAgeMs / 1000)}`

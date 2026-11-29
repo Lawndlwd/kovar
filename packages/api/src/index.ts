@@ -3,7 +3,7 @@ import type { IncomingMessage, Server } from 'node:http'
 import path from 'node:path'
 import type { Duplex } from 'node:stream'
 
-import { openDatabase, UserStore } from '@kovar/db'
+import { ChatSessionStore, openDatabase, UserStore } from '@kovar/db'
 import { opencodeAuthHeader, OpencodeClient, workspacesRoot } from '@kovar/jobs'
 
 import { createApp } from './app.js'
@@ -11,9 +11,7 @@ import { authConfigFromEnv } from './auth/config.js'
 import { guardUpgrade, userOfUpgrade } from './auth/guard.js'
 import { Auth } from './auth/service.js'
 import { internalApp } from './internal.js'
-import { opencodeUpgrade } from './opencode-proxy.js'
 import { type ApiSettings, readApiSettings } from './settings.js'
-import { isAppPath } from './spa.js'
 import { diskStorage, s3Storage } from './studio/file-storage.js'
 import { createAgentHub } from './voice/agents.js'
 import { DEFAULT_LIVE_MODEL, geminiConnect } from './voice/gemini.js'
@@ -92,6 +90,7 @@ const app = createApp({
         opencodeClient,
         opencodeConfigPath: settings.ai?.configPath,
         opencodeSkillsDir: settings.ai?.skillsDir,
+        draftFallbackAgent: settings.shared.jobs.defaultAgent,
       }
     : {}),
   ...(auth ? { auth } : {}),
@@ -99,6 +98,7 @@ const app = createApp({
   ...(devStudio ? { devStudio } : {}),
   library,
   maxUpload: settings.maxUploadBytes,
+  mailDailyLimit: settings.mailDailyLimit,
 })
 
 const setupCode = auth ? await auth.newSetupCode() : null
@@ -115,7 +115,11 @@ const server = app.listen(settings.port, host, () => {
 })
 // The voice (voice/): its own WebSocket per call; background agents and quick web lookups run as kovar
 // AI sessions (lookups with the lean "search" agent, on KOVAR_SEARCH_MODEL when set).
-const agentHub = opencodeClient ? createAgentHub(opencodeClient) : undefined
+// The voice's agents and lookups are AI sessions too: each is the caller's, like their chats.
+const people = auth?.db ?? devStudio?.db
+const chats = people ? new ChatSessionStore(people) : undefined
+const claim = (sessionId: string, owner: string, workspace: string) => chats?.claim(sessionId, owner, workspace)
+const agentHub = opencodeClient ? createAgentHub(opencodeClient, { onSession: claim }) : undefined
 const studioDb = auth?.db ?? devStudio?.db
 const voiceSettings = settings.voice
 const voice =
@@ -130,6 +134,7 @@ const voice =
         ...(voiceSettings.voice ? { voice: voiceSettings.voice } : {}),
         search: voiceSettings.search,
         webSearch: createWebSearch(opencodeClient, {
+          onSession: claim,
           fallbackAgent: settings.shared.jobs.defaultAgent,
           ...(settings.ai?.searchModel ? { model: settings.ai.searchModel } : {}),
         }),
@@ -140,10 +145,10 @@ const voice =
         },
       })
     : null
-const opencodeWs = ai ? opencodeUpgrade(ai.url, isAppPath, opencodeAuth) : undefined
+// The only websocket is the voice's: nothing is forwarded to the AI server's own (the chat streams
+// over /api/event, which the gate filters per person).
 const upgrade = (req: IncomingMessage, socket: Duplex, head: Buffer) => {
   if (voice && voiceWorkspace(req.url) !== null) voice(req, socket, head)
-  else if (opencodeWs) opencodeWs(req, socket, head)
   else socket.destroy()
 }
 server.on('upgrade', auth ? guardUpgrade(auth, upgrade) : upgrade)

@@ -21,7 +21,8 @@ function statusFor(err: unknown, invalid: boolean): number {
  * Every error thrown by a route ends here: ZodError → 400 with the issues, `status` → itself,
  * ENOENT → 404, EEXIST → 409, anything else → 500 (logged with the request id). The body is
  * `{ error }`, plus the current `mtime` (or studio page, `current`) for conflicts that carry one, and `stepUp` when a fresh
- * passkey check is needed. A 500's message stays in the log: it can name paths and internals.
+ * passkey check is needed. An unexpected error's message stays in the log: it can name paths and
+ * internals. A 5xx thrown on purpose (httpError: the AI server is off, email isn't set up…) says why.
  */
 export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   const invalid = field(err, 'name') === 'ZodError'
@@ -34,7 +35,7 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
   if (typeof retryAfter === 'number') res.setHeader('Retry-After', String(Math.ceil(retryAfter / 1000)))
   const shown = invalid ? errorMessage(err) : typeof message === 'string' ? message : 'Internal error'
   res.status(status).json({
-    error: status >= 500 ? 'Internal error' : shown,
+    error: status >= 500 && statusOf(err) === undefined ? 'Internal error' : shown,
     ...(typeof mtime === 'number' ? { mtime } : {}),
     ...(field(err, 'stepUp') === true ? { stepUp: true } : {}),
     // A studio page saved over a newer version: the page as it is now, for the editor to show.

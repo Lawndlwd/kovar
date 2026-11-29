@@ -197,7 +197,7 @@ describe('opencode config', () => {
 })
 
 describe('opencode proxy', () => {
-  it('forwards everything outside the app paths to opencode, with bodies and without Origin', async () => {
+  it("forwards the AI server's API only, with bodies and without Origin", async () => {
     const { createServer } = await import('node:http')
     const seen: Array<{ method?: string; url?: string; origin?: string; body: string }> = []
     const upstream = createServer((req, res) => {
@@ -216,22 +216,23 @@ describe('opencode proxy', () => {
     const a = createApp({ workspacesRoot: root, opencodeUrl: `http://127.0.0.1:${port}` })
     const aSrv = await serve(a)
     try {
-      // opencode's own /api paths and assets go through…
+      // opencode's /api goes through…
       expect((await request(aSrv).get('/api/health').expect(200)).body).toEqual({
         from: 'opencode',
         url: '/api/health',
       })
-      await request(aSrv).get('/assets/index.js?v=1').expect(200)
       await request(aSrv)
-        .post('/session?directory=/x')
+        .post('/api/session?directory=/x')
         .set('origin', 'https://kovar.example')
         .send({ title: 't' })
         .expect(200)
-      // …kovar's API stays in the app.
+      // …its web UI never does, and kovar's API stays in the app.
+      await request(aSrv).get('/assets/index.js?v=1').expect(404)
+      await request(aSrv).get('/server/abc/session/ses_1').expect(404)
       expect((await request(aSrv).get('/kovar/api/health').expect(200)).body).toEqual({ ok: true })
       await request(aSrv).get('/kovar/api/nope').expect(404)
-      expect(seen.map((s) => s.url)).toEqual(['/api/health', '/assets/index.js?v=1', '/session?directory=/x'])
-      expect(seen[2]).toMatchObject({ method: 'POST', origin: undefined, body: '{"title":"t"}' })
+      expect(seen.map((s) => s.url)).toEqual(['/api/health', '/api/session?directory=/x'])
+      expect(seen[1]).toMatchObject({ method: 'POST', origin: undefined, body: '{"title":"t"}' })
     } finally {
       upstream.close()
     }

@@ -203,3 +203,37 @@ export const SprintBody = z.object({
 })
 export const SprintCountBody = z.object({ value: z.number().int().min(0).nullable() })
 export const SprintMoveBody = z.object({ to: id.nullable(), pieceIds: z.array(id).min(1).max(500) })
+
+// A studio's contacts and the emails it sends them (studio/outreach-routes.ts).
+const contactFields = {
+  name: trimmed.max(200).optional(),
+  company: trimmed.max(200).optional(),
+  tags: z.array(trimmed.max(60)).max(30).optional(),
+  note: trimmed.max(2000).optional(),
+}
+export const ContactBody = z.object({ email: trimmed.max(254), ...contactFields })
+export const ContactPatchBody = z.object(contactFields)
+export const ContactImportBody = z.object({ contacts: z.array(ContactBody).min(1).max(5000) })
+export const EmailTemplateBody = z.object({
+  name: trimmed.min(1).max(120),
+  subject: trimmed.min(1).max(300),
+  body: trimmed.min(1).max(20_000),
+})
+export const EmailPreviewBody = z.object({
+  subject: text.max(300),
+  body: text.max(20_000),
+  link: text.max(2000).optional(),
+})
+export const EmailDraftBody = z.object({
+  brief: trimmed.min(1).max(2000),
+  /** The language to write in, unless the brief says otherwise (the asker's own). */
+  language: trimmed.max(40).optional(),
+  /** The template as it is now, to improve rather than start over. */
+  subject: text.max(300).optional(),
+  body: text.max(20_000).optional(),
+})
+export const EmailSendBody = z.object({
+  templateId: trimmed.min(1),
+  contactIds: z.array(trimmed.min(1)).min(1).max(500),
+  link: z.url().max(2000).optional(),
+})

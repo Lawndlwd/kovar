@@ -56,6 +56,7 @@ const ApiSchema = z.object({
   KOVAR_MEDIA_DIR: text,
   KOVAR_MAX_UPLOAD_MB: positive(5120),
   KOVAR_UPLOAD_LINK_MIN: positive(60),
+  KOVAR_MAIL_DAILY_LIMIT: positive(300),
   WEB_DIST: text,
   KOVAR_OPENCODE_CONFIG: text,
   KOVAR_SKILLS_DIR: text,
@@ -94,6 +95,8 @@ export type ApiSettings = {
   /** Studio Library files: an S3-compatible bucket, else this server's disk. */
   library: { s3: S3Settings; bucket: string } | { dir: string }
   maxUploadBytes: number
+  /** At most this many emails a studio sends its contacts in 24 hours. */
+  mailDailyLimit: number
   uploadLinkSeconds: number
   webDist: string
   /** What the web app is told (see /kovar/api/config.js). */
@@ -159,6 +162,7 @@ export function readApiSettings(env: NodeJS.ProcessEnv = process.env): ApiSettin
         ? { s3, bucket: e.KOVAR_S3_BUCKET }
         : { dir: path.resolve(e.KOVAR_MEDIA_DIR ?? repo('data/media')) },
     maxUploadBytes: e.KOVAR_MAX_UPLOAD_MB * 1024 ** 2,
+    mailDailyLimit: Math.floor(e.KOVAR_MAIL_DAILY_LIMIT),
     uploadLinkSeconds: Math.round(e.KOVAR_UPLOAD_LINK_MIN * 60),
     webDist: e.WEB_DIST ?? fileURLToPath(new URL('../../web/dist', import.meta.url)),
     features: { ai: Boolean(ai), voice: Boolean(voice), platforms: e.KOVAR_PLATFORMS, checkpoints },

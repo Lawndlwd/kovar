@@ -5,7 +5,9 @@ import type { UserRow } from '@kovar/db'
 import { httpError } from '@kovar/jobs'
 import type { NextFunction, Request, Response } from 'express'
 
-import { parseCookies, SESSION_COOKIE } from './cookies.js'
+import { PUBLIC_FILES } from '../public-files.js'
+import { isAppPage } from '../spa.js'
+import { cookieJar, parseCookies } from './cookies.js'
 import type { Auth } from './service.js'
 import type { Session } from './store.js'
 
@@ -17,12 +19,16 @@ import type { Session } from './store.js'
 // Anything not explicitly public needs a session: a new route is protected without doing anything.
 
 const HEALTH = '/kovar/api/health'
+/**
+ * An email's unsubscribe link, opened by someone outside (no session, maybe no Origin: a mail
+ * provider's one-click POST). Its token is the secret, and all it can do is stop emails to its owner.
+ */
+const UNSUBSCRIBE = /^\/kovar\/api\/unsubscribe\/[\w-]{20,}$/
 /** Reachable without a session (still after checks 1–3). */
 const PUBLIC = new Set([
   '/login',
   '/invite',
-  '/favicon.svg',
-  '/apple-touch-icon.png',
+  ...PUBLIC_FILES.map((f) => `/${f}`),
   '/kovar/api/auth/status',
   // Which features are on (config.js): nothing private, and the sign-in page loads it too.
   '/kovar/api/config.js',
@@ -40,9 +46,6 @@ const PUBLIC = new Set([
   '/sw.js',
 ])
 const isPublic = (path: string) => PUBLIC.has(path) || path.startsWith('/kovar/assets/') || path.startsWith('/invite/')
-
-/** The app's pages: without a session they redirect to the sign-in page. */
-const isPage = (path: string) => path === '/' || path === '/w' || path.startsWith('/w/')
 
 const SAFE = new Set(['GET', 'HEAD', 'OPTIONS'])
 
@@ -70,7 +73,7 @@ export function clientIp(auth: Auth, req: IncomingMessage): string {
 }
 
 async function sessionOfHeaders(auth: Auth, headers: IncomingHttpHeaders): Promise<Session | null> {
-  const token = parseCookies(header(headers, 'cookie')).get(SESSION_COOKIE)
+  const token = parseCookies(header(headers, 'cookie')).get(cookieJar(auth.cfg.origin).session)
   return token ? auth.store.findSession(token) : null
 }
 
@@ -88,6 +91,8 @@ export async function check(
 
   if ((header(h, 'host') ?? '').toLowerCase() !== auth.cfg.host.toLowerCase())
     return { ok: false, status: 421, error: 'Unknown host' }
+
+  if (UNSUBSCRIBE.test(path) && (method === 'GET' || method === 'POST') && !upgrade) return { ok: true, session: null }
 
   if (auth.verifyAccess && !(await auth.verifyAccess(header(h, 'cf-access-jwt-assertion'))))
     return { ok: false, status: 403, error: 'Cloudflare Access is required' }
@@ -145,7 +150,9 @@ export function guard(auth: Auth) {
       return
     }
     // Opening a page without a session: go sign in, then come back.
-    if (v.status === 401 && req.method === 'GET' && isPage(req.path)) {
+    // A page without a session goes to the sign-in page (the sign-in and invite pages are public,
+    // so they never get here).
+    if (v.status === 401 && req.method === 'GET' && isAppPage(req.path)) {
       res.redirect(302, `/login?next=${encodeURIComponent(req.originalUrl)}`)
       return
     }

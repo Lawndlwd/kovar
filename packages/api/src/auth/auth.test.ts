@@ -10,6 +10,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createApp } from '../app.js'
 import type { OutgoingMail } from '../mail/mailer.js'
+import { PUBLIC_FILES } from '../public-files.js'
 import { serve } from '../test/serve.js'
 import { authConfig } from './config.js'
 import { check } from './guard.js'
@@ -113,6 +114,22 @@ describe('the gate', () => {
   it('lets nothing through without a session', async () => {
     expect((await get('/kovar/api/workspaces')).status).toBe(401)
     expect((await get('/some/opencode/path')).status).toBe(401)
+  })
+
+  it('lets the icons, install manifest and link picture through without a session', async () => {
+    // Browsers, home screens and link previews ask before anyone signs in (no web build here: 404, not 401).
+    const statuses = await Promise.all(PUBLIC_FILES.map(async (f) => (await get(`/${f}`)).status))
+    expect(statuses.filter((s) => s === 401)).toEqual([])
+    expect((await get('/icon-512.png.map')).status).toBe(401)
+  })
+
+  it('lets an email’s unsubscribe link through without a session or Origin, and nothing near it', async () => {
+    // A mail provider's one-click POST has no Origin and no session; an unknown token is 404, not 401.
+    const token = 'x'.repeat(32)
+    expect((await get(`/kovar/api/unsubscribe/${token}`)).status).toBe(404)
+    expect((await request(appSrv).post(`/kovar/api/unsubscribe/${token}`).set('Host', HOST)).status).toBe(404)
+    expect((await get('/kovar/api/unsubscribe/short')).status).toBe(401)
+    expect((await get(`/kovar/api/unsubscribe/${token}/more`)).status).toBe(401)
   })
 
   it("hands out the replacement for opencode's service worker without a session", async () => {

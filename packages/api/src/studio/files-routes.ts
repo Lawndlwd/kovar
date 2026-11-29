@@ -8,6 +8,7 @@ import { FileCreateBody, FilePatchBody, LibraryFolderBody } from '../body.js'
 import { seesChannel } from './access.js'
 import { type Actor, param, studioContext } from './context.js'
 import { disposition, type FileStorage, REDIRECT_CACHE } from './file-storage.js'
+import { fileView } from './view.js'
 
 /** Kinds a browser shows inline from this server; anything else is downloaded. */
 const INLINE = /^(image\/(png|jpe?g|gif|webp|avif)|video\/|audio\/|application\/pdf$)/
@@ -58,7 +59,10 @@ export function filesRoutes(
       storage: storage.kind,
       maxUpload,
       folders: files.folders(c.ws.name),
-      files: files.list(c.ws.name).filter((f) => visible(f, c.channels)),
+      files: files
+        .list(c.ws.name)
+        .filter((f) => visible(f, c.channels))
+        .map(fileView),
     })
   })
 
@@ -71,7 +75,7 @@ export function filesRoutes(
     const file = files.add(c.ws.name, { ...body, storage: storage.kind }, c.actor.id)
     const upload =
       storage.kind === 's3' ? storage.upload(file) : storage.upload(file, `${req.baseUrl}/files/${file.id}/content`)
-    res.status(201).json({ file, upload })
+    res.status(201).json({ file: fileView(file), upload })
   })
 
   // Without a bucket: the bytes come through here, to disk.
@@ -86,21 +90,21 @@ export function filesRoutes(
     const size = await storage.write(c.file, req, maxUpload)
     const file = files.ready(c.file.id, size)
     c.changed()
-    res.json(file)
+    res.json(fileView(file))
   })
 
   // With a bucket: the browser says it's done; the bucket says how big it is.
   r.post('/files/:fileId/done', async (req, res) => {
     const c = await fileCtx(req, 'make')
     if (c.file.state === 'ready') {
-      res.json(c.file)
+      res.json(fileView(c.file))
       return
     }
     const size = await storage.size(c.file)
     if (size === null) throw httpError(409, "The file didn't arrive: upload it again")
     const file = files.ready(c.file.id, size)
     c.changed()
-    res.json(file)
+    res.json(fileView(file))
   })
 
   r.get('/files/:fileId/raw', async (req, res) => {
@@ -134,7 +138,7 @@ export function filesRoutes(
     checkFolder(c.ws.name, patch.folderId)
     const file = files.update(c.file.id, patch)
     c.changed()
-    res.json(file)
+    res.json(fileView(file))
   })
 
   r.delete('/files/:fileId', async (req, res) => {

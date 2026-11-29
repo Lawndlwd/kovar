@@ -270,6 +270,12 @@ describe('the library', () => {
     const detail = (await sam.get(`/pieces/${piece.id}`).expect(200)).body as { files: Array<{ size: number }> }
     expect(detail.files.map((f) => f.size).toSorted((a, b) => a - b)).toEqual([6, 8])
 
+    // Where the bytes sit (the bucket key, the path on disk) never leaves the server.
+    const renamed = await sam.patch(`/files/${pdf.file.id}`, { name: 'brief-v2.pdf' }).expect(200)
+    const sent = [made.file, renamed.body, ...detail.files, ...(await sam.get('/files').expect(200)).body.files]
+    expect(sent.length).toBeGreaterThan(3)
+    for (const f of sent) expect(f).not.toHaveProperty('key')
+
     const fr = (await sam.post('/channels', { name: 'French', platforms: ['tiktok'] }).expect(201)).body as {
       id: string
     }

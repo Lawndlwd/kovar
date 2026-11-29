@@ -31,6 +31,8 @@ import {
   StagesBody,
   StudioBody,
 } from '../body.js'
+import type { Outbox } from '../mail/outbox.js'
+import type { TemplateDrafter } from '../mail/template-draft.js'
 import { wsOf } from '../workspace-param.js'
 import { seesChannel } from './access.js'
 import { agentMayMove } from './agent-moves.js'
@@ -39,10 +41,11 @@ import { type Actor, param, studioContext } from './context.js'
 import type { FileStorage } from './file-storage.js'
 import { filesRoutes } from './files-routes.js'
 import { AI_HANDLE, memberHandles, newMentions } from './mentions.js'
+import { outreachRoutes } from './outreach-routes.js'
 import { checkPostLink } from './post-link.js'
 import { sprintsRoutes } from './sprints-routes.js'
 import { teamRoutes } from './team-routes.js'
-import { inbox, summarize } from './view.js'
+import { fileView, inbox, summarize } from './view.js'
 
 /**
  * A studio's API, under /ws/:ws/studio: settings (channels, series, pipeline), pieces and their
@@ -53,6 +56,8 @@ export function studioRoutes(
   db: DatabaseSync,
   actorOf: (req: Request) => Actor | undefined,
   files: { storage: FileStorage; maxUpload: number; checkpoints?: number[] },
+  /** Emails to the studio's contacts: sent with `outbox` (email set up), drafted with `drafter` (the AI on). */
+  outreach: { outbox?: Outbox | undefined; drafter?: TemplateDrafter | undefined } = {},
 ): Router {
   const r = Router({ mergeParams: true })
   r.use(express.json({ limit: '2mb' }))
@@ -60,6 +65,7 @@ export function studioRoutes(
   r.use(sprintsRoutes(db, actorOf))
   r.use(teamRoutes(db, actorOf))
   r.use(agentRoutes(db, actorOf, files.checkpoints))
+  r.use(outreachRoutes(db, actorOf, outreach.outbox, outreach.drafter))
   const studios = new StudioStore(db)
   const pieces = new PieceStore(db)
   const pages = new PageStore(db)
@@ -255,7 +261,7 @@ export function studioRoutes(
       events: events.forPiece(c.piece.id),
       posts: list,
       numbers: posts.numbers(list.map((p) => p.id)),
-      files: library.forPiece(c.piece.id),
+      files: library.forPiece(c.piece.id).map(fileView),
     })
   })
 
