@@ -59,7 +59,9 @@ export function startCall(socket: WebSocket, opts: CallOptions): Call {
   const tools = () => [
     ...studioTools(db, caller, where, open),
     ...agentTools(hub, { owner: caller.id, workspace: where.workspace, dir: where.dir }, () => lastWords),
-    ...(opts.webSearch && !opts.search ? [webSearchTool(opts.webSearch, where.dir)] : []),
+    ...(opts.webSearch && !opts.search
+      ? [webSearchTool(opts.webSearch, where.dir, { owner: caller.id, workspace: where.workspace })]
+      : []),
   ]
   // Built once per connect (a reconnect gets fresh context); the memory prompt is read before each one.
   let memory = ''

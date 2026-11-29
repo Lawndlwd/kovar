@@ -1,12 +1,11 @@
 import type { Request, Response } from 'express'
 
-// opencode v2's web UI registers /sw.js with scope "/". Sharing kovar's origin, its worker answers
-// every navigation (/, /w/*, /login) with opencode's own index.html, before the request reaches the
-// server. So kovar answers /sw.js itself with a worker that replaces it and handles nothing.
-//
-// It stays registered, without a fetch listener, because opencode registers /sw.js on each load:
-// unregistering would only repeat this on every chat frame. opencode's precache is the sign that
-// its worker was here, so open tabs reload once and a new registration never does.
+// opencode's web UI, which kovar used to show in its chat dock, registered /sw.js with scope "/":
+// sharing kovar's origin, its worker answered every navigation with opencode's own page. The chat is
+// now kovar's own and opencode's web UI is never served, but browsers that opened the old chat still
+// have that worker. kovar answers /sw.js with one that replaces it: it handles nothing, and the first
+// time it finds opencode's precache it deletes it and reloads open tabs. Once no browser can still
+// hold opencode's worker, this can go.
 export const OPENCODE_SW_REPLACEMENT = `self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (event) => {
   event.waitUntil(

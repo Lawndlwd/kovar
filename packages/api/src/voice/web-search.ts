@@ -3,16 +3,14 @@
 // tools or shell), so its prompt is small and it answers in seconds; a model of its own
 // (KOVAR_SEARCH_MODEL, a fast one) makes it quicker still. The answer goes straight back to the call as
 // the tool's result, unlike a background agent, whose report arrives later as news.
-import { errorMessage, type OpencodeClient } from '@kovar/jobs'
+import { errorMessage } from '@kovar/jobs'
 import { z } from 'zod'
 
+import { askOnceWithFallback, type OnceClient } from '../helpers/ai-once.js'
 import type { VoiceTool } from './tool.js'
 
 /** The parts of kovar's opencode client a lookup uses. */
-export type SearchClient = Pick<
-  OpencodeClient,
-  'createSession' | 'promptAsync' | 'sessionResult' | 'abort' | 'subscribe'
->
+export type SearchClient = OnceClient
 
 export type SearchOptions = {
   /** opencode agent for lookups; `fallbackAgent` runs it when opencode doesn't know that one yet. */
@@ -22,7 +20,12 @@ export type SearchOptions = {
   model?: string
   timeoutMs?: number
   pollMs?: number
+  /** Records whose session a lookup's is (each person's AI sessions are theirs alone). */
+  onSession?: (sessionId: string, owner: string, workspace: string) => void
 }
+
+/** Who a lookup is for. */
+export type Asker = { owner: string; workspace: string }
 
 /** The longest answer handed back to the voice. */
 const ANSWER_MAX = 2000
@@ -42,89 +45,38 @@ export function searchPrompt(question: string, today: Date): string {
 
 /**
  * A web lookup: runs `question` in workspace folder `dir` and resolves with the answer once the run is
- * over (watched through opencode's events, with polling as the fallback). Rejects when the run fails,
- * takes longer than `timeoutMs` or `signal` aborts (the call cut it off); the run is stopped then.
+ * over. Rejects when the run fails, takes longer than `timeoutMs` or `signal` aborts (the call cut it
+ * off); the run is stopped then.
  */
 export function createWebSearch(client: SearchClient, opts: SearchOptions = {}) {
-  const agent = opts.agent ?? 'search'
   const timeoutMs = opts.timeoutMs ?? 60_000
   const pollMs = opts.pollMs ?? 1500
 
-  /** One run of `question` with opencode agent `name`. */
-  async function run(dir: string, question: string, name: string, signal?: AbortSignal): Promise<string> {
-    const sessionId = await client.createSession(dir, `[voice] search: ${question.slice(0, 60)}`, {
-      agent: name,
-      ...(opts.model ? { model: opts.model } : {}),
-    })
-    return new Promise<string>((resolve, reject) => {
-      let over = false
-      let checking = false
-      const stopEvents = client.subscribe((e) => {
-        if (
-          e.sessionID === sessionId &&
-          e.type?.startsWith('session.execution.') &&
-          e.type !== 'session.execution.started'
-        )
-          void check()
-      })
-      const poll = setInterval(() => void check(), pollMs)
-      const timeout = setTimeout(() => fail(new Error('The lookup took too long')), timeoutMs)
-      const onAbort = () => fail(new Error('The lookup was stopped'))
-      signal?.addEventListener('abort', onAbort, { once: true })
-
-      // Read through a function after an await: the run may have ended meanwhile.
-      const isOver = () => over
-      function finish() {
-        over = true
-        stopEvents()
-        clearInterval(poll)
-        clearTimeout(timeout)
-        signal?.removeEventListener('abort', onAbort)
-      }
-      function fail(err: Error) {
-        if (over) return
-        finish()
-        void client.abort(sessionId)
-        reject(err)
-      }
-      async function check() {
-        if (over || checking) return
-        checking = true
-        try {
-          const res = await client.sessionResult(sessionId)
-          if (isOver() || !res.done) return
-          finish()
-          if (res.failed) reject(new Error(res.error ?? 'The lookup failed'))
-          else resolve(res.text.slice(0, ANSWER_MAX) || 'The lookup found nothing.')
-        } catch {
-          // the next event or poll tries again
-        } finally {
-          checking = false
-        }
-      }
-
-      client.promptAsync(sessionId, searchPrompt(question, new Date())).catch((err: unknown) => {
-        fail(new Error(`The lookup didn't start: ${errorMessage(err)}`, { cause: err }))
-      })
-    })
-  }
-
-  return async function search(dir: string, question: string, signal?: AbortSignal): Promise<string> {
-    try {
-      return await run(dir, question, agent, signal)
-    } catch (err) {
-      // opencode not restarted since the search agent was added: its run fails at once with "Agent not
-      // found". The usual agent does it then, slower.
-      if (!opts.fallbackAgent || !/agent not found/i.test(errorMessage(err)) || signal?.aborted) throw err
-      return run(dir, question, opts.fallbackAgent, signal)
-    }
+  return async function search(dir: string, question: string, signal?: AbortSignal, asker?: Asker): Promise<string> {
+    const text = await askOnceWithFallback(
+      client,
+      {
+        dir,
+        title: `[voice] search: ${question.slice(0, 60)}`,
+        prompt: searchPrompt(question, new Date()),
+        agent: opts.agent ?? 'search',
+        model: opts.model,
+        timeoutMs,
+        pollMs,
+        signal,
+        what: 'The lookup',
+        onSession: asker ? (id) => opts.onSession?.(id, asker.owner, asker.workspace) : undefined,
+      },
+      opts.fallbackAgent,
+    )
+    return text.slice(0, ANSWER_MAX) || 'The lookup found nothing.'
   }
 }
 
 export type WebSearch = ReturnType<typeof createWebSearch>
 
 /** The voice's `web_search` tool, looking things up from workspace folder `dir`. */
-export function webSearchTool(search: WebSearch, dir: string): VoiceTool {
+export function webSearchTool(search: WebSearch, dir: string, asker?: Asker): VoiceTool {
   return {
     name: 'web_search',
     slow: true,
@@ -134,7 +86,7 @@ export function webSearchTool(search: WebSearch, dir: string): VoiceTool {
     async execute(args, { signal }) {
       const { question } = z.object({ question: z.string() }).parse(args)
       try {
-        return await search(dir, question, signal)
+        return await search(dir, question, signal, asker)
       } catch (err) {
         return `${errorMessage(err)}. Say plainly that the lookup didn't work, and offer to send an agent instead.`
       }

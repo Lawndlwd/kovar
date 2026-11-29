@@ -32,6 +32,15 @@ export type OpencodeOptions = {
   password?: string
 }
 
+const SessionListSchema = z.looseObject({
+  data: z.array(
+    z.looseObject({ id: z.string(), title: z.string().optional(), time: z.looseObject({ updated: z.number() }) }),
+  ),
+})
+
+/** A chat session as kovar lists it. */
+export type ChatSessionInfo = { id: string; title: string | null; updated: number }
+
 export type SessionResult = {
   done: boolean
   failed: boolean
@@ -115,6 +124,19 @@ export class OpencodeClient {
     const id = session.data.data.id
     if (title) await this.call(`/api/session/${id}`, { method: 'PATCH', body: JSON.stringify({ title }) })
     return id
+  }
+
+  /** The newest sessions in `directory` (id, title, last change). */
+  async listSessions(directory: string, limit = 100): Promise<ChatSessionInfo[]> {
+    const q = new URLSearchParams({ directory, order: 'desc', limit: String(limit) })
+    const list = SessionListSchema.safeParse(await this.call(`/api/session?${q}`))
+    if (!list.success) throw new Error('opencode did not return a session list')
+    return list.data.data.map((s) => ({ id: s.id, title: s.title ?? null, updated: s.time.updated }))
+  }
+
+  /** Deletes a session and its messages for good. */
+  async deleteSession(sessionId: string): Promise<void> {
+    await this.call(`/api/session/${encodeURIComponent(sessionId)}`, { method: 'DELETE' })
   }
 
   /** Queue a user message; returns once opencode accepted it, not when the run ends. */

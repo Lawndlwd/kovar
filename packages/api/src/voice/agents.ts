@@ -102,7 +102,13 @@ export type AgentClient = Pick<
 
 export function createAgentHub(
   client: AgentClient,
-  opts: { agentName?: string; pollMs?: number; now?: () => number } = {},
+  opts: {
+    agentName?: string
+    pollMs?: number
+    now?: () => number
+    /** Records whose session a new agent's is (each person's AI sessions are theirs alone). */
+    onSession?: (sessionId: string, owner: string, workspace: string) => void
+  } = {},
 ) {
   const agents = new Map<string, Agent>()
   const listeners = new Set<(a: Agent) => void>()
@@ -169,6 +175,7 @@ export function createAgentHub(
       const sessionId = await client.createSession(input.dir, `[voice] ${input.title}`, {
         agent: opts.agentName ?? readSettings().jobs.defaultAgent,
       })
+      opts.onSession?.(sessionId, input.owner, input.workspace)
       const id = newId(new Set(agents.keys()))
       const a: Agent = {
         id,
