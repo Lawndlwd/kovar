@@ -16,7 +16,11 @@ const tables = (db: DatabaseSync): unknown[] =>
 const KEPT = [
   'agent_keys',
   'channels',
+  'chat_sessions',
+  'contacts',
   'credentials',
+  'email_sends',
+  'email_templates',
   'invites',
   'mail_templates',
   'notifications',
