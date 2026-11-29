@@ -6,12 +6,12 @@ import {
   dayLabel,
   formatDateValue,
   isPastTime,
+  monthDay,
   notPastTime,
   relativeDayTime,
-  shortDayTime,
   startOfWeek,
   timeSlots,
-  until,
+  weekdayDay,
   ymd,
 } from './dates'
 
@@ -24,13 +24,6 @@ describe('dates and labels', () => {
 
   it('addDays keeps the wall-clock time over DST', () => {
     expect(addDays(new Date(2026, 9, 24, 9, 0), 2)).toEqual(new Date(2026, 9, 26, 9, 0))
-  })
-
-  it('until', () => {
-    expect(until(new Date(now.getTime() + 5 * 60_000), now)).toBe('in 5m')
-    expect(until(new Date(now.getTime() + 168 * 60_000), now)).toBe('in 2h 48m')
-    expect(until(new Date(now.getTime() + 50 * 3_600_000), now)).toBe('in 2d')
-    expect(until(new Date(now.getTime() - 60_000), now)).toBe('in 0m')
   })
 
   it('ago', () => {
@@ -60,14 +53,6 @@ describe('relativeDayTime', () => {
   })
 })
 
-describe('shortDayTime', () => {
-  it('shows the time today, the weekday otherwise', () => {
-    expect(shortDayTime('2026-09-24T09:05', now)).toBe('09:05')
-    expect(shortDayTime('2026-09-28T09:05', now)).toBe('Mon 09:05')
-    expect(shortDayTime('soon', now)).toBe('soon')
-  })
-})
-
 describe('formatDateValue', () => {
   it('formats a date or a date-time value', () => {
     expect(formatDateValue('2026-10-02')).toBe('Fri 02 Oct 2026')
@@ -92,5 +77,12 @@ describe('times not in the past', () => {
     expect(isPastTime(nine, '21:00', new Date(2026, 8, 27, 21, 0, 40))).toBe(false)
     expect(notPastTime(nine, '09:00', nine)).toBe('21:00')
     expect(notPastTime(addDays(nine, 1), '09:00', nine)).toBe('09:00')
+  })
+})
+
+describe('short day labels', () => {
+  it('say a day the way grids and axes do', () => {
+    expect(weekdayDay(new Date(2026, 10, 23))).toBe('MON 23')
+    expect(monthDay('2026-11-15')).toBe('NOV 15')
   })
 })

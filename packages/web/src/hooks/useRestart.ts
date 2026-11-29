@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { api } from '../api'
 import { useToast } from '../components/Dialog'
 import { errorMessage } from '../helpers/format'
+import { t } from '../i18n/t'
 import { PENDING_RESTART } from './usePendingRestart'
 
 export function useRestart() {
@@ -16,7 +17,7 @@ export function useRestart() {
       const h = await api.restartOpencode()
       qc.setQueryData(['opencode-health'], h)
       qc.setQueryData(PENDING_RESTART, false)
-      toast(`AI server restarted${h.version ? ` · v${h.version}` : ''}`)
+      toast(h.version ? t('common.aiServerRestartedVersion', { version: h.version }) : t('common.aiServerRestarted'))
     } catch (err) {
       toast(errorMessage(err), 'bad')
     } finally {

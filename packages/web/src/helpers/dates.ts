@@ -1,4 +1,7 @@
-// Dates as the UI shows them: fixed English labels (like the design, whatever the browser locale).
+// Dates as the UI shows them: the app's own words for months and days (like the design, whatever the
+// browser's date format), in the app's language.
+
+import { t, timeLocale, language } from '../i18n/t'
 
 export const pad2 = (n: number) => String(n).padStart(2, '0')
 
@@ -6,29 +9,46 @@ export const pad2 = (n: number) => String(n).padStart(2, '0')
 export const ymd = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
 
 export const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
+  t('helpers.dates.months.january'),
+  t('helpers.dates.months.february'),
+  t('helpers.dates.months.march'),
+  t('helpers.dates.months.april'),
+  t('helpers.dates.months.may'),
+  t('helpers.dates.months.june'),
+  t('helpers.dates.months.july'),
+  t('helpers.dates.months.august'),
+  t('helpers.dates.months.september'),
+  t('helpers.dates.months.october'),
+  t('helpers.dates.months.november'),
+  t('helpers.dates.months.december'),
 ]
-export const MONTHS_SHORT = MONTHS.map((m) => m.slice(0, 3))
-/** Sunday first, like `Date.getDay()`. */
-const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+/** "Jan" … "Dec". */
+export const MONTHS_SHORT = [
+  t('helpers.dates.monthsShort.jan'),
+  t('helpers.dates.monthsShort.feb'),
+  t('helpers.dates.monthsShort.mar'),
+  t('helpers.dates.monthsShort.apr'),
+  t('helpers.dates.monthsShort.may'),
+  t('helpers.dates.monthsShort.jun'),
+  t('helpers.dates.monthsShort.jul'),
+  t('helpers.dates.monthsShort.aug'),
+  t('helpers.dates.monthsShort.sep'),
+  t('helpers.dates.monthsShort.oct'),
+  t('helpers.dates.monthsShort.nov'),
+  t('helpers.dates.monthsShort.dec'),
+]
+/** "Sun" … "Sat": Sunday first, like `Date.getDay()`. */
+export const WEEKDAYS_SHORT = [
+  t('helpers.dates.weekdaysShort.sun'),
+  t('helpers.dates.weekdaysShort.mon'),
+  t('helpers.dates.weekdaysShort.tue'),
+  t('helpers.dates.weekdaysShort.wed'),
+  t('helpers.dates.weekdaysShort.thu'),
+  t('helpers.dates.weekdaysShort.fri'),
+  t('helpers.dates.weekdaysShort.sat'),
+]
 /** Monday first, for week grids. */
-export const WEEKDAYS_MONDAY_FIRST = [...WEEKDAYS_SHORT.slice(1), 'Sun']
-
-/** A card's `due` as a moment: a date-only due means the end of that day. */
-export function dueDate(due: string): Date {
-  return new Date(due.length === 10 ? `${due}T23:59` : due)
-}
+export const WEEKDAYS_MONDAY_FIRST = [...WEEKDAYS_SHORT.slice(1), ...WEEKDAYS_SHORT.slice(0, 1)]
 
 export function startOfDay(d: Date): Date {
   const x = new Date(d)
@@ -51,55 +71,36 @@ export function addDays(d: Date, n: number): Date {
 
 export const sameDay = (a: Date, b: Date) => startOfDay(a).getTime() === startOfDay(b).getTime()
 
-export const hhmm = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+export const hhmm = (d: Date) => d.toLocaleTimeString(timeLocale, { hour: '2-digit', minute: '2-digit' })
 
 /** "Thu 24 Sep" */
 export const dayLabel = (d: Date) => `${WEEKDAYS_SHORT[d.getDay()]} ${pad2(d.getDate())} ${MONTHS_SHORT[d.getMonth()]}`
 
-/** "Sat 26 Sep 2026 · 11:42" */
-export const dateTimeLabel = (d: Date) => `${dayLabel(d)} ${d.getFullYear()} · ${hhmm(d)}`
-
 export const weekdayShort = (d: Date) => WEEKDAYS_SHORT[d.getDay()]
-
-/** "in 2h 48m" */
-export function until(d: Date, now = new Date()): string {
-  const mins = Math.max(0, Math.round((d.getTime() - now.getTime()) / 60_000))
-  if (mins < 60) return `in ${mins}m`
-  const h = Math.floor(mins / 60)
-  if (h < 24) return `in ${h}h ${mins % 60}m`
-  return `in ${Math.round(h / 24)}d`
-}
 
 /** "Now", "12 min ago", "1 h ago", "Yesterday", "Thu 24 Sep" */
 export function ago(d: Date, now = new Date()): string {
   const mins = Math.round((now.getTime() - d.getTime()) / 60_000)
-  if (mins < 1) return 'Now'
-  if (mins < 60) return `${mins} min ago`
-  if (sameDay(d, now)) return `${Math.floor(mins / 60)} h ago`
-  if (sameDay(d, addDays(now, -1))) return 'Yesterday'
+  if (mins < 1) return t('helpers.dates.now')
+  if (mins < 60) return t('helpers.dates.minutesAgo', { minutes: mins })
+  if (sameDay(d, now)) return t('helpers.dates.hoursAgo', { hours: Math.floor(mins / 60) })
+  if (sameDay(d, addDays(now, -1))) return t('helpers.dates.yesterday')
   return dayLabel(d)
 }
 
 /** "Today 09:00", "Tomorrow 09:00", else "Thu 24 Sep 09:00". */
 export const relativeDayTime = (d: Date, now = new Date()) =>
   sameDay(d, now)
-    ? `Today ${hhmm(d)}`
+    ? t('helpers.dates.todayAt', { time: hhmm(d) })
     : sameDay(d, addDays(now, 1))
-      ? `Tomorrow ${hhmm(d)}`
+      ? t('helpers.dates.tomorrowAt', { time: hhmm(d) })
       : `${dayLabel(d)} ${hhmm(d)}`
-
-/** "09:00" today, else "Thu 09:00"; an unparseable value as-is. */
-export function shortDayTime(iso: string, now = new Date()): string {
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return iso
-  return sameDay(d, now) ? hhmm(d) : `${dayLabel(d).slice(0, 3)} ${hhmm(d)}`
-}
 
 export function parseDateValue(v: string | undefined): { date: Date | null; time: string } {
   if (!v) return { date: null, time: '09:00' }
-  const [d, t] = v.split('T')
+  const [d, hm] = v.split('T')
   const date = new Date(`${d}T00:00`)
-  return { date: Number.isNaN(date.getTime()) ? null : date, time: t?.slice(0, 5) || '09:00' }
+  return { date: Number.isNaN(date.getTime()) ? null : date, time: hm?.slice(0, 5) || '09:00' }
 }
 
 export const sameYmd = (a: Date | null, b: Date) => !!a && ymd(a) === ymd(b)
@@ -134,4 +135,14 @@ export function isPastTime(day: Date, time: string, from: Date): boolean {
 export function notPastTime(day: Date, time: string, from?: Date): string {
   if (!from || !isPastTime(day, time, from)) return time
   return timeSlots(day, from)[0] ?? time
+}
+
+/** "MON 23": a day in a week grid's header. */
+export const weekdayDay = (d: Date) =>
+  `${(WEEKDAYS_SHORT[d.getDay()] ?? '').toLocaleUpperCase(language)} ${d.getDate()}`
+
+/** "2026-11-15" → "NOV 15": a day on a chart's axis. */
+export function monthDay(day: string): string {
+  const [, m, d] = day.split('-').map(Number)
+  return `${(MONTHS_SHORT[(m ?? 1) - 1] ?? '').toLocaleUpperCase(language)} ${d ?? ''}`
 }

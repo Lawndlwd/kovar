@@ -1,11 +1,13 @@
+import { t } from '../i18n/t'
+
 /**
  * Where to go after signing in: a path inside the app, never another site. Anything else (a full
  * URL, "//evil.test", "/\\evil.test", the sign-in page itself) falls back to the home page.
  */
 export function safeNext(next: string | null): string {
   if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/'
-  const url = new URL(next, 'https://zync.invalid')
-  if (url.origin !== 'https://zync.invalid' || url.pathname === '/login') return '/'
+  const url = new URL(next, 'https://kovar.invalid')
+  if (url.origin !== 'https://kovar.invalid' || url.pathname === '/login') return '/'
   return url.pathname + url.search + url.hash
 }
 
@@ -15,8 +17,8 @@ export const isStepUp = (body: unknown) =>
 
 /** A passkey prompt's failure, in words. */
 export function passkeyError(err: unknown): string {
-  if (err instanceof Error && err.name === 'NotAllowedError') return 'Cancelled, or the passkey prompt timed out.'
-  if (err instanceof Error && err.name === 'InvalidStateError') return 'This device already has a passkey for zync.'
+  if (err instanceof Error && err.name === 'NotAllowedError') return t('helpers.auth.cancelled')
+  if (err instanceof Error && err.name === 'InvalidStateError') return t('helpers.auth.alreadyHasPasskey')
   return err instanceof Error ? err.message : String(err)
 }
 
@@ -25,10 +27,10 @@ export function deviceName(userAgent: string): string {
   const browser =
     [/Edg\//, /OPR\//, /Firefox\//, /Chrome\//, /Safari\//]
       .map((re, i) => (re.test(userAgent) ? ['Edge', 'Opera', 'Firefox', 'Chrome', 'Safari'][i] : undefined))
-      .find(Boolean) ?? 'Browser'
+      .find(Boolean) ?? t('helpers.auth.browser')
   const os =
     [/iPhone|iPad/, /Android/, /Mac OS X/, /Windows/, /Linux/]
       .map((re, i) => (re.test(userAgent) ? ['iOS', 'Android', 'macOS', 'Windows', 'Linux'][i] : undefined))
       .find(Boolean) ?? ''
-  return os ? `${browser} on ${os}` : browser
+  return os ? t('helpers.auth.browserOnOs', { browser, os }) : browser
 }

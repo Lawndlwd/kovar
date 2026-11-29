@@ -6,7 +6,7 @@ import { usePref } from './usePref'
 
 /** Applies the theme to <html data-theme>, following the OS when set to "system". */
 export function useTheme(): [Theme, (t: Theme) => void] {
-  const [theme, setTheme] = usePref<Theme>('zync:theme', 'system')
+  const [theme, setTheme] = usePref<Theme>('kovar:theme', 'system')
   const prefersDark = useMediaQuery('(prefers-color-scheme: dark)')
   const dark = theme === 'dark' || (theme === 'system' && prefersDark)
   // Before paint, so switching never flashes the old theme (index.html sets the first one).

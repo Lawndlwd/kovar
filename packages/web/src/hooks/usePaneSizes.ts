@@ -5,7 +5,7 @@ import { useState } from 'react'
  * layout size in this browser. Equal widths when nothing is saved or the count changes.
  */
 export function usePaneSizes(count: number) {
-  const key = `zync:paneSizes:${count}`
+  const key = `kovar:paneSizes:${count}`
   const read = (): number[] => {
     try {
       const v = JSON.parse(localStorage.getItem(key) ?? 'null')

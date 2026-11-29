@@ -4,6 +4,7 @@ import { api } from '../api'
 import { useToast } from '../components/Dialog'
 import { wait } from '../helpers/async'
 import { errorMessage } from '../helpers/format'
+import { t } from '../i18n/t'
 import { useShell } from '../shell/ShellContext'
 
 /** How long to wait for the scheduler to start a run (it scans every 5 s). */
@@ -24,7 +25,7 @@ export function useRunJob(ws: string) {
       toast(errorMessage(err), 'bad')
       return
     }
-    toast('Starting… opening the session')
+    toast(t('hooks.useRunJob.startingOpeningTheSession'))
     for (let waited = 0; waited < START_TIMEOUT_MS; waited += 1000) {
       await wait(1000)
       const rows = await qc.fetchQuery({ queryKey: ['jobs', ws], queryFn: () => api.jobs(ws), staleTime: 0 })
@@ -34,6 +35,6 @@ export function useRunJob(ws: string) {
         return
       }
     }
-    toast('Still queued after 30 s: is the scheduler running?', 'bad')
+    toast(t('hooks.useRunJob.stillQueuedAfter30'), 'bad')
   }
 }

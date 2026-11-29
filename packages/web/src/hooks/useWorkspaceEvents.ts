@@ -16,25 +16,18 @@ export function useWorkspaceEvents(ws: string) {
       for (const p of pending) {
         void qc.invalidateQueries({ queryKey: ['tree', ws, dirname(p)] })
         void qc.invalidateQueries({ queryKey: ['file', ws, p] })
-        if (p.startsWith('.zync/memory/')) void qc.invalidateQueries({ queryKey: ['memory'] })
+        if (p.startsWith('.kovar/memory/')) void qc.invalidateQueries({ queryKey: ['memory'] })
         if (p.startsWith('.opencode/jobs/')) {
           void qc.invalidateQueries({ queryKey: ['jobs', ws] })
           void qc.invalidateQueries({ queryKey: ['runs', ws] })
         }
         if (!p.split('/').some((s) => s.startsWith('.'))) visible = true
-        // Boards are ordinary folders: any markdown change may be a card (the AI, the scheduler or
-        // the file editor can all write them). Only boards currently on screen refetch.
         if (p.endsWith('.md') || p.endsWith('.board.json')) void qc.invalidateQueries({ queryKey: ['board', ws] })
         if (p.endsWith('.board.json')) void qc.invalidateQueries({ queryKey: ['boards', ws] })
-        // Events, cards and jobs (and their runs) all show on the calendar.
         if (p.endsWith('.md') || p.startsWith('.opencode/jobs/'))
           void qc.invalidateQueries({ queryKey: ['calendar', ws] })
         if (p.startsWith('Briefs/')) void qc.invalidateQueries({ queryKey: ['briefs', ws] })
-        // Training: profile, routines, workouts, custom exercises and the body-weight log.
-        if (p.startsWith('Training/')) void qc.invalidateQueries({ queryKey: ['training', ws] })
-        // Becoming reads identity pages, their votes, the activity log and the calendar.
-        if (p.endsWith('.md') || p.startsWith('Becoming/') || p === '.zync/activity.jsonl')
-          void qc.invalidateQueries({ queryKey: ['becoming', ws] })
+        if (p === '.kovar/studio') void qc.invalidateQueries({ queryKey: ['studio', ws] })
       }
       if (visible) void qc.invalidateQueries({ queryKey: ['recent', ws] })
       pending.clear()
