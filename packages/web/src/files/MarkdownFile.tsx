@@ -1,27 +1,16 @@
 import { Suspense, useRef, useState } from 'react'
 
 import { LazyMarkdownEditor } from '../components/LazyMarkdownEditor'
-import { usePeople } from '../hooks/usePeople'
+import { Trans } from '../components/Trans'
 import { Properties } from './Properties'
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(\r?\n|$)/
 
 /**
  * The WYSIWYG editor doesn't understand YAML frontmatter, so it is edited as a property sheet above
- * the body and the two are re-joined on save. Board cards are markdown files whose fields live there.
+ * the body and the two are re-joined on save (an AI skill's file starts with its name and description).
  */
-export function MarkdownFile({
-  ws,
-  dir,
-  content,
-  onChange,
-}: {
-  ws: string
-  dir: string
-  content: string
-  onChange: (content: string) => void
-}) {
-  const people = usePeople()
+export function MarkdownFile({ content, onChange }: { content: string; onChange: (content: string) => void }) {
   // Uncontrolled: split once (the parent remounts on a new version); the refs hold the edits.
   const [initial] = useState(() => {
     const match = content.match(FRONTMATTER)
@@ -39,7 +28,6 @@ export function MarkdownFile({
       {initial.front !== null && (
         <Properties
           source={initial.front}
-          people={people}
           onChange={(yaml) => {
             front.current = yaml
             emit()
@@ -48,8 +36,6 @@ export function MarkdownFile({
       )}
       <Suspense fallback={<div className="skel" style={{ height: 200 }} />}>
         <LazyMarkdownEditor
-          ws={ws}
-          dir={dir}
           value={initial.body}
           onChange={(md) => {
             body.current = md
@@ -58,8 +44,7 @@ export function MarkdownFile({
         />
       </Suspense>
       <p className="muted" style={{ fontSize: 14, margin: 0 }}>
-        Type <span className="kbd">/</span> for blocks · <span className="kbd">@</span> to mention or link a page ·
-        changes save automatically
+        <Trans k="files.markdownFile.hint" tags={{ kbd: (c) => <span className="kbd">{c}</span> }} />
       </p>
     </div>
   )

@@ -5,6 +5,8 @@ import { useNavigate } from 'react-router'
 import { api } from '../api'
 import { Button } from '../components/Button'
 import { useConfirm, useToast } from '../components/Dialog'
+import { Page } from '../components/Page'
+import { PageBody } from '../components/PageBody'
 import { SaveStatus } from '../components/SaveStatus'
 import { TextArea } from '../components/TextArea'
 import { MarkdownFile } from '../files/MarkdownFile'
@@ -13,9 +15,10 @@ import { stripMd } from '../helpers/paths'
 import { libraryUrl } from '../helpers/urls'
 import { useDebouncedSave } from '../hooks/useDebouncedSave'
 import { usePendingRestart } from '../hooks/usePendingRestart'
+import { t } from '../i18n/t'
 import type { SaveState } from '../types/save'
-import { Crumbs } from './Crumbs'
 import { KINDS } from './kinds'
+import { OpencodeBar } from './OpencodeBar'
 import { RestartBanner } from './RestartBanner'
 import { SkillFiles } from './SkillFiles'
 
@@ -56,9 +59,9 @@ export function LibraryFile({ ws, path }: { ws: string; path: string }) {
         throw err
       }
       const ok = await confirm({
-        title: 'Changed on disk',
-        body: 'This file changed since you opened it. Load that version? Your edits here are discarded.',
-        confirmLabel: 'Load latest',
+        title: t('opencode.libraryFile.changedOnDisk'),
+        body: t('opencode.libraryFile.thisFileChangedSince'),
+        confirmLabel: t('opencode.libraryFile.loadLatest'),
         destructive: true,
       })
       // Declined: the edit stays pending.
@@ -86,11 +89,16 @@ export function LibraryFile({ ws, path }: { ws: string; path: string }) {
   const skillRoot = isSkill ? `${segs[0]}/${segs[1]}` : ''
 
   const remove = async () => {
-    const what = isSkill ? `the skill “${segs[1]}” and all its files` : `“${path}”`
+    const what = isSkill
+      ? t('opencode.libraryFile.theSkillAndFiles', { name: segs[1] ?? '' })
+      : t('opencode.libraryFile.quotedPath', { path })
     const ok = await confirm({
-      title: isSkill && segs[2] === 'SKILL.md' ? 'Delete skill?' : 'Delete file?',
-      body: <>This deletes {what}. The AI no longer sees it after the next restart.</>,
-      confirmLabel: 'Delete',
+      title:
+        isSkill && segs[2] === 'SKILL.md'
+          ? t('opencode.libraryFile.deleteSkill')
+          : t('opencode.libraryFile.deleteFile'),
+      body: <>{t('opencode.libraryFile.thisDeletesWhatThe', { what })}</>,
+      confirmLabel: t('common.delete'),
       destructive: true,
     })
     if (!ok) return
@@ -108,9 +116,9 @@ export function LibraryFile({ ws, path }: { ws: string; path: string }) {
 
   const reset = async () => {
     const ok = await confirm({
-      title: 'Reset to zync’s version?',
-      body: <>Your changes to the skill “{segs[1]}” are replaced by the version that ships with zync.</>,
-      confirmLabel: 'Reset skill',
+      title: t('opencode.libraryFile.resetToKovarS'),
+      body: <>{t('opencode.libraryFile.resetSkillBody', { name: segs[1] ?? '' })}</>,
+      confirmLabel: t('opencode.libraryFile.resetSkill'),
       destructive: true,
     })
     if (!ok) return
@@ -125,66 +133,66 @@ export function LibraryFile({ ws, path }: { ws: string; path: string }) {
       }
       setState('saved')
       markPending()
-      toast('Skill reset')
+      toast(t('opencode.libraryFile.skillReset'))
     } catch (err) {
       toast(errorMessage(err), 'bad')
     }
   }
 
   return (
-    <div className="page col g20">
-      <Crumbs ws={ws} parts={segs} status={<SaveStatus state={state} />} />
-      <RestartBanner />
-      <div className="row between wrap g12">
-        <div className="col g6" style={{ minWidth: 0 }}>
-          <h1 className="display oc-title">
-            {item?.kind === 'command' ? '/' : ''}
-            {isSkill ? segs[1] : stripMd(segs.at(-1) ?? '')}
-          </h1>
-          {spec && <span className="small muted">{spec.help}</span>}
-        </div>
-        <div className="row g8">
+    <Page
+      bar={
+        <OpencodeBar
+          ws={ws}
+          parts={segs}
+          tags={<SaveStatus state={state} />}
+          title={`${item?.kind === 'command' ? '/' : ''}${isSkill ? (segs[1] ?? '') : stripMd(segs.at(-1) ?? '')}`}
+          sub={spec?.help}
+        >
           {isSkill && item?.builtin && item.modified && (
             <Button size="sm" onClick={() => void reset()}>
-              Reset to zync’s version
+              {t('opencode.libraryFile.resetToKovarS2')}
             </Button>
           )}
           <Button size="sm" variant="danger" onClick={() => void remove()}>
-            {isSkill && segs[2] === 'SKILL.md' ? 'Delete skill' : 'Delete'}
+            {isSkill && segs[2] === 'SKILL.md' ? t('opencode.libraryFile.deleteSkill2') : t('common.delete')}
           </Button>
-        </div>
-      </div>
-
-      <div className={isSkill ? 'oc-skill' : ''}>
-        {isSkill && (
-          <SkillFiles ws={ws} root={skillRoot} current={path} files={item?.files ?? []} onAdded={markPending} />
-        )}
-        <div className="grow" style={{ minWidth: 0 }}>
-          {error ? (
-            <p className="lede danger-t">{error.message}</p>
-          ) : !loaded ? (
-            <div className="skel" style={{ height: 240 }} />
-          ) : path.endsWith('.md') ? (
-            <MarkdownFile key={loaded.mtime} ws="" dir="" content={loaded.content} onChange={onChange} />
-          ) : (
-            <TextArea
-              key={loaded.mtime}
-              mono
-              className="code-area"
-              spellCheck={false}
-              aria-label={path}
-              defaultValue={loaded.content}
-              onChange={(e) => onChange(e.target.value)}
-              onKeyDown={(e) => {
-                if ((e.metaKey || e.ctrlKey) && e.key === 's') {
-                  e.preventDefault()
-                  void flush()
-                }
-              }}
-            />
+        </OpencodeBar>
+      }
+    >
+      <PageBody className="page col g20">
+        <RestartBanner />
+        <div className={isSkill ? 'oc-skill' : ''}>
+          {isSkill && (
+            <SkillFiles ws={ws} root={skillRoot} current={path} files={item?.files ?? []} onAdded={markPending} />
           )}
+          <div className="grow" style={{ minWidth: 0 }}>
+            {error ? (
+              <p className="lede danger-t">{error.message}</p>
+            ) : !loaded ? (
+              <div className="skel" style={{ height: 240 }} />
+            ) : path.endsWith('.md') ? (
+              <MarkdownFile key={loaded.mtime} content={loaded.content} onChange={onChange} />
+            ) : (
+              <TextArea
+                key={loaded.mtime}
+                mono
+                className="code-area"
+                spellCheck={false}
+                aria-label={path}
+                defaultValue={loaded.content}
+                onChange={(e) => onChange(e.target.value)}
+                onKeyDown={(e) => {
+                  if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+                    e.preventDefault()
+                    void flush()
+                  }
+                }}
+              />
+            )}
+          </div>
         </div>
-      </div>
-    </div>
+      </PageBody>
+    </Page>
   )
 }

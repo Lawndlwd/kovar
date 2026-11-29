@@ -14,14 +14,12 @@ export function LiveMarkdown({
   docKey,
   value,
   onSave,
-  ws,
 }: {
   /** Identity of the document: switching it saves the pending edit (to its own document) and resets the editor. */
   docKey: string
   /** The server's current text. */
   value: string
   onSave: (md: string) => Promise<unknown>
-  ws?: string
 }) {
   const saver = useDebouncedSave<string>()
   const { version, box, edited, onBlur } = useExternalReload(value, saver.busy)
@@ -31,7 +29,6 @@ export function LiveMarkdown({
       <Suspense fallback={<div className="skel" style={{ height: 160 }} />}>
         <LazyMarkdownEditor
           key={`${docKey}:${version}`}
-          ws={ws}
           value={value}
           onChange={(md) => {
             edited(md)

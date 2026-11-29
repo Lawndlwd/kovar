@@ -7,6 +7,7 @@ import { Button } from '../components/Button'
 import { Field } from '../components/Field'
 import { TextInput } from '../components/TextInput'
 import { errorMessage } from '../helpers/format'
+import { t } from '../i18n/t'
 
 export function NewWorkspaceForm() {
   const [name, setName] = useState('')
@@ -32,10 +33,15 @@ export function NewWorkspaceForm() {
         }
       }}
     >
-      <Field label="Workspace name (folder)" error={err} className="grow" style={{ minWidth: 220 }}>
+      <Field
+        label={t('home.newWorkspaceForm.workspaceNameFolder')}
+        error={err}
+        className="grow"
+        style={{ minWidth: 220 }}
+      >
         <TextInput
           autoFocus
-          placeholder="e.g. personal"
+          placeholder={t('home.newWorkspaceForm.eGPersonal')}
           value={name}
           invalid={!!err}
           onChange={(e) => {
@@ -45,7 +51,7 @@ export function NewWorkspaceForm() {
         />
       </Field>
       <Button type="submit" variant="primary" size="lg" busy={busy} disabled={!name.trim()}>
-        Create workspace
+        {t('home.newWorkspaceForm.createWorkspace')}
       </Button>
     </form>
   )

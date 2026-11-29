@@ -1,6 +1,7 @@
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { IconButton } from '../components/IconButton'
+import { displayLocale, t } from '../i18n/t'
 import { IconPin, IconTrash } from '../icons'
 import type { Memory } from '../types/memory'
 import { TYPE_INFO } from './helpers'
@@ -32,7 +33,7 @@ export function MemoryList({
             <button
               type="button"
               className="row g10 grow"
-              style={{ textAlign: 'left', alignItems: 'flex-start', minWidth: 0 }}
+              style={{ textAlign: 'start', alignItems: 'flex-start', minWidth: 0 }}
               onClick={() => onOpen(m)}
             >
               <span className="col grow g4" style={{ minWidth: 0 }}>
@@ -42,24 +43,31 @@ export function MemoryList({
                     {m.title}
                   </b>
                 </span>
-                <span className="small muted clamp2">{m.description || m.body.slice(0, 160) || 'Empty'}</span>
+                <span className="small muted clamp2">
+                  {m.description || m.body.slice(0, 160) || t('memory.memoryList.empty')}
+                </span>
               </span>
               {m.type && <span className="label alt">{TYPE_INFO[m.type].label}</span>}
-              <span className="mono-s muted" style={{ whiteSpace: 'nowrap', paddingTop: 3 }}>
-                {new Date(m.updated).toLocaleDateString()}
+              <span className="mono-s muted" style={{ whiteSpace: 'nowrap', paddingTop: 'var(--sp-1)' }}>
+                {new Date(m.updated).toLocaleDateString(displayLocale)}
               </span>
             </button>
-            <IconButton small label={`Delete ${m.title}`} className="mem-del" onClick={() => onDelete(m)}>
+            <IconButton
+              small
+              label={t('memory.memoryList.deleteTitle', { title: m.title })}
+              className="mem-del"
+              onClick={() => onDelete(m)}
+            >
               <IconTrash />
             </IconButton>
           </div>
         ))}
         {!items.length && (
           <div className="lr small muted between">
-            <span>{total ? 'Nothing matches.' : 'Nothing yet. The AI adds memories as it learns, or add one.'}</span>
+            <span>{total ? t('memory.memoryList.nothingMatches') : t('memory.memoryList.nothingYetTheAi')}</span>
             {!total && (
               <Button size="sm" onClick={onNew}>
-                Add
+                {t('memory.memoryList.add')}
               </Button>
             )}
           </div>

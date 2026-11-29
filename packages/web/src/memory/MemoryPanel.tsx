@@ -7,14 +7,16 @@ import { Select } from '../components/Select'
 import { TextInput } from '../components/TextInput'
 import { TitleInput } from '../components/TitleInput'
 import { Toggle } from '../components/Toggle'
+import { Trans } from '../components/Trans'
 import { usePanelEscape } from '../hooks/usePanelEscape'
+import { displayLocale, t } from '../i18n/t'
 import { IconChevDown, IconChevRight, IconCross, IconTrash } from '../icons'
 import { type Memory, MEMORY_TYPES, type MemoryDraft, type MemoryPatch } from '../types/memory'
 import { scopeName, TYPE_INFO } from './helpers'
 import { LiveMarkdown } from './LiveMarkdown'
 
 /**
- * A memory is a markdown page (`.zync/memory/<title>.md`): the title is the file name, the
+ * A memory is a markdown page (`.kovar/memory/<title>.md`): the title is the file name, the
  * frontmatter is its properties, the body is what the AI reads. Opens beside the Memory list;
  * in create mode the same page fills a draft and "Save memory" writes the file.
  */
@@ -71,19 +73,27 @@ export function MemoryPanel({
     else setDraft((d) => ({ ...d, ...patch }))
   }
   const file = memory?.file ?? `${v.title.trim() || 'Untitled'}.md`
-  const folder = v.scope === 'global' ? '.zync/memory' : `${ws}/.zync/memory`
+  const folder = v.scope === 'global' ? '.kovar/memory' : `${ws}/.kovar/memory`
 
   return (
-    <aside className="panel card-panel" aria-label={creating ? 'New memory' : `Memory: ${memory.title}`}>
+    <aside
+      className="panel card-panel"
+      aria-label={
+        creating ? t('memory.memoryPanel.newMemory') : t('memory.memoryPanel.memoryTitle', { title: memory.title })
+      }
+    >
       <div className="panel-h">
-        <span className="mono muted trunc">Memory / {creating ? 'New' : scopeName(v.scope, ws)}</span>
+        <span className="mono muted trunc">
+          {t('memory.memoryPanel.memory')}
+          {creating ? t('memory.memoryPanel.new') : scopeName(v.scope, ws)}
+        </span>
         <span className="grow" />
         {memory && (
-          <IconButton small label="Delete memory" onClick={onDelete}>
+          <IconButton small label={t('memory.memoryPanel.deleteMemory')} onClick={onDelete}>
             <IconTrash />
           </IconButton>
         )}
-        <IconButton small label="Close (Esc)" onClick={onClose}>
+        <IconButton small label={t('common.closeEsc')} onClick={onClose}>
           <IconCross size={14} sw={1.5} />
         </IconButton>
       </div>
@@ -96,8 +106,8 @@ export function MemoryPanel({
               key={`${memory?.file ?? 'new'}:${memory?.title ?? ''}`}
               className="doc-title"
               defaultValue={v.title}
-              placeholder="e.g. Commit message style"
-              aria-label="Title (file name)"
+              placeholder={t('memory.memoryPanel.eGCommitMessage')}
+              aria-label={t('memory.memoryPanel.titleFileName')}
               onChange={memory ? undefined : (e) => setDraft((d) => ({ ...d, title: e.target.value }))}
               onBlur={(e) => {
                 const title = e.target.value.trim()
@@ -115,7 +125,7 @@ export function MemoryPanel({
             </span>
           </div>
 
-          <section className="props" aria-label="Properties">
+          <section className="props" aria-label={t('common.properties')}>
             <div className="props-h">
               <button
                 type="button"
@@ -124,31 +134,32 @@ export function MemoryPanel({
                 onClick={() => setPropsOpen((o) => !o)}
               >
                 {propsOpen ? <IconChevDown /> : <IconChevRight />}
-                Properties <span className="muted">· frontmatter</span>
+                {t('memory.memoryPanel.properties')}
+                <span className="muted">{t('memory.memoryPanel.frontmatter')}</span>
               </button>
             </div>
             {propsOpen && (
               <div className="kv props-grid">
-                <span className="k">type</span>
+                <span className="k">{t('memory.memoryPanel.type')}</span>
                 <Select
                   compact
-                  ariaLabel="type"
-                  placeholder="No type"
+                  ariaLabel={t('memory.memoryPanel.type')}
+                  placeholder={t('memory.memoryPanel.noType')}
                   value={v.type}
-                  options={MEMORY_TYPES.map((t) => ({
-                    value: t,
-                    label: TYPE_INFO[t].label,
-                    text: TYPE_INFO[t].label,
-                    hint: TYPE_INFO[t].hint,
+                  options={MEMORY_TYPES.map((type) => ({
+                    value: type,
+                    label: TYPE_INFO[type].label,
+                    text: TYPE_INFO[type].label,
+                    hint: TYPE_INFO[type].hint,
                   }))}
                   onChange={(type) => set({ type })}
                 />
-                <span className="k">about</span>
+                <span className="k">{t('memory.memoryPanel.about')}</span>
                 <TextInput
                   compact
                   key={`d:${memory?.file}:${memory?.description ?? ''}`}
-                  aria-label="description"
-                  placeholder="One line: what this is about"
+                  aria-label={t('memory.memoryPanel.description')}
+                  placeholder={t('memory.memoryPanel.oneLineWhatThis')}
                   defaultValue={v.description}
                   onChange={memory ? undefined : (e) => setDraft((d) => ({ ...d, description: e.target.value }))}
                   onBlur={(e) => {
@@ -160,28 +171,35 @@ export function MemoryPanel({
                     if (e.key === 'Enter') e.currentTarget.blur()
                   }}
                 />
-                <span className="k">scope</span>
+                <span className="k">{t('memory.memoryPanel.scope')}</span>
                 {creating ? (
                   <Select
                     compact
-                    ariaLabel="scope"
+                    ariaLabel={t('memory.memoryPanel.scope')}
                     value={draft.scope}
                     options={(['global', 'workspace'] as const).map((s) => ({
                       value: s,
                       label: scopeName(s, ws),
                       text: scopeName(s, ws),
-                      hint: s === 'global' ? 'Every workspace, every chat' : 'Chats and jobs in this workspace',
+                      hint:
+                        s === 'global'
+                          ? t('memory.memoryPanel.everyWorkspaceEveryChat')
+                          : t('memory.memoryPanel.chatsAndJobsIn'),
                     }))}
                     onChange={(scope) => setDraft((d) => ({ ...d, scope }))}
                   />
                 ) : (
                   <span className="small">{scopeName(v.scope, ws)}</span>
                 )}
-                <span className="k">pinned</span>
+                <span className="k">{t('memory.memoryPanel.pinned')}</span>
                 <span className="row g10">
-                  <Toggle label="Pinned" checked={v.pinned} onChange={(pinned) => set({ pinned })} />
+                  <Toggle
+                    label={t('memory.memoryPanel.pinned2')}
+                    checked={v.pinned}
+                    onChange={(pinned) => set({ pinned })}
+                  />
                   <span className="small muted">
-                    {v.pinned ? 'Full text in every prompt' : 'Only the title and line are in the prompt'}
+                    {v.pinned ? t('memory.memoryPanel.fullTextInEvery') : t('memory.memoryPanel.onlyTheTitleAnd')}
                   </span>
                 </span>
               </div>
@@ -191,17 +209,16 @@ export function MemoryPanel({
           {memory ? (
             <LiveMarkdown
               docKey={`${memory.scope}:${memory.file}`}
-              ws={ws}
               value={memory.body}
               onSave={(body) => onPatch({ body })}
             />
           ) : (
             <Suspense fallback={<div className="skel" style={{ height: 160 }} />}>
-              <LazyMarkdownEditor ws={ws} value={draft.body} onChange={(body) => setDraft((d) => ({ ...d, body }))} />
+              <LazyMarkdownEditor value={draft.body} onChange={(body) => setDraft((d) => ({ ...d, body }))} />
             </Suspense>
           )}
           <p className="muted" style={{ fontSize: 14, margin: 0 }}>
-            Type <span className="kbd">/</span> for blocks · write it the way you'd brief someone: the AI reads it as is
+            <Trans k="memory.memoryPanel.hint" tags={{ kbd: (c) => <span className="kbd">{c}</span> }} />
           </p>
           {error && <span className="help err">{error}</span>}
         </div>
@@ -210,19 +227,23 @@ export function MemoryPanel({
       <div className="row between panel-f">
         {memory ? (
           <>
-            <span className="mono-s muted">Updated {new Date(memory.updated).toLocaleString()}</span>
+            <span className="mono-s muted">
+              {t('memory.memoryPanel.updatedLocalestring', {
+                date: new Date(memory.updated).toLocaleString(displayLocale),
+              })}
+            </span>
             <Button variant="danger" size="sm" onClick={onDelete}>
-              Delete memory
+              {t('memory.memoryPanel.deleteMemory')}
             </Button>
           </>
         ) : (
           <>
             <span className="mono-s muted">
-              <span className="kbd">⌘↵</span> save · <span className="kbd">Esc</span> cancel
+              <Trans k="memory.memoryPanel.keys" tags={{ kbd: (c) => <span className="kbd">{c}</span> }} />
             </span>
             <span className="row g8">
               <Button size="sm" onClick={onClose}>
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button
                 variant="primary"
@@ -231,7 +252,7 @@ export function MemoryPanel({
                 disabled={!draft.title.trim()}
                 onClick={() => void create()}
               >
-                Save memory
+                {t('memory.memoryPanel.saveMemory')}
               </Button>
             </span>
           </>

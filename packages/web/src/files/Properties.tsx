@@ -3,8 +3,8 @@ import { isMap, isScalar, parseDocument } from 'yaml'
 
 import { TextButton } from '../components/TextButton'
 import { TextInput } from '../components/TextInput'
-import { IconChevDown, IconChevRight } from '../icons'
-import type { Person } from '../types/people'
+import { t } from '../i18n/t'
+import { IconChevDown, IconChevRight, IconPlus } from '../icons'
 import { LIST_KEYS } from './helpers'
 import { PropertyRow } from './PropertyRow'
 import { PropertyValue } from './PropertyValue'
@@ -12,15 +12,7 @@ import { PropertyValue } from './PropertyValue'
 // Frontmatter as a property sheet: each YAML key gets the control that fits its value
 // (dates → calendar, lists → chips, booleans → switch, card status/assignee → pickers).
 
-export function Properties({
-  source,
-  onChange,
-  people,
-}: {
-  source: string
-  onChange: (yaml: string) => void
-  people: Person[]
-}) {
+export function Properties({ source, onChange }: { source: string; onChange: (yaml: string) => void }) {
   const [doc] = useState(() => parseDocument(source))
   const [, bump] = useState(0)
   const [open, setOpen] = useState(true)
@@ -39,25 +31,27 @@ export function Properties({
 
   if (doc.errors.length)
     return (
-      <section className="props" aria-label="Properties">
+      <section className="props" aria-label={t('common.properties')}>
         <div className="props-h">
-          <span className="mono danger-t">Properties · invalid YAML</span>
+          <span className="mono danger-t">{t('files.properties.propertiesInvalidYaml')}</span>
         </div>
-        <p className="small muted" style={{ margin: 0, padding: '10px 14px' }}>
-          {doc.errors[0]?.message.split('\n')[0]} — fix it in a text editor or ask the AI.
+        <p className="small muted" style={{ margin: 0, padding: 'var(--sp-3) var(--sp-4)' }}>
+          {t('files.properties.invalidYamlFix', { error: doc.errors[0]?.message.split('\n')[0] ?? '' })}
         </p>
       </section>
     )
 
   return (
-    <section className="props" aria-label="Properties">
+    <section className="props" aria-label={t('common.properties')}>
       <div className="props-h">
         <button type="button" className="mono row g8" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           {open ? <IconChevDown /> : <IconChevRight />}
-          Properties <span className="muted">· frontmatter · {items.length}</span>
+          {t('files.properties.properties')}
+          <span className="muted">{t('files.properties.frontmatterItemscount', { count: items.length })}</span>
         </button>
         <TextButton className="muted" onClick={() => setAdding(true)}>
-          [+] Add property
+          <IconPlus size={12} />
+          {t('files.properties.addProperty')}
         </TextButton>
       </div>
       {open && (
@@ -66,7 +60,7 @@ export function Properties({
             const key = isScalar(pair.key) ? String(pair.key.value) : String(pair.key)
             return (
               <PropertyRow key={key} name={key}>
-                <PropertyValue name={key} node={pair.value} people={people} onChange={(v) => set(key, v)} />
+                <PropertyValue name={key} node={pair.value} onChange={(v) => set(key, v)} />
               </PropertyRow>
             )
           })}
@@ -76,8 +70,8 @@ export function Properties({
                 compact
                 mono
                 autoFocus
-                placeholder="key"
-                aria-label="New property name"
+                placeholder={t('files.properties.key')}
+                aria-label={t('files.properties.newPropertyName')}
                 value={newKey}
                 onChange={(e) => setNewKey(e.target.value.replaceAll(/[^\w-]/g, ''))}
                 onKeyDown={(e) => {
@@ -95,7 +89,7 @@ export function Properties({
                 }}
               />
               <span className="mono-s muted" style={{ alignSelf: 'center' }}>
-                Enter to add
+                {t('files.properties.enterToAdd')}
               </span>
             </>
           )}

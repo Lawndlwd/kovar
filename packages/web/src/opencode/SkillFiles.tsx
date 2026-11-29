@@ -7,6 +7,7 @@ import { TextButton } from '../components/TextButton'
 import { TextInput } from '../components/TextInput'
 import { errorMessage } from '../helpers/format'
 import { libraryUrl } from '../helpers/urls'
+import { t } from '../i18n/t'
 import { IconFile, IconPlus } from '../icons'
 
 export function SkillFiles({
@@ -45,8 +46,8 @@ export function SkillFiles({
   }
 
   return (
-    <nav className="oc-files col" aria-label="Skill files">
-      <span className="mh mono-s muted">Files</span>
+    <nav className="oc-files col" aria-label={t('opencode.skillFiles.skillFiles')}>
+      <span className="mh mono-s muted">{t('common.files')}</span>
       {all.map((f) => (
         <Link key={f} to={libraryUrl(ws, f)} className={`oc-file${f === current ? ' on' : ''}`}>
           <IconFile size={13} />
@@ -54,13 +55,13 @@ export function SkillFiles({
         </Link>
       ))}
       {adding ? (
-        <div className="col g4" style={{ padding: '4px 0' }}>
+        <div className="col g4" style={{ padding: 'var(--sp-1) 0' }}>
           <TextInput
             compact
             mono
             autoFocus
-            placeholder="reference.md"
-            aria-label="New file name"
+            placeholder={t('opencode.skillFiles.referenceMd')}
+            aria-label={t('opencode.skillFiles.newFileName')}
             value={name}
             onChange={(e) => {
               setErr('')
@@ -76,7 +77,8 @@ export function SkillFiles({
         </div>
       ) : (
         <TextButton className="oc-add" onClick={() => setAdding(true)}>
-          <IconPlus size={12} /> Add file
+          <IconPlus size={12} />
+          {t('opencode.skillFiles.addFile')}
         </TextButton>
       )}
     </nav>

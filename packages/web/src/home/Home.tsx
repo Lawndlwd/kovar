@@ -2,23 +2,23 @@ import { useQuery } from '@tanstack/react-query'
 import { Navigate } from 'react-router'
 
 import { api } from '../api'
+import { Trans } from '../components/Trans'
+import { Wordmark } from '../components/Wordmark'
+import { t } from '../i18n/t'
 import { readPref } from '../shell/prefs'
 import { NewWorkspaceForm } from './NewWorkspaceForm'
 
 export function Home() {
   const { data, isLoading, error } = useQuery({ queryKey: ['workspaces'], queryFn: api.workspaces })
   if (data?.length) {
-    const last = readPref('zync:lastWorkspace', '')
+    const last = readPref('kovar:lastWorkspace', '')
     const target = data.find((w) => w.name === last) ?? data[0]
-    if (target) return <Navigate to={`/w/${encodeURIComponent(target.name)}/overview`} replace />
+    if (target) return <Navigate to={`/w/${encodeURIComponent(target.name)}/studio`} replace />
   }
   return (
     <div className="z app-root welcome">
       <div className="welcome-in col g24">
-        <div className="wordmark">
-          <i />
-          ZYNC
-        </div>
+        <Wordmark />
         {isLoading ? (
           <div className="skel" style={{ height: 56, width: 320 }} />
         ) : error ? (
@@ -26,9 +26,9 @@ export function Home() {
         ) : (
           <>
             <div className="col g12">
-              <h1 className="display">Start a workspace</h1>
+              <h1 className="display">{t('home.home.startAWorkspace')}</h1>
               <p className="lede">
-                A workspace is a <b>folder</b> of plain files. Boards, jobs and the AI all work inside it.
+                <Trans k="home.home.lede" tags={{ b: (c) => <b>{c}</b> }} />
               </p>
             </div>
             <section className="card plain">

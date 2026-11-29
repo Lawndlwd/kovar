@@ -1,9 +1,12 @@
 import { useParams } from 'react-router'
 
+import { Page } from '../components/Page'
+import { PageBody } from '../components/PageBody'
+import { t } from '../i18n/t'
 import { OpencodeConfig } from '../settings/OpencodeConfig'
-import { Crumbs } from './Crumbs'
 import { Library } from './Library'
 import { LibraryFile } from './LibraryFile'
+import { OpencodeBar } from './OpencodeBar'
 import { RestartBanner } from './RestartBanner'
 
 // The AI's setup in one place: opencode.json plus the agents, commands and skills that live next to
@@ -16,11 +19,12 @@ export function OpencodeView() {
   if (!path) return <Library ws={ws} />
   if (path === 'opencode.json')
     return (
-      <div className="page col g24">
-        <Crumbs ws={ws} parts={['opencode.json']} />
-        <RestartBanner />
-        <OpencodeConfig />
-      </div>
+      <Page bar={<OpencodeBar ws={ws} parts={['opencode.json']} title={t('common.opencodeJson')} />}>
+        <PageBody className="page col g24">
+          <RestartBanner />
+          <OpencodeConfig />
+        </PageBody>
+      </Page>
     )
   return <LibraryFile key={path} ws={ws} path={path} />
 }

@@ -9,7 +9,8 @@ import { TextInput } from '../components/TextInput'
 import { errorMessage } from '../helpers/format'
 import { libraryUrl } from '../helpers/urls'
 import { usePendingRestart } from '../hooks/usePendingRestart'
-import { IconFile, IconFolder, IconSpark } from '../icons'
+import { t } from '../i18n/t'
+import { IconFile, IconFolder, IconPlus, IconSpark } from '../icons'
 import type { LibraryItem } from '../types/opencode'
 import { type KINDS } from './kinds'
 
@@ -43,7 +44,7 @@ export function KindSection({
       markPending()
       setAdding(false)
       setName('')
-      toast(`Created ${spec.one} “${n}”`)
+      toast(t('opencode.kindSection.createdOneN', { one: spec.one, n }))
       void navigate(libraryUrl(ws, path))
     } catch (caught) {
       setErr(errorMessage(caught))
@@ -56,10 +57,10 @@ export function KindSection({
         <span className="t">{spec.title}</span>
         <span className="m">{items.length + inline.length}</span>
       </div>
-      <p className="small muted" style={{ margin: '0 0 8px' }}>
+      <p className="small muted" style={{ margin: '0 0 var(--sp-2)' }}>
         {spec.help}{' '}
         <a className="link" href={spec.docs} target="_blank" rel="noreferrer">
-          [Docs ↗]
+          {t('opencode.kindSection.docs')}
         </a>
       </p>
       <div className="col">
@@ -76,9 +77,13 @@ export function KindSection({
             <span className="grow col" style={{ minWidth: 0 }}>
               <span className="oc-name">
                 {spec.kind === 'command' ? `/${i.name}` : i.name}
-                {i.builtin && <span className="label alt">zync</span>}
-                {i.modified && <span className="label">edited</span>}
-                {i.files?.length ? <span className="mono-s muted">+{i.files.length} files</span> : null}
+                {i.builtin && <span className="label alt">{t('opencode.kindSection.kovar')}</span>}
+                {i.modified && <span className="label">{t('opencode.kindSection.edited')}</span>}
+                {i.files?.length ? (
+                  <span className="mono-s muted">
+                    {t('opencode.kindSection.filescountFiles', { count: i.files.length })}
+                  </span>
+                ) : null}
               </span>
               <span className={`small trunc ${i.error ? 'danger-t' : 'muted'}`}>{i.error ?? i.description ?? '—'}</span>
             </span>
@@ -91,14 +96,16 @@ export function KindSection({
             <span className="grow col" style={{ minWidth: 0 }}>
               <span className="oc-name">
                 {spec.kind === 'command' ? `/${i.name}` : i.name}
-                <span className="label alt">in opencode.json</span>
+                <span className="label alt">{t('opencode.kindSection.inOpencodeJson')}</span>
               </span>
               <span className="small muted trunc">{i.description ?? '—'}</span>
             </span>
           </Link>
         ))}
         {!loading && !items.length && !inline.length && !adding && (
-          <span className="small muted oc-empty">No {spec.title.toLowerCase()} yet.</span>
+          <span className="small muted oc-empty">
+            {t('opencode.kindSection.noLowercaseYet', { kind: spec.title.toLowerCase() })}
+          </span>
         )}
         {adding ? (
           <div className="col g6 oc-new">
@@ -108,12 +115,12 @@ export function KindSection({
               autoFocus
               placeholder={
                 spec.kind === 'command'
-                  ? 'e.g. release-notes'
+                  ? t('opencode.kindSection.eGReleaseNotes')
                   : spec.kind === 'agent'
-                    ? 'e.g. reviewer'
-                    : 'e.g. write-changelog'
+                    ? t('opencode.kindSection.eGReviewer')
+                    : t('opencode.kindSection.eGWriteChangelog')
               }
-              aria-label={`New ${spec.one} name`}
+              aria-label={t('opencode.kindSection.newOneName', { one: spec.one })}
               value={name}
               onChange={(e) => {
                 setErr('')
@@ -126,12 +133,13 @@ export function KindSection({
               onBlur={() => !name && setAdding(false)}
             />
             <span className={`help${err ? ' err' : ''}`}>
-              {err || 'Lowercase letters, digits and dashes · Enter to create'}
+              {err || t('opencode.kindSection.lowercaseLettersDigitsAnd')}
             </span>
           </div>
         ) : (
           <TextButton className="oc-add" onClick={() => setAdding(true)}>
-            [+] New {spec.one}
+            <IconPlus size={12} />
+            {t('opencode.kindSection.newOne', { one: spec.one })}
           </TextButton>
         )}
       </div>

@@ -1,23 +1,20 @@
 import { isMap, isScalar, isSeq } from 'yaml'
 
 import { DatePicker } from '../components/DatePicker'
-import { PersonSelect } from '../components/PersonSelect'
 import { TagInput } from '../components/TagInput'
 import { TextInput } from '../components/TextInput'
 import { Toggle } from '../components/Toggle'
-import type { Person } from '../types/people'
+import { t } from '../i18n/t'
 import { DATE, DATE_KEYS, FUTURE_KEYS, LIST_KEYS, textOf } from './helpers'
 import { PropertyList } from './PropertyList'
 
 export function PropertyValue({
   name,
   node,
-  people,
   onChange,
 }: {
   name: string
   node: unknown
-  people: Person[]
   onChange: (v: unknown) => void
 }) {
   // A list of objects (a brief's to-dos…): readable, not tags, which would flatten it to text.
@@ -32,9 +29,8 @@ export function PropertyValue({
         ariaLabel={name}
         variant={name === 'context' ? 'tag' : 'label'}
         values={values}
-        suggestions={name === 'people' ? people.map((p) => p.id) : undefined}
         onChange={onChange}
-        addLabel={name === 'context' ? '+ file or folder' : '+ add'}
+        addLabel={name === 'context' ? t('files.propertyValue.fileOrFolder') : t('files.propertyValue.add')}
       />
     )
   }
@@ -53,7 +49,6 @@ export function PropertyValue({
   const value = isScalar(node) ? node.value : node
   if (typeof value === 'boolean') return <Toggle label={name} checked={value} onChange={onChange} />
   const text = textOf(value)
-  if (name === 'assignee') return <PersonSelect compact value={text || undefined} people={people} onChange={onChange} />
   if (DATE_KEYS.has(name) || DATE.test(text))
     return (
       <DatePicker

@@ -3,47 +3,47 @@ import { useState } from 'react'
 import { Select } from '../components/Select'
 import { SessionLink } from '../components/SessionLink'
 import { StatusBadge } from '../components/StatusBadge'
-import { runningCards } from '../helpers/boards'
 import { addDays, dayLabel, hhmm, relativeDayTime, startOfDay } from '../helpers/dates'
 import { formatDuration } from '../helpers/format'
+import { t } from '../i18n/t'
 import type { JobRow } from '../types/jobs'
-import type { BoardCard, RunEvent } from '../types/workspace'
+import type { RunEvent } from '../types/workspace'
 
-export function RunHistory({ runs, jobs, cards }: { runs: RunEvent[]; jobs: JobRow[]; cards: BoardCard[] }) {
+export function RunHistory({ runs, jobs }: { runs: RunEvent[]; jobs: JobRow[] }) {
   const [job, setJob] = useState('__all')
   const [range, setRange] = useState('7')
   const now = new Date()
   const from = range === 'all' ? new Date(0) : startOfDay(addDays(now, -Number(range) + 1))
-  const running = runningCards(cards)
+  const running = jobs.filter((j) => j.running)
   const shown = runs.filter((r) => r.time >= from && (job === '__all' || r.job === job)).slice(0, 100)
   const titleOf = (name: string) => runs.find((r) => r.job === name)?.title ?? name
 
   return (
     <section className="card plain">
       <div className="card-h">
-        <span className="t">Run history</span>
+        <span className="t">{t('jobs.runHistory.runHistory')}</span>
         <span className="row g8">
           <Select
             compact
-            ariaLabel="Job"
+            ariaLabel={t('jobs.runHistory.job')}
             className="select-inline"
             value={job}
             options={[
-              { value: '__all', label: 'All jobs', text: 'all' },
+              { value: '__all', label: t('jobs.runHistory.allJobs'), text: t('jobs.runHistory.all') },
               ...jobs.map((j) => ({ value: j.name, label: titleOf(j.name), text: `${j.name} ${titleOf(j.name)}` })),
             ]}
             onChange={setJob}
           />
           <Select
             compact
-            ariaLabel="Range"
+            ariaLabel={t('jobs.runHistory.range')}
             className="select-inline"
             value={range}
             options={[
-              { value: '1', label: 'Today' },
-              { value: '7', label: 'Last 7 days' },
-              { value: '30', label: 'Last 30 days' },
-              { value: 'all', label: 'All time' },
+              { value: '1', label: t('common.today') },
+              { value: '7', label: t('jobs.runHistory.last7Days') },
+              { value: '30', label: t('jobs.runHistory.last30Days') },
+              { value: 'all', label: t('jobs.runHistory.allTime') },
             ]}
             onChange={setRange}
           />
@@ -53,32 +53,32 @@ export function RunHistory({ runs, jobs, cards }: { runs: RunEvent[]; jobs: JobR
         <table className="tbl">
           <thead>
             <tr>
-              <th style={{ width: 150 }}>Time</th>
-              <th>Job / card</th>
-              <th style={{ width: 120 }}>Status</th>
-              <th style={{ width: 100 }}>Trigger</th>
-              <th style={{ width: 90 }}>Duration</th>
-              <th>Summary</th>
-              <th style={{ width: 150 }} aria-label="Actions" />
+              <th style={{ width: 150 }}>{t('jobs.runHistory.time')}</th>
+              <th>{t('jobs.runHistory.job')}</th>
+              <th style={{ width: 120 }}>{t('jobs.runHistory.status')}</th>
+              <th style={{ width: 100 }}>{t('jobs.runHistory.trigger')}</th>
+              <th style={{ width: 90 }}>{t('jobs.runHistory.duration')}</th>
+              <th>{t('jobs.runHistory.summary')}</th>
+              <th style={{ width: 150 }} aria-label={t('jobs.runHistory.actions')} />
             </tr>
           </thead>
           <tbody>
             {job === '__all' &&
-              running.map((c) => (
-                <tr key={`run:${c.ref}`}>
-                  <td className="mono-s">{c.card.runAt ? relativeDayTime(new Date(c.card.runAt)) : 'Now'}</td>
-                  <td>
-                    {c.card.title} <span className="mono-s muted">card</span>
+              running.map((j) => (
+                <tr key={`run:${j.name}`}>
+                  <td className="mono-s">
+                    {j.running ? relativeDayTime(new Date(j.running.started)) : t('jobs.runHistory.now')}
                   </td>
+                  <td>{j.name}</td>
                   <td>
                     <StatusBadge state="running" />
                   </td>
-                  <td className="mono-s muted">—</td>
+                  <td className="mono-s muted">{j.running?.trigger ?? '—'}</td>
                   <td className="mono-s">…</td>
-                  <td className="small muted">Working…</td>
+                  <td className="small muted">{t('jobs.runHistory.working')}</td>
                   <td>
-                    {c.card.ai?.sessionId && (
-                      <SessionLink sessionId={c.card.ai.sessionId}>[Open session ↗]</SessionLink>
+                    {j.running?.sessionId && (
+                      <SessionLink sessionId={j.running.sessionId}>{t('jobs.runHistory.openSession')}</SessionLink>
                     )}
                   </td>
                 </tr>
@@ -90,9 +90,7 @@ export function RunHistory({ runs, jobs, cards }: { runs: RunEvent[]; jobs: JobR
                   <td className="mono-s">
                     {dayLabel(r.time).slice(0, 6)} · {hhmm(r.time)}
                   </td>
-                  <td>
-                    {r.title} {r.kind === 'card' && <span className="mono-s muted">card</span>}
-                  </td>
+                  <td>{r.title}</td>
                   <td>
                     <StatusBadge state={r.run.status} />
                   </td>
@@ -101,14 +99,18 @@ export function RunHistory({ runs, jobs, cards }: { runs: RunEvent[]; jobs: JobR
                   <td className="small" style={{ color: bad ? 'var(--on-danger-soft)' : 'var(--ink-2)' }}>
                     <span className="clamp2">{r.run.summary}</span>
                   </td>
-                  <td>{r.run.sessionId && <SessionLink sessionId={r.run.sessionId}>[Open session ↗]</SessionLink>}</td>
+                  <td>
+                    {r.run.sessionId && (
+                      <SessionLink sessionId={r.run.sessionId}>{t('jobs.runHistory.openSession')}</SessionLink>
+                    )}
+                  </td>
                 </tr>
               )
             })}
             {!shown.length && !running.length && (
               <tr>
                 <td colSpan={7} className="small muted">
-                  No runs in this range.
+                  {t('jobs.runHistory.noRunsInThis')}
                 </td>
               </tr>
             )}

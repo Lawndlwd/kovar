@@ -1,36 +1,34 @@
-import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { useParams, useSearchParams } from 'react-router'
 
 import { api } from '../api'
 import { Button } from '../components/Button'
-import { Card } from '../components/Card'
 import { useConfirm, useToast } from '../components/Dialog'
+import { Page } from '../components/Page'
+import { PageBar } from '../components/PageBar'
+import { PageBody } from '../components/PageBody'
 import { Segmented } from '../components/Segmented'
 import { TextInput } from '../components/TextInput'
+import { Trans } from '../components/Trans'
 import { errorMessage } from '../helpers/format'
-import { wsUrl } from '../helpers/urls'
-import { usePeople } from '../hooks/usePeople'
+import { t, language } from '../i18n/t'
 import { IconPlus, IconSearch } from '../icons'
 import { type Memory, type MemoryFilter, type MemoryPatch, type MemoryScope, MEMORY_TYPES } from '../types/memory'
 import { scopeName, TYPE_INFO } from './helpers'
 import { MemoryList } from './MemoryList'
 import { MemoryPanel } from './MemoryPanel'
-import { PersonNoteRow } from './PersonNoteRow'
-import { PersonPanel } from './PersonPanel'
 import { PromptPreview } from './PromptPreview'
 
 /**
- * What the AI remembers: people notes (who you are, who others are), and memories — rules,
- * preferences, habits and facts — global or for this workspace. All plain markdown files the AI
- * reads through zync's opencode plugin and writes as it learns; edit them here like any page.
+ * What the AI remembers: rules, preferences, habits and facts, global or for this workspace. All plain markdown files the AI
+ * reads through kovar's opencode plugin and writes as it learns; edit them here like any page.
  */
 export function MemoryView() {
   const { ws = '' } = useParams()
   const qc = useQueryClient()
   const confirm = useConfirm()
   const toast = useToast()
-  const people = usePeople()
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<MemoryFilter>('all')
@@ -43,13 +41,6 @@ export function MemoryView() {
     refetchInterval: 5000,
   })
   const local = useQuery({ queryKey: ['memory', 'workspace', ws], queryFn: () => api.memories('workspace', ws) })
-  const notes = useQueries({
-    queries: people.map((p) => ({
-      queryKey: ['person-notes', p.id],
-      queryFn: () => api.personNotes(p.id),
-      refetchInterval: 5000,
-    })),
-  })
 
   const mParts = (params.get('m') ?? '').split(/:(.*)/s)
   const openScopeRaw = mParts[0] ?? ''
@@ -59,11 +50,10 @@ export function MemoryView() {
   const open = openFile ? all.find((m) => m.scope === openScope && m.file === openFile) : undefined
   const newParam = params.get('new')
   const newScope: MemoryScope | null = newParam === 'global' || newParam === 'workspace' ? newParam : null
-  const person = people.find((p) => p.id === params.get('person'))
 
-  const show = (next: { m?: string; new?: MemoryScope; person?: string }) =>
+  const show = (next: { m?: string; new?: MemoryScope }) =>
     setParams((p) => {
-      for (const k of ['m', 'new', 'person']) p.delete(k)
+      for (const k of ['m', 'new']) p.delete(k)
       for (const [k, v] of Object.entries(next)) if (v) p.set(k, v)
       return p
     })
@@ -92,20 +82,22 @@ export function MemoryView() {
 
   const remove = async (m: Memory) => {
     const ok = await confirm({
-      title: 'Delete this memory?',
+      title: t('memory.memoryView.deleteThisMemory'),
       body: (
-        <>
-          The AI stops knowing <b>{m.title}</b>. Its file <span className="mono-s">{m.file}</span> is deleted.
-        </>
+        <Trans
+          k="memory.memoryView.deleteBody"
+          params={{ title: m.title, file: m.file }}
+          tags={{ b: (c) => <b>{c}</b>, file: (c) => <span className="mono-s">{c}</span> }}
+        />
       ),
-      confirmLabel: 'Delete memory',
+      confirmLabel: t('memory.memoryView.deleteMemory'),
       destructive: true,
     })
     if (!ok) return
     await run(async () => {
       if (open?.file === m.file && open.scope === m.scope) close()
       await api.deleteMemory(m.scope, ws, m.file)
-      toast(`Deleted “${m.title}”`, 'quiet')
+      toast(t('memory.memoryView.deletedTitle', { title: m.title }), 'quiet')
     })
   }
 
@@ -117,135 +109,112 @@ export function MemoryView() {
   const shownLocal = (local.data ?? []).filter(matches)
   const shownGlobal = (global.data ?? []).filter(matches)
   const loading = global.isLoading || local.isLoading
-  const panelOpen = !!open || !!newScope || !!person
+  const panelOpen = !!open || !!newScope
 
   return (
-    <div className={`board-view${panelOpen ? ' with-panel' : ''}`}>
-      <div className="board-scroll">
-        <div className="page col g24" style={{ maxWidth: 920 }}>
-          <div className="col g16">
-            <span className="mono muted">{ws} / memory</span>
-            <h1 className="display">Memory</h1>
-            <p className="lede">
-              What the AI knows about <b>you</b>, the <b>people</b> you work with, and <b>how you work</b>. It reads
-              this in every chat and job, and saves what it learns — tell it “remember…”, or write it yourself.
-            </p>
-          </div>
-
-          <Card
-            title="People"
-            meta={
-              <Link to={wsUrl(ws, 'people')} className="m link muted">
-                Manage people →
-              </Link>
-            }
-          >
-            <div className="col">
-              {people.map((p, i) => (
-                <PersonNoteRow
-                  key={p.id}
-                  person={p}
-                  people={people}
-                  notes={notes[i]?.data?.notes}
-                  active={person?.id === p.id}
-                  onOpen={() => show({ person: p.id })}
-                />
-              ))}
-            </div>
-          </Card>
-
-          <div className="row g12 wrap">
-            <TextInput
-              className="grow"
-              style={{ minWidth: 220 }}
-              icon={<IconSearch size={14} />}
-              placeholder="Search memories…"
-              aria-label="Search memories"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
+    <Page
+      bar={
+        <PageBar
+          path={[ws.toLocaleUpperCase(language), t('memory.memoryView.memory')]}
+          title={t('common.memory')}
+          sub={<Trans k="memory.memoryView.lede" tags={{ b: (c) => <b>{c}</b> }} />}
+          main={
+            <Segmented<MemoryFilter>
+              label={t('memory.memoryView.type')}
+              value={filter}
+              onChange={setFilter}
+              options={[
+                { value: 'all', label: t('memory.memoryView.all') },
+                ...MEMORY_TYPES.map((type) => ({
+                  value: type,
+                  label: t('memory.memoryView.labelS', { label: TYPE_INFO[type].label }),
+                })),
+              ]}
             />
-            <Button variant="primary" data-tour="new-memory" onClick={() => show({ new: 'global' })}>
-              <IconPlus size={13} /> New memory
-            </Button>
-          </div>
-          <Segmented<MemoryFilter>
-            label="Type"
-            value={filter}
-            onChange={setFilter}
-            options={[
-              { value: 'all', label: 'All' },
-              ...MEMORY_TYPES.map((t) => ({ value: t, label: `${TYPE_INFO[t].label}s` })),
-            ]}
+          }
+        >
+          <TextInput
+            className="mem-search"
+            icon={<IconSearch size={14} />}
+            placeholder={t('memory.memoryView.searchMemories')}
+            aria-label={t('memory.memoryView.searchMemories2')}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
           />
+          <Button variant="primary" data-tour="new-memory" onClick={() => show({ new: 'global' })}>
+            <IconPlus size={13} />
+            {t('memory.memoryView.newMemory')}
+          </Button>
+        </PageBar>
+      }
+      panel={
+        open ? (
+          <MemoryPanel
+            key={`${open.scope}:${open.file}`}
+            ws={ws}
+            memory={open}
+            onPatch={(p) => patch(open, p)}
+            onCreate={async () => {}}
+            onClose={close}
+            error={err}
+            onDelete={() => void remove(open)}
+          />
+        ) : newScope ? (
+          <MemoryPanel
+            key={`new:${newScope}`}
+            ws={ws}
+            draft={{ scope: newScope, title: '', type: 'preference', description: '', pinned: false, body: '' }}
+            onPatch={async () => {}}
+            onDelete={() => {}}
+            onClose={close}
+            error={err}
+            onCreate={async (d) => {
+              const m = await run(() =>
+                api.createMemory(d.scope, ws, {
+                  title: d.title,
+                  type: d.type,
+                  description: d.description.trim() || undefined,
+                  pinned: d.pinned,
+                  body: d.body,
+                }),
+              )
+              if (m) show({ m: `${m.scope}:${m.file}` })
+            }}
+          />
+        ) : undefined
+      }
+    >
+      <PageBody className="page col g24">
+        {loading ? (
+          <div className="skel" style={{ height: 180 }} />
+        ) : (
+          <>
+            <MemoryList
+              title={scopeName('workspace', ws)}
+              meta={t('memory.memoryView.wsKovarMemory', { ws })}
+              items={shownLocal}
+              total={local.data?.length ?? 0}
+              openFile={openScope === 'workspace' ? openFile : undefined}
+              onOpen={(m) => show({ m: `workspace:${m.file}` })}
+              onDelete={(m) => void remove(m)}
+              onNew={() => show({ new: 'workspace' })}
+            />
+            <MemoryList
+              title={scopeName('global', ws)}
+              meta={t('memory.memoryView.kovarMemory')}
+              items={shownGlobal}
+              total={global.data?.length ?? 0}
+              openFile={openScope === 'global' ? openFile : undefined}
+              onOpen={(m) => show({ m: `global:${m.file}` })}
+              onDelete={(m) => void remove(m)}
+              onNew={() => show({ new: 'global' })}
+            />
+          </>
+        )}
 
-          {loading ? (
-            <div className="skel" style={{ height: 180 }} />
-          ) : (
-            <>
-              <MemoryList
-                title={scopeName('workspace', ws)}
-                meta={`${ws}/.zync/memory`}
-                items={shownLocal}
-                total={local.data?.length ?? 0}
-                openFile={openScope === 'workspace' ? openFile : undefined}
-                onOpen={(m) => show({ m: `workspace:${m.file}` })}
-                onDelete={(m) => void remove(m)}
-                onNew={() => show({ new: 'workspace' })}
-              />
-              <MemoryList
-                title={scopeName('global', ws)}
-                meta=".zync/memory"
-                items={shownGlobal}
-                total={global.data?.length ?? 0}
-                openFile={openScope === 'global' ? openFile : undefined}
-                onOpen={(m) => show({ m: `global:${m.file}` })}
-                onDelete={(m) => void remove(m)}
-                onNew={() => show({ new: 'global' })}
-              />
-            </>
-          )}
-
-          <PromptPreview ws={ws} />
-          {err && !panelOpen && <span className="help err">{err}</span>}
-        </div>
-      </div>
-
-      {person && <PersonPanel key={person.id} ws={ws} person={person} people={people} onClose={close} />}
-      {!person && open && (
-        <MemoryPanel
-          key={`${open.scope}:${open.file}`}
-          ws={ws}
-          memory={open}
-          onPatch={(p) => patch(open, p)}
-          onCreate={async () => {}}
-          onClose={close}
-          error={err}
-          onDelete={() => void remove(open)}
-        />
-      )}
-      {!person && !open && newScope && (
-        <MemoryPanel
-          key={`new:${newScope}`}
-          ws={ws}
-          draft={{ scope: newScope, title: '', type: 'preference', description: '', pinned: false, body: '' }}
-          onPatch={async () => {}}
-          onDelete={() => {}}
-          onClose={close}
-          error={err}
-          onCreate={async (d) => {
-            const m = await run(() =>
-              api.createMemory(d.scope, ws, {
-                title: d.title,
-                type: d.type,
-                description: d.description.trim() || undefined,
-                pinned: d.pinned,
-                body: d.body,
-              }),
-            )
-            if (m) show({ m: `${m.scope}:${m.file}` })
-          }}
-        />
-      )}
-    </div>
+        <PromptPreview ws={ws} />
+        {err && !panelOpen && <span className="help err">{err}</span>}
+      </PageBody>
+    </Page>
   )
 }

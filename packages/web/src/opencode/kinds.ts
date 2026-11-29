@@ -1,25 +1,26 @@
+import { t } from '../i18n/t'
 import type { LibraryKind } from '../types/opencode'
 
 export const KINDS: Array<{ kind: LibraryKind; title: string; one: string; help: string; docs: string }> = [
   {
     kind: 'agent',
-    title: 'Agents',
+    title: t('opencode.kinds.agents'),
     one: 'agent',
-    help: 'Specialised assistants. Frontmatter: description, mode (primary · subagent · all), model, tools, permission. The page is the system prompt.',
+    help: t('opencode.kinds.specialisedAssistantsFrontmatterDescript'),
     docs: 'https://opencode.ai/docs/agents/',
   },
   {
     kind: 'command',
-    title: 'Commands',
+    title: t('opencode.kinds.commands'),
     one: 'command',
-    help: 'Reusable prompts you run as /name in the chat. Frontmatter: description, agent, model. $ARGUMENTS is replaced by what you type after the command.',
+    help: t('opencode.kinds.reusablePromptsYouRun'),
     docs: 'https://opencode.ai/docs/commands/',
   },
   {
     kind: 'skill',
-    title: 'Skills',
+    title: t('opencode.kinds.skills'),
     one: 'skill',
-    help: 'Know-how the AI loads when a task matches its description. A skill is a folder: SKILL.md (name, description) plus any files it refers to.',
+    help: t('opencode.kinds.knowHowTheAi'),
     docs: 'https://opencode.ai/docs/skills/',
   },
 ]
