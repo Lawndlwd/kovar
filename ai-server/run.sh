@@ -1,14 +1,14 @@
 #!/bin/sh
 # Run the opencode server and restart it on request (Settings → Restart AI server).
 #
-#   opencode/run.sh <config-file> [opencode server args…]
+#   ai-server/run.sh <config-file> [opencode server args…]
 #
 # It runs `opencode serve`: the same server and web UI as `opencode web`, without opening a browser
 # tab on every (re)start — the app embeds the chat. OPENCODE_OPEN_BROWSER=1 uses `opencode web` instead.
 #
 # opencode reads providers and models once per process, so a config change needs a real restart.
 # The app asks for one by writing a new value into <config dir>/.restart (a folder the app and
-# opencode share); this loop notices within a second, stops opencode, re-applies zync's pieces to the
+# opencode share); this loop notices within a second, stops opencode, re-applies kovar's pieces to the
 # config (configure.mjs) and starts it again. It also brings opencode back if it crashes.
 set -u
 
@@ -34,7 +34,7 @@ while :; do
     now="$(cat "$trigger" 2>/dev/null || true)"
     if [ "$now" != "$last" ]; then
       last="$now"
-      echo "[zync] restarting opencode (requested from Settings)"
+      echo "[kovar] restarting opencode (requested from Settings)"
       kill "$pid" 2>/dev/null
       wait "$pid" 2>/dev/null
       break

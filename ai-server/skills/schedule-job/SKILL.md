@@ -7,7 +7,7 @@ description: 'Schedule work for the AI to do later or on a recurring basis ("do 
 
 Jobs are stored as markdown files in `<workspace>/.opencode/jobs/<name>.md` and run by the scheduler
 service: at the scheduled time it opens a **new, unattended opencode session** in the workspace, sends
-the job instructions, and notifies the user when the run finishes. Use the `zync-jobs` MCP tools
+the job instructions, and notifies the user when the run finishes. Use the `kovar-jobs` MCP tools
 (`create_job`, `update_job`, `list_jobs`, `delete_job`, `run_job_now`, `list_runs`, `list_workspaces`).
 Do not write job files by hand.
 
@@ -54,6 +54,6 @@ Offer `run_job_now` if they want to test it immediately.
   in the session list.
 - Delete → confirm with the user first, then `delete_job`.
 
-Jobs named `card-…` belong to kanban cards. Manage them through the card (`kanban` skill), not
-with `update_job` or `delete_job`. For a one-off task the user tracks on a board, prefer an `ai`
-card over a job.
+Jobs that keep a studio running are a good fit: "every morning at 9, update the studio numbers"
+(`studio-numbers` skill), "every hour, answer my mentions in the studio" (`studio`
+skill).

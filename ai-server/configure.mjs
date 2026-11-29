@@ -1,19 +1,20 @@
 #!/usr/bin/env node
-// Merge zync's pieces into an opencode config file without clobbering user settings:
-//   - the zync-jobs MCP server (schedule jobs from chat)
-//   - our skills (schedule-job, kanban, calendar…), copied into <config dir>/skills/ so every skill,
+// Merge kovar's pieces into an opencode config file without clobbering user settings:
+//   - the kovar-jobs MCP server (schedule jobs from chat)
+//   - our skills (studio, studio-numbers, schedule-job…), copied into <config dir>/skills/ so every skill,
 //     agent and command lives in one folder the app can manage (the OpenCode page). A skill is copied
-//     once: after that the copy is yours to edit or delete (the page can reset it to zync's version).
-//   - a "job" agent used for unattended scheduled runs
-//   - the zync plugin (the folder packages/jobs/dist/opencode-plugin, loaded through its server.js): the
+//     once: after that the copy is yours to edit or delete (the page can reset it to kovar's version).
+//     A skill kovar no longer ships (RETIRED) is removed again, since its tools are gone.
+//   - a "job" agent used for unattended scheduled runs, and a "search" one for the voice's web lookups
+//   - the kovar plugin (the folder packages/jobs/dist/opencode-plugin, loaded through its server.js): the
 //     AI's memory, see packages/jobs/src/opencode-plugin/server.ts
 //   - opencode v1 → v2 fixes for custom providers, which v2 reads differently (see v2Compat)
 //
-// Usage: node opencode/configure.mjs <config-file>
-// Env:   ZYNC_MCP_PATH, ZYNC_PLUGIN_PATH, ZYNC_SKILLS_DIR, WORKSPACES_ROOT, TZ, NTFY_*, ZYNC_INTERNAL_TOKEN and
-//        ZYNC_API_INTERNAL_URL are forwarded to the MCP server.
+// Usage: node ai-server/configure.mjs <config-file>
+// Env:   KOVAR_MCP_PATH, KOVAR_PLUGIN_PATH, KOVAR_SKILLS_DIR, WORKSPACES_ROOT, TZ, NTFY_*, KOVAR_INTERNAL_TOKEN and
+//        KOVAR_API_INTERNAL_URL are forwarded to the MCP server.
 
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -24,10 +25,10 @@ if (!target) {
   process.exit(1)
 }
 
-const mcpPath = process.env.ZYNC_MCP_PATH || path.resolve(here, '../packages/jobs/dist/mcp.js')
+const mcpPath = process.env.KOVAR_MCP_PATH || path.resolve(here, '../packages/jobs/dist/mcp.js')
 // v2 loads local plugins from a folder, never a single file.
-const pluginPath = process.env.ZYNC_PLUGIN_PATH || path.join(path.dirname(mcpPath), 'opencode-plugin')
-const skillsDir = process.env.ZYNC_SKILLS_DIR || path.resolve(here, 'skills')
+const pluginPath = process.env.KOVAR_PLUGIN_PATH || path.join(path.dirname(mcpPath), 'opencode-plugin')
+const skillsDir = process.env.KOVAR_SKILLS_DIR || path.resolve(here, 'skills')
 
 let config = {}
 if (existsSync(target)) {
@@ -43,15 +44,15 @@ const env = { WORKSPACES_ROOT: process.env.WORKSPACES_ROOT || '/workspace' }
 if (process.env.TZ) env.TZ = process.env.TZ
 // Connected accounts are read through the api's internal port (see packages/jobs/src/connections).
 // The token stays an {env:…} reference, so it is never written into this file.
-if (process.env.ZYNC_INTERNAL_TOKEN) {
-  env.ZYNC_INTERNAL_TOKEN = '{env:ZYNC_INTERNAL_TOKEN}'
+if (process.env.KOVAR_INTERNAL_TOKEN) {
+  env.KOVAR_INTERNAL_TOKEN = '{env:KOVAR_INTERNAL_TOKEN}'
   // Docker sets http://api:3002; without it the MCP client uses the local api (127.0.0.1:3002).
-  if (process.env.ZYNC_API_INTERNAL_URL) env.ZYNC_API_INTERNAL_URL = process.env.ZYNC_API_INTERNAL_URL
+  if (process.env.KOVAR_API_INTERNAL_URL) env.KOVAR_API_INTERNAL_URL = process.env.KOVAR_API_INTERNAL_URL
 }
 
 config.$schema ??= 'https://opencode.ai/config.json'
 config.mcp ??= {}
-config.mcp['zync-jobs'] = {
+config.mcp['kovar-jobs'] = {
   type: 'local',
   command: ['node', mcpPath],
   environment: env,
@@ -95,11 +96,21 @@ if (config.skills?.paths) {
 }
 
 const ownSkills = path.join(path.dirname(target), 'skills')
-const seededFile = path.join(ownSkills, '.zync-seeded')
+const seededFile = path.join(ownSkills, '.kovar-seeded')
 let seeded = []
 try {
   seeded = JSON.parse(readFileSync(seededFile, 'utf8'))
 } catch {}
+// Skills kovar seeded once and no longer ships: their tools are gone, so the copy is removed. A
+// skill of the same name the user made themselves (never in .kovar-seeded) is left alone.
+const RETIRED = ['messaging', 'becoming', 'training', 'kanban', 'calendar', 'daily-brief', 'permissions']
+const removed = []
+for (const name of RETIRED) {
+  if (!seeded.includes(name)) continue
+  rmSync(path.join(ownSkills, name), { recursive: true, force: true })
+  seeded = seeded.filter((s) => s !== name)
+  removed.push(name)
+}
 const copied = []
 for (const d of existsSync(skillsDir) ? readdirSync(skillsDir, { withFileTypes: true }) : []) {
   if (!d.isDirectory() || seeded.includes(d.name)) continue
@@ -128,8 +139,24 @@ config.agent.job ??= {
   },
 }
 
+// Quick web lookups for the voice (packages/api/src/voice/web-search.ts): only the web tools, so its
+// prompt is small and it answers in seconds. Its model is chosen per lookup (KOVAR_SEARCH_MODEL).
+config.agent.search ??= {
+  description: "Quick web lookups for kovar's voice: searches, reads a page or two, answers in a few sentences.",
+  mode: 'primary',
+  hidden: true,
+  steps: 6,
+  prompt:
+    "You look things up on the web for kovar's voice assistant, which reads your answer aloud. Be quick: search, open a page only when the results don't already answer it, then answer. Plain short sentences, no markdown, lists or links. Never ask questions.",
+  permission: {
+    '*': 'deny',
+    websearch: 'allow',
+    webfetch: 'allow',
+  },
+}
+
 mkdirSync(path.dirname(target), { recursive: true })
 writeFileSync(target, `${JSON.stringify(config, null, 2)}\n`)
 console.log(
-  `[configure] wrote ${target} (mcp: ${mcpPath}, plugin: ${pluginPath}${copied.length ? `, added skills: ${copied.join(', ')}` : ''})`,
+  `[configure] wrote ${target} (mcp: ${mcpPath}, plugin: ${pluginPath}${copied.length ? `, added skills: ${copied.join(', ')}` : ''}${removed.length ? `, removed retired skills: ${removed.join(', ')}` : ''})`,
 )
