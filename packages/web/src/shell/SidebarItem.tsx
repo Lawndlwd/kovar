@@ -14,6 +14,7 @@ export function SidebarItem({
   pill,
   plain,
   end,
+  on,
   tour,
 }: {
   to: string
@@ -24,6 +25,8 @@ export function SidebarItem({
   pill?: boolean
   plain?: boolean
   end?: boolean
+  /** Whether it shows as the current page, when the address alone doesn't say (Settings beside its own shortcuts). */
+  on?: boolean
   /** The "Get started" guide's spotlight target. */
   tour?: string
 }) {
@@ -31,7 +34,7 @@ export function SidebarItem({
     <NavLink
       to={to}
       end={end ?? plain}
-      className={({ isActive }) => `${plain ? 'nav-view' : ''}${isActive && !plain ? ' on' : ''}`.trim()}
+      className={({ isActive }) => `${plain ? 'nav-view' : ''}${(on ?? isActive) && !plain ? ' on' : ''}`.trim()}
       aria-label={label}
       data-tour={tour}
     >

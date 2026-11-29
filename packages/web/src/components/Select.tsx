@@ -1,5 +1,6 @@
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useCallback, useRef, useState } from 'react'
 
+import { focusOnOpen } from '../helpers/touch'
 import { useScrollActiveIntoView } from '../hooks/useScrollActiveIntoView'
 import { t } from '../i18n/t'
 import { IconCheck, IconChevDown } from '../icons'
@@ -129,7 +130,7 @@ export function Select<T extends string>({
             <input
               className="input monoin"
               style={{ height: 30 }}
-              autoFocus
+              autoFocus={focusOnOpen}
               placeholder={t('components.select.find')}
               aria-label={t('components.select.filterOptions')}
               value={q}
@@ -156,8 +157,10 @@ export function Select<T extends string>({
                 onClick={() => pick(o)}
               >
                 {o.icon}
-                <span className="grow trunc">{o.label}</span>
-                {o.hint && <span className="mono-s muted">{o.hint}</span>}
+                <span className="grow mi-t">
+                  <span className="trunc">{o.label}</span>
+                  {o.hint && <span className="mi-hint">{o.hint}</span>}
+                </span>
                 {on && <IconCheck size={11} />}
               </button>
             )

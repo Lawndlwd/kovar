@@ -26,7 +26,10 @@ export function CalendarAgenda({
         const list = byDay.get(day) ?? []
         const free = day >= today ? Math.max(0, goal - list.length) : 0
         return (
-          <li key={day} className={`studio-box col g8${day === today ? ' today' : ''}`}>
+          <li
+            key={day}
+            className={`studio-box col g8${day === today ? ' today' : ''}${list.length === 0 ? ' empty' : ''}`}
+          >
             <span className="row between g8">
               <b className="mono-s">{dayLabel(d)}</b>
               {goal > 0 && (

@@ -8,6 +8,7 @@ import { TextInput } from '../components/TextInput'
 import { TitleInput } from '../components/TitleInput'
 import { Toggle } from '../components/Toggle'
 import { Trans } from '../components/Trans'
+import { focusOnOpen } from '../helpers/touch'
 import { usePanelEscape } from '../hooks/usePanelEscape'
 import { displayLocale, t } from '../i18n/t'
 import { IconChevDown, IconChevRight, IconCross, IconTrash } from '../icons'
@@ -102,7 +103,7 @@ export function MemoryPanel({
         <div className="doc card-doc in-panel col g20">
           <div className="col g6">
             <TitleInput
-              autoFocus={creating}
+              autoFocus={focusOnOpen && creating}
               key={`${memory?.file ?? 'new'}:${memory?.title ?? ''}`}
               className="doc-title"
               defaultValue={v.title}
@@ -238,7 +239,7 @@ export function MemoryPanel({
           </>
         ) : (
           <>
-            <span className="mono-s muted">
+            <span className="mono-s muted kbd-hint">
               <Trans k="memory.memoryPanel.keys" tags={{ kbd: (c) => <span className="kbd">{c}</span> }} />
             </span>
             <span className="row g8">

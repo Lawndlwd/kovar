@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router'
 
 import { FEATURES } from '../helpers/features'
 import { builtInViews, filterParams, readSavedViews } from '../helpers/pieceViews'
@@ -67,6 +68,12 @@ export function Sidebar({
     ? [...builtInViews(studio, pieces).filter((v) => v.id !== 'all'), ...readSavedViews(savedJson)]
     : []
   const configure = studio ? canDo(studio.me.role, 'configure') : false
+  const { pathname } = useLocation()
+  // Channels and Formats are shortcuts into Settings: there, they light up instead of it.
+  const settingsAt = wsUrl(ws, 'settings')
+  const settingsOn =
+    (pathname === settingsAt || pathname.startsWith(`${settingsAt}/`)) &&
+    !(studio && configure && [`${settingsAt}/channels`, `${settingsAt}/series`].includes(pathname))
   const n = studio?.channels.length ?? 0
 
   // The rail's names: a label beside the icon you point at or reach with Tab, drawn outside the
@@ -164,22 +171,22 @@ export function Sidebar({
           {studio && configure && (
             <>
               <SidebarItem
-                to={wsUrl(ws, 'studio/settings/channels')}
+                to={wsUrl(ws, 'settings/channels')}
                 icon={<IconChannels />}
                 label={t('shell.sidebar.channels')}
               />
               <SidebarItem
-                to={wsUrl(ws, 'studio/settings/series')}
+                to={wsUrl(ws, 'settings/series')}
                 icon={<IconFormats />}
                 label={t('shell.sidebar.formats')}
               />
             </>
           )}
           <SidebarItem
-            to={wsUrl(ws, studio && configure ? 'studio/settings' : 'settings')}
+            to={wsUrl(ws, 'settings')}
             icon={<IconSettings />}
             label={t('common.settings')}
-            end
+            on={settingsOn}
           />
         </nav>
       </div>

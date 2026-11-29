@@ -29,7 +29,7 @@ export function MemoryList({
     <Card title={`${title} · ${total}`} meta={meta}>
       <div className="col">
         {items.map((m) => (
-          <div key={m.file} className={`lr row-link mem-row${openFile === m.file ? ' hl' : ''}`}>
+          <div key={m.file} className={`lr row-link memory-row${openFile === m.file ? ' hl' : ''}`}>
             <button
               type="button"
               className="row g10 grow"

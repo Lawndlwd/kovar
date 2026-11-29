@@ -1,30 +1,43 @@
 import { Link } from 'react-router'
 
 import { PageColumn } from '../components/PageColumn'
+import type { SettingsGroup, SettingsSection } from '../helpers/settingsSections'
 import { wsUrl } from '../helpers/urls'
 import { t } from '../i18n/t'
+import { GROUP_TEXT, SECTION_TEXT } from './sectionText'
 
-/** The settings menu: a column beside the page, a row of tabs on a phone. */
+/** The settings menu, in groups: a column beside the page, a row of tabs on a phone. */
 export function SettingsNav({
   ws,
   current,
-  sections,
+  menu,
+  className = '',
 }: {
   ws: string
-  current: string
-  sections: Array<{ id: string; label: string }>
+  /** Undefined: none open (the phone's list). */
+  current: SettingsSection | undefined
+  menu: ReadonlyArray<{ group: SettingsGroup; sections: readonly SettingsSection[] }>
+  /** `settings-index`: the phone's list of sections, a page of its own. */
+  className?: string
 }) {
   return (
-    <PageColumn as="nav" label={t('common.settings')} className="settings-nav">
-      {sections.map((s) => (
-        <Link
-          key={s.id}
-          to={wsUrl(ws, `settings/${s.id}`)}
-          className={`settings-nav-item${s.id === current ? ' on' : ''}`}
-          aria-current={s.id === current ? 'page' : undefined}
-        >
-          {s.label}
-        </Link>
+    <PageColumn as="nav" label={t('common.settings')} className={`settings-nav ${className}`}>
+      {menu.map((g) => (
+        <div key={g.group} className="settings-nav-group" role="group" aria-label={GROUP_TEXT[g.group]}>
+          <span className="settings-nav-head" aria-hidden="true">
+            {GROUP_TEXT[g.group]}
+          </span>
+          {g.sections.map((id) => (
+            <Link
+              key={id}
+              to={wsUrl(ws, `settings/${id}`)}
+              className={`settings-nav-item${id === current ? ' on' : ''}`}
+              aria-current={id === current ? 'page' : undefined}
+            >
+              {SECTION_TEXT[id].label}
+            </Link>
+          ))}
+        </div>
       ))}
     </PageColumn>
   )

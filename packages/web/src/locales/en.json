@@ -730,39 +730,6 @@
     }
   },
   "settings": {
-    "chatAppearance": {
-      "aiChatAppearance": "AI chat appearance",
-      "thisBrowserOpencodeS": "This browser · opencode’s own settings",
-      "chatTheme": "Chat theme",
-      "default": "default",
-      "lightDark": "Light / dark",
-      "matchKovarSTheme": "Match Kovar's theme",
-      "matchKovarTheme": "Match Kovar ({theme})",
-      "chatLightOrDark": "Chat light or dark",
-      "system": "System",
-      "light": "Light",
-      "dark": "Dark",
-      "fontSize": "Font size",
-      "chatFontSize": "Chat font size",
-      "nPx": "{n} px",
-      "panels": "Panels",
-      "sounds": "Sounds",
-      "chatSounds": "Chat sounds",
-      "agentPermissionAndError": "Agent, permission and error sounds",
-      "more": "More",
-      "openTheChatOnce": "Open the chat once in this browser (⌘J) — then its font size, panels and sounds appear here.",
-      "changesReloadTheChat": "Changes reload the chat. What you change inside the chat itself is kept.",
-      "resetToKovarDefaults": "Reset to Kovar defaults",
-      "chatBackToKovar": "Chat back to Kovar defaults · Matrix, matching Kovar",
-      "panel": {
-        "fileTree": "File tree",
-        "navigation": "Navigation",
-        "search": "Search",
-        "status": "Status bar",
-        "terminal": "Terminal",
-        "reasoning": "Reasoning summaries"
-      }
-    },
     "inviteForm": {
       "inviteEmailedToValue1": "Invite emailed to {email}",
       "admin": "Admin",
@@ -894,15 +861,6 @@
       "signOut": "[Sign out]"
     },
     "settingsView": {
-      "general": "General",
-      "howKovarLooksIn": "How Kovar looks in this browser.",
-      "team": "Team",
-      "whoIsInThe": "Who is in the team, their role, and invites.",
-      "mail": "Mail",
-      "howKovarSendsEmail": "How kovar sends email, and the emails it sends.",
-      "security": "Security",
-      "yourPasskeysRecoveryCodes": "Your passkeys, recovery codes and signed-in devices.",
-      "howTheAiIs": "How the AI is set up: its server config, agents, commands and skills.",
       "settings": "SETTINGS",
       "aiServer": "AI server",
       "opencodeJsonAgentsCommands": "opencode.json · agents · commands · skills",
@@ -913,7 +871,8 @@
       "followTheSystemOr": "Follow the system, or pick one.",
       "system": "System",
       "light": "Light",
-      "dark": "Dark"
+      "dark": "Dark",
+      "invite": "INVITE"
     },
     "smtpForm": {
       "emailSettingsSaved": "Email settings saved",
@@ -960,6 +919,186 @@
       "language": "Language",
       "followTheBrowser": "Follow the browser, or pick one. The page reloads in the new language.",
       "browser": "Browser ({language})"
+    },
+    "sectionText": {
+      "general": "General",
+      "generalLede": "How Kovar looks in this browser.",
+      "security": "Security",
+      "securityLede": "Your passkeys, recovery codes and signed-in devices.",
+      "studio": "Studio",
+      "studioLede": "Its name, and where its things are kept.",
+      "channels": "Channels",
+      "channelsLede": "Where the studio posts: each channel’s platforms, language, daily goal and running number.",
+      "pipeline": "Pipeline",
+      "pipelineLede": "The stages every piece goes through. A review stage waits for a person: approve moves it on, send back returns it to the stage you pick, with your note.",
+      "series": "Series & formats",
+      "seriesLede": "A series is a kind of piece your studio makes again and again: its channel, its format and the pages a new one starts with.",
+      "agentsLede": "AI that works in the studio through kovar’s MCP, like a member with its own role. No agent can post: kovar has no posting tool.",
+      "storage": "Storage",
+      "storageLede": "Where the studio’s pages, files and posts live.",
+      "peopleLede": "Who is in the team, their role, and invites.",
+      "mail": "Mail",
+      "mailLede": "How kovar sends email, and the emails it sends.",
+      "aiLede": "How the AI is set up: its server config, agents, commands and skills.",
+      "groupStudio": "Studio",
+      "groupTeam": "Team",
+      "agents": "Agents & connections",
+      "people": "People",
+      "groupYou": "You",
+      "groupServer": "Server",
+      "contacts": "Contacts",
+      "contactsLede": "People outside the studio it emails: guests, sponsors, clients. Each can unsubscribe from its emails.",
+      "emails": "Emails",
+      "emailsLede": "Templates the studio writes once and sends to its contacts, and what it sent."
+    },
+    "settingsSectionBody": {
+      "studioMembersLede": "People sign in with a passkey. Each has one role, and can be limited to some channels.",
+      "onlyOwnersAddMembers": "Only the studio's owners add members and set roles.",
+      "roles": "Roles & permissions",
+      "rolesLede": "What each role may do. A member limited to some channels only ever sees and acts on those.",
+      "connections": "Connections",
+      "connectionsLede": "Where real numbers, files and agents come from. Every connection here is read-only toward the social platforms.",
+      "studioMembers": "Studio members"
+    },
+    "contactsSection": {
+      "search": "Search contacts",
+      "import": "Import",
+      "addContact": "Add contact",
+      "none": "No contacts yet. Add them one by one, or import a list.",
+      "person": "PERSON",
+      "company": "COMPANY",
+      "tags": "TAGS",
+      "unsubscribed": "Unsubscribed",
+      "count": {
+        "one": "{count} contact",
+        "other": "{count} contacts"
+      }
+    },
+    "contactPanel": {
+      "label": "Contact",
+      "newContact": "New contact",
+      "email": "Email",
+      "name": "Name",
+      "company": "Company",
+      "tags": "Tags",
+      "note": "Note",
+      "saved": "Contact saved",
+      "remove": "Remove",
+      "removeTitle": "Remove {who}?",
+      "removeBody": "They leave the contacts. Emails already sent stay in the history.",
+      "unsubscribedOn": "Unsubscribed {when}: the studio won’t email them again."
+    },
+    "contactImportPanel": {
+      "title": "Import contacts",
+      "paste": "Paste your list",
+      "help": "One person per line (Sam Lee <sam@example.com>), or a spreadsheet’s CSV with a header row: email, name, company, tags.",
+      "found": {
+        "zero": "No addresses found yet",
+        "one": "{count} address found",
+        "other": "{count} addresses found"
+      },
+      "importN": {
+        "one": "Import {count} contact",
+        "other": "Import {count} contacts"
+      },
+      "done": "Added {added}; {skipped} skipped (already contacts, or not addresses)."
+    },
+    "contactPlaceholders": {
+      "firstName": "their first name (or “there”)",
+      "name": "their full name (or “there”)",
+      "company": "their company",
+      "email": "their email address",
+      "org": "your organization or studio",
+      "sender": "who sends it",
+      "link": "the link you add when sending; alone on a line, a button"
+    },
+    "emailsSection": {
+      "notSetUp": "Email isn’t set up",
+      "setUpOwner": "Templates can be written now; sending needs the mail server in Settings › Mail.",
+      "setUpAskOwner": "Templates can be written now; sending needs the owner to set up email.",
+      "openMail": "Open Mail →",
+      "templates": "TEMPLATES",
+      "newTemplate": "New template",
+      "noTemplates": "No templates yet. Write one, or let the AI draft it.",
+      "edit": "[Edit]",
+      "send": "[Send]",
+      "sent": "SENT · {left} OF {limit} LEFT TODAY",
+      "sentPlain": "SENT",
+      "delete": "[Delete]"
+    },
+    "emailHistory": {
+      "queued": "Waiting",
+      "sent": "Sent",
+      "failed": "Failed",
+      "unsubscribed": "Unsubscribed",
+      "none": "Nothing sent yet."
+    },
+    "emailTemplatePanel": {
+      "label": "Email template",
+      "newTemplate": "New email template",
+      "writeWithAi": "Write with AI",
+      "aiHelp": "Say who it’s for and what it should say. The AI writes the subject and the words; you edit and save. It never sends anything.",
+      "briefExample": "Remind a guest about filming tomorrow at 10, ask them to bring two outfits",
+      "draft": "Draft it",
+      "improve": "Rewrite it",
+      "name": "Name",
+      "nameHelp": "Only the studio sees it.",
+      "subject": "Subject",
+      "body": "Words",
+      "bodyHelp": "A blank line starts a new paragraph. An unsubscribe link is added at the bottom.",
+      "placeholders": "PLACEHOLDERS",
+      "preview": "PREVIEW · A SAMPLE CONTACT",
+      "subjectColon": "Subject:",
+      "saved": "Template saved",
+      "send": "Send…",
+      "delete": "Delete",
+      "deleteTitle": "Delete “{name}”?",
+      "deleteBody": "The template goes. Emails already sent stay in the history.",
+      "draftStep1": "Reading what it’s for",
+      "draftStep2": "Finding the right tone",
+      "draftStep3": "Writing the subject",
+      "draftStep4": "Choosing the words",
+      "draftStep5": "Putting in the placeholders"
+    },
+    "emailSendPanel": {
+      "title": "Send “{name}”",
+      "link": "Link",
+      "linkHelp": "Optional: what {{link}} stands for in this email.",
+      "linkBad": "A link starts with https://",
+      "to": "TO",
+      "search": "Search",
+      "tag": "Tag",
+      "everyone": "Every tag",
+      "noContacts": "No contacts to email yet: add some in Settings › Contacts.",
+      "allShown": "Pick everyone shown",
+      "allShownN": {
+        "one": "Everyone shown ({count})",
+        "other": "Everyone shown ({count})"
+      },
+      "count": {
+        "zero": "No one picked · {left} more allowed today",
+        "one": "{count} picked · {left} more allowed today",
+        "other": "{count} picked · {left} more allowed today"
+      },
+      "sendN": {
+        "zero": "Send",
+        "one": "Send to {count} person",
+        "other": "Send to {count} people"
+      },
+      "confirmTitle": {
+        "one": "Send “{name}” to {count} person?",
+        "other": "Send “{name}” to {count} people?"
+      },
+      "confirmBody": "They are outside the studio. Each gets their own email, with a link to unsubscribe. This can’t be undone.",
+      "sending": {
+        "one": "Sending {count} email",
+        "other": "Sending {count} emails"
+      },
+      "picked": {
+        "zero": "No one picked",
+        "one": "{count} picked",
+        "other": "{count} picked"
+      }
     }
   },
   "shell": {
@@ -983,15 +1122,10 @@
       "fullScreenChatJ": "Full screen chat (⌘⇧J)",
       "popOutChat": "Pop out chat",
       "collapseChatJ": "Collapse chat (⌘J)",
-      "aiChatName": "AI chat – {name}",
-      "connected": "Connected",
-      "connecting": "Connecting…",
       "escToReturn": "Esc to return",
       "dragDividerDoubleClick": "Drag divider · double-click to reset 45%",
       "aiChatCollapsed": "AI chat (collapsed)",
-      "openAiChatJ": "Open AI chat (⌘J)",
-      "aiServerConnected": "AI server connected",
-      "aiServerConnecting": "AI server connecting"
+      "openAiChatJ": "Open AI chat (⌘J)"
     },
     "commandPalette": {
       "askAiQuery": "Ask AI \"{query}\"…",
@@ -1093,7 +1227,6 @@
       "studio": {
         "inbox": "Inbox",
         "dashboard": "Dashboard",
-        "settings": "Studio settings",
         "library": "Library",
         "calendar": "Post calendar",
         "sprints": "Sprints"
@@ -1531,7 +1664,11 @@
       "title": "Title",
       "previousPiece": "Previous piece",
       "nextPiece": "Next piece",
-      "aboutThisPiece": "About this piece"
+      "aboutThisPiece": "About this piece",
+      "parts": "Parts of the piece",
+      "partText": "Text",
+      "partDetails": "Details",
+      "partActivity": "Activity"
     },
     "pieceViewTabs": {
       "savedViews": "Saved views",
@@ -1553,7 +1690,9 @@
       "group": "GROUP · ",
       "stageChannel": "STAGE / CHANNEL",
       "stageAndChannel": "Stage and channel",
-      "stageOnly": "Stage only"
+      "stageOnly": "Stage only",
+      "display": "DISPLAY",
+      "filtered": "Filtered"
     },
     "piecesBoard": {
       "aReviewStepApprove": "A review step: approve or send back",
@@ -1853,35 +1992,6 @@
       "youReInKovar": "You’re in kovar, but not in this studio yet",
       "askAnOwnerOr": "Ask an owner or admin to add you in Studio settings › Members. Once they do, this page shows the studio."
     },
-    "studioSettings": {
-      "studio": "STUDIO",
-      "itsNameAndWhere": "Its name, and where its things are kept.",
-      "channels": "CHANNELS",
-      "channels2": "Channels",
-      "whereTheStudioPosts": "Where the studio posts: each channel’s platforms, language, daily goal and running number.",
-      "pipeline": "Pipeline",
-      "theStagesEveryPiece": "The stages every piece goes through. A review stage waits for a person: approve moves it on, send back returns it to the stage you pick, with your note.",
-      "seriesFormats": "SERIES & FORMATS",
-      "seriesFormats2": "Series & formats",
-      "aSeriesIsA": "A series is a kind of piece your studio makes again and again: its channel, its format and the pages a new one starts with.",
-      "members": "MEMBERS",
-      "members2": "Members",
-      "peopleSignInWith": "People sign in with a passkey. Each has one role, and can be limited to some channels.",
-      "roles": "ROLES",
-      "rolesPermissions": "Roles & permissions",
-      "whatEachRoleMay": "What each role may do. A member limited to some channels only ever sees and acts on those.",
-      "connections": "CONNECTIONS",
-      "connections2": "Connections",
-      "whereRealNumbersFiles": "Where real numbers, files and agents come from. Every connection here is read-only toward the social platforms.",
-      "storage": "STORAGE",
-      "storage2": "Storage",
-      "whereTheStudioS": "Where the studio’s pages, files and posts live.",
-      "settings": "SETTINGS",
-      "invite": " INVITE",
-      "onlyTheStudioS": "Only the studio's owners add members and set roles.",
-      "agents": "Agents",
-      "aiThatWorksIn": "AI that works in the studio through kovar’s MCP, like a member with its own role. No agent can post: kovar has no posting tool."
-    },
     "studioSetup": {
       "newStudio": "NEW STUDIO",
       "steps": "Steps",
@@ -2107,6 +2217,72 @@
     "voiceClosed": "The voice call closed (code {code})",
     "voiceKeptDropping": "The voice call kept dropping",
     "voiceNeedsKey": "The voice needs a Gemini key: add GEMINI_API_KEY to kovar’s .env and restart it.",
-    "aiHandleTaken": "@ai is kovar’s own AI: pick another"
+    "aiHandleTaken": "@ai is kovar’s own AI: pick another",
+    "unknownConversation": "Unknown conversation",
+    "notAvailableThroughKovar": "Not available through kovar",
+    "unknownContact": "Unknown contact",
+    "unknownTemplate": "Unknown template",
+    "theAiIsOff": "The AI is off",
+    "emailNotSetUpFillInMail": "Email isn’t set up: fill in Settings › Mail",
+    "tooManyEmailsToday": "That’s {count} emails; the studio can send {left} more today ({limit} a day)",
+    "aiDraftFailed": "The AI couldn’t write the draft: {detail}"
+  },
+  "chat": {
+    "chatAssistantMessage": {
+      "copy": "Copy the answer"
+    },
+    "chatComposer": {
+      "commands": "Commands",
+      "placeholder": "Ask the AI, or type / for a command",
+      "message": "Message to the AI",
+      "send": "Send",
+      "stop": "Stop"
+    },
+    "chatForm": {
+      "choose": "Choose…",
+      "send": "Send",
+      "skip": "Skip"
+    },
+    "chatHeader": {
+      "untitled": "New conversation",
+      "newChat": "New conversation",
+      "model": "Model",
+      "agent": "Agent",
+      "deleteConversation": "Delete this conversation",
+      "deleteTitle": "Delete “{title}”?",
+      "deleteBody": "The conversation and everything in it are deleted for good. Only you could see it.",
+      "delete": "Delete",
+      "deleted": "Conversation deleted"
+    },
+    "chatPermission": {
+      "title": "The AI asks for permission",
+      "wantsTo": "The AI wants to: {action}",
+      "allowOnce": "Allow once",
+      "alwaysAllow": "Always allow",
+      "deny": "Deny"
+    },
+    "chatThread": {
+      "empty": "Ask about this workspace, its pieces, files or jobs."
+    },
+    "chatTool": {
+      "running": "running",
+      "failed": "failed",
+      "done": "done",
+      "input": "INPUT",
+      "output": "OUTPUT"
+    },
+    "chatWorking": {
+      "step1": "Thinking",
+      "step2": "Looking at the studio",
+      "step3": "Working on the answer",
+      "using": "Using {tool}"
+    },
+    "chatSteps": {
+      "working": "Working",
+      "worked": {
+        "one": "Worked · {count} step",
+        "other": "Worked · {count} steps"
+      }
+    }
   }
 }

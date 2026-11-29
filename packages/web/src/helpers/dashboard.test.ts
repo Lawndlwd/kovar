@@ -61,8 +61,8 @@ describe('dashboard', () => {
     expect(viewsByDay(ps, 'en', days)).toEqual([0, 100, 300])
     expect(topPieces(ps, 1).map((p) => p.id)).toEqual(['b'])
     const series = [
-      { id: 'x', key: 'X', name: 'X', format: 'video', channelId: null, pages: [] },
-      { id: 'y', key: 'Y', name: 'Y', format: 'video', channelId: null, pages: [] },
+      { id: 'x', key: 'X', name: 'X', format: 'video', channelId: null, pages: [], fields: [] },
+      { id: 'y', key: 'Y', name: 'Y', format: 'video', channelId: null, pages: [], fields: [] },
     ]
     expect(bySeries(ps, series)).toEqual([
       { id: 'x', name: 'X', live: 2, avg: 200 },

@@ -51,7 +51,7 @@ export function AccountMenu({ name, theme, setTheme }: { name?: string; theme: T
             </button>
           ))}
           <span className="sepline" />
-          <Link to={wsUrl(ws, 'settings')} className="mi" onClick={close}>
+          <Link to={wsUrl(ws, 'settings/general')} className="mi" onClick={close}>
             {t('common.settings')}
           </Link>
           <span className="sepline" />

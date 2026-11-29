@@ -730,39 +730,6 @@
     }
   },
   "settings": {
-    "chatAppearance": {
-      "aiChatAppearance": "YZ sohbet görünümü",
-      "thisBrowserOpencodeS": "Bu tarayıcı · opencode’un kendi ayarları",
-      "chatTheme": "Sohbet teması",
-      "default": "varsayılan",
-      "lightDark": "Açık / koyu",
-      "matchKovarSTheme": "Kovar’ın temasına uy",
-      "matchKovarTheme": "Kovar’a uy ({theme})",
-      "chatLightOrDark": "Sohbet açık veya koyu",
-      "system": "Sistem",
-      "light": "Açık",
-      "dark": "Koyu",
-      "fontSize": "Yazı boyutu",
-      "chatFontSize": "Sohbet yazı boyutu",
-      "nPx": "{n} px",
-      "panels": "Paneller",
-      "sounds": "Sesler",
-      "chatSounds": "Sohbet sesleri",
-      "agentPermissionAndError": "Ajan, izin ve hata sesleri",
-      "more": "Daha fazla",
-      "openTheChatOnce": "Sohbeti bu tarayıcıda bir kez açın (⌘J) — sonra yazı boyutu, panelleri ve sesleri burada görünür.",
-      "changesReloadTheChat": "Değişiklikler sohbeti yeniden yükler. Sohbetin içinde değiştirdikleriniz korunur.",
-      "resetToKovarDefaults": "Kovar varsayılanlarına dön",
-      "chatBackToKovar": "Sohbet Kovar varsayılanlarına döndü · Matrix, Kovar’a uygun",
-      "panel": {
-        "fileTree": "Dosya ağacı",
-        "navigation": "Gezinme",
-        "search": "Arama",
-        "status": "Durum çubuğu",
-        "terminal": "Terminal",
-        "reasoning": "Akıl yürütme özetleri"
-      }
-    },
     "inviteForm": {
       "inviteEmailedToValue1": "Davet {email} adresine gönderildi",
       "admin": "Yönetici",
@@ -894,15 +861,6 @@
       "signOut": "[Oturumu kapat]"
     },
     "settingsView": {
-      "general": "Genel",
-      "howKovarLooksIn": "Kovar’ın bu tarayıcıdaki görünümü.",
-      "team": "Ekip",
-      "whoIsInThe": "Ekipte kim var, rolleri ve davetler.",
-      "mail": "E-posta",
-      "howKovarSendsEmail": "kovar’ın nasıl e-posta gönderdiği ve hangi e-postaları gönderdiği.",
-      "security": "Güvenlik",
-      "yourPasskeysRecoveryCodes": "Geçiş anahtarlarınız, kurtarma kodlarınız ve oturum açık cihazlarınız.",
-      "howTheAiIs": "YZ’nin nasıl kurulduğu: sunucu yapılandırması, ajanları, komutları ve becerileri.",
       "settings": "AYARLAR",
       "aiServer": "YZ sunucusu",
       "opencodeJsonAgentsCommands": "opencode.json · ajanlar · komutlar · beceriler",
@@ -913,7 +871,8 @@
       "followTheSystemOr": "Sistemi izleyin ya da birini seçin.",
       "system": "Sistem",
       "light": "Açık",
-      "dark": "Koyu"
+      "dark": "Koyu",
+      "invite": "DAVET ET"
     },
     "smtpForm": {
       "emailSettingsSaved": "E-posta ayarları kaydedildi",
@@ -960,6 +919,182 @@
       "language": "Dil",
       "followTheBrowser": "Tarayıcıyı izleyin ya da birini seçin. Sayfa yeni dilde yeniden yüklenir.",
       "browser": "Tarayıcı ({language})"
+    },
+    "sectionText": {
+      "general": "Genel",
+      "generalLede": "Kovar’ın bu tarayıcıdaki görünümü.",
+      "security": "Güvenlik",
+      "securityLede": "Geçiş anahtarlarınız, kurtarma kodlarınız ve oturum açık cihazlarınız.",
+      "studio": "Stüdyo",
+      "studioLede": "Adı ve şeylerinin nerede tutulduğu.",
+      "channels": "Kanallar",
+      "channelsLede": "Stüdyonun paylaştığı yerler: her kanalın platformları, dili, günlük hedefi ve sıra numarası.",
+      "pipeline": "Süreç",
+      "pipelineLede": "Her parçanın geçtiği aşamalar. İnceleme aşaması bir insanı bekler: onay ilerletir, geri gönderme notunuzla seçtiğiniz aşamaya döndürür.",
+      "series": "Seriler ve biçimler",
+      "seriesLede": "Seri, stüdyonuzun tekrar tekrar yaptığı bir parça türüdür: kanalı, biçimi ve yeni bir parçanın başladığı sayfalar.",
+      "agentsLede": "kovar’ın MCP’si üzerinden stüdyoda, kendi rolü olan bir üye gibi çalışan YZ. Hiçbir ajan paylaşım yapamaz: kovar’da paylaşım aracı yok.",
+      "storage": "Depolama",
+      "storageLede": "Stüdyonun sayfalarının, dosyalarının ve gönderilerinin bulunduğu yer.",
+      "peopleLede": "Ekipte kim var, rolleri ve davetler.",
+      "mail": "E-posta",
+      "mailLede": "kovar’ın nasıl e-posta gönderdiği ve hangi e-postaları gönderdiği.",
+      "aiLede": "YZ’nin nasıl kurulduğu: sunucu yapılandırması, ajanları, komutları ve becerileri.",
+      "groupStudio": "Stüdyo",
+      "groupTeam": "Ekip",
+      "agents": "Ajanlar ve bağlantılar",
+      "people": "Kişiler",
+      "groupYou": "Siz",
+      "groupServer": "Sunucu",
+      "contacts": "Kişiler",
+      "contactsLede": "Stüdyonun e-posta gönderdiği dışarıdaki kişiler: konuklar, sponsorlar, müşteriler. Her biri abonelikten çıkabilir.",
+      "emails": "E-postalar",
+      "emailsLede": "Stüdyonun bir kez yazıp kişilerine gönderdiği şablonlar ve gönderdikleri."
+    },
+    "settingsSectionBody": {
+      "studioMembersLede": "Kişiler geçiş anahtarıyla giriş yapar. Her birinin bir rolü vardır ve bazı kanallarla sınırlandırılabilir.",
+      "onlyOwnersAddMembers": "Üye ekleyip rolleri yalnızca stüdyo sahipleri belirler.",
+      "roles": "Roller ve izinler",
+      "rolesLede": "Her rolün neler yapabileceği. Bazı kanallarla sınırlı bir üye yalnızca onları görür ve onlarda işlem yapar.",
+      "connections": "Bağlantılar",
+      "connectionsLede": "Gerçek rakamların, dosyaların ve ajanların nereden geldiği. Buradaki her bağlantı sosyal platformlara karşı salt okunurdur.",
+      "studioMembers": "Stüdyo üyeleri"
+    },
+    "contactsSection": {
+      "search": "Kişi ara",
+      "import": "İçe aktar",
+      "addContact": "Kişi ekle",
+      "none": "Henüz kişi yok. Tek tek ekleyin ya da bir liste içe aktarın.",
+      "person": "KİŞİ",
+      "company": "ŞİRKET",
+      "tags": "ETİKETLER",
+      "unsubscribed": "Abonelikten çıktı",
+      "count": {
+        "one": "{count} kişi",
+        "other": "{count} kişi"
+      }
+    },
+    "contactPanel": {
+      "label": "Kişi",
+      "newContact": "Yeni kişi",
+      "email": "E-posta",
+      "name": "Ad",
+      "company": "Şirket",
+      "tags": "Etiketler",
+      "note": "Not",
+      "saved": "Kişi kaydedildi",
+      "remove": "Kaldır",
+      "removeTitle": "{who} kaldırılsın mı?",
+      "removeBody": "Kişilerden çıkar. Gönderilmiş e-postalar geçmişte kalır.",
+      "unsubscribedOn": "{when} abonelikten çıktı: stüdyo ona bir daha e-posta göndermez."
+    },
+    "contactImportPanel": {
+      "title": "Kişileri içe aktar",
+      "paste": "Listenizi yapıştırın",
+      "help": "Her satıra bir kişi (Sam Lee <sam@example.com>) ya da başlık satırı olan bir tablonun CSV’si: email, name, company, tags.",
+      "found": {
+        "one": "{count} adres bulundu",
+        "other": "{count} adres bulundu"
+      },
+      "importN": {
+        "one": "{count} kişiyi içe aktar",
+        "other": "{count} kişiyi içe aktar"
+      },
+      "done": "{added} eklendi; {skipped} atlandı (zaten kişi ya da adres değil)."
+    },
+    "contactPlaceholders": {
+      "firstName": "adı (yoksa “there”)",
+      "name": "tam adı (yoksa “there”)",
+      "company": "şirketi",
+      "email": "e-posta adresi",
+      "org": "kuruluşunuz ya da stüdyonuz",
+      "sender": "gönderen kişi",
+      "link": "gönderirken eklediğiniz bağlantı; tek başına bir satırda düğme olur"
+    },
+    "emailsSection": {
+      "notSetUp": "E-posta ayarlanmamış",
+      "setUpOwner": "Şablonlar şimdiden yazılabilir; göndermek için Ayarlar › Posta’da posta sunucusu gerekir.",
+      "setUpAskOwner": "Şablonlar şimdiden yazılabilir; göndermek için sahibin e-postayı ayarlaması gerekir.",
+      "openMail": "Posta’yı aç →",
+      "templates": "ŞABLONLAR",
+      "newTemplate": "Yeni şablon",
+      "noTemplates": "Henüz şablon yok. Bir tane yazın ya da yapay zekâya taslak yazdırın.",
+      "edit": "[Düzenle]",
+      "send": "[Gönder]",
+      "sent": "GÖNDERİLENLER · BUGÜN {limit} HAKTAN {left} KALDI",
+      "sentPlain": "GÖNDERİLENLER",
+      "delete": "[Sil]"
+    },
+    "emailHistory": {
+      "queued": "Bekliyor",
+      "sent": "Gönderildi",
+      "failed": "Başarısız",
+      "unsubscribed": "Abonelikten çıktı",
+      "none": "Henüz bir şey gönderilmedi."
+    },
+    "emailTemplatePanel": {
+      "label": "E-posta şablonu",
+      "newTemplate": "Yeni e-posta şablonu",
+      "writeWithAi": "Yapay zekâyla yaz",
+      "aiHelp": "Kime olduğunu ve ne söylemesi gerektiğini yazın. Yapay zekâ konuyu ve metni yazar; siz düzenleyip kaydedersiniz. Hiçbir şey göndermez.",
+      "briefExample": "Konuğa yarın saat 10’daki çekimi hatırlat, iki kıyafet getirmesini iste",
+      "draft": "Taslak yaz",
+      "improve": "Yeniden yaz",
+      "name": "Ad",
+      "nameHelp": "Yalnızca stüdyo görür.",
+      "subject": "Konu",
+      "body": "Metin",
+      "bodyHelp": "Boş satır yeni paragraf başlatır. Alta abonelikten çıkma bağlantısı eklenir.",
+      "placeholders": "YER TUTUCULAR",
+      "preview": "ÖNİZLEME · ÖRNEK BİR KİŞİ",
+      "subjectColon": "Konu:",
+      "saved": "Şablon kaydedildi",
+      "send": "Gönder…",
+      "delete": "Sil",
+      "deleteTitle": "“{name}” silinsin mi?",
+      "deleteBody": "Şablon silinir. Gönderilmiş e-postalar geçmişte kalır.",
+      "draftStep1": "Ne için olduğunu okuyor",
+      "draftStep2": "Doğru tonu buluyor",
+      "draftStep3": "Konuyu yazıyor",
+      "draftStep4": "Kelimeleri seçiyor",
+      "draftStep5": "Yer tutucuları ekliyor"
+    },
+    "emailSendPanel": {
+      "title": "“{name}” gönder",
+      "link": "Bağlantı",
+      "linkHelp": "İsteğe bağlı: bu e-postada {{link}} yerine ne geleceği.",
+      "linkBad": "Bağlantı https:// ile başlar",
+      "to": "KİME",
+      "search": "Ara",
+      "tag": "Etiket",
+      "everyone": "Tüm etiketler",
+      "noContacts": "E-posta gönderilecek kişi yok: Ayarlar › Kişiler’den ekleyin.",
+      "allShown": "Görünen herkesi seç",
+      "allShownN": {
+        "one": "Görünen herkes ({count})",
+        "other": "Görünen herkes ({count})"
+      },
+      "count": {
+        "one": "{count} seçildi · bugün {left} tane daha gönderilebilir",
+        "other": "{count} seçildi · bugün {left} tane daha gönderilebilir"
+      },
+      "sendN": {
+        "one": "{count} kişiye gönder",
+        "other": "{count} kişiye gönder"
+      },
+      "confirmTitle": {
+        "one": "“{name}” {count} kişiye gönderilsin mi?",
+        "other": "“{name}” {count} kişiye gönderilsin mi?"
+      },
+      "confirmBody": "Bu kişiler stüdyonun dışında. Her biri kendi e-postasını, abonelikten çıkma bağlantısıyla alır. Geri alınamaz.",
+      "sending": {
+        "one": "{count} e-posta gönderiliyor",
+        "other": "{count} e-posta gönderiliyor"
+      },
+      "picked": {
+        "one": "{count} seçildi",
+        "other": "{count} seçildi"
+      }
     }
   },
   "shell": {
@@ -983,15 +1118,10 @@
       "fullScreenChatJ": "Tam ekran sohbet (⌘⇧J)",
       "popOutChat": "Sohbeti ayrı aç",
       "collapseChatJ": "Sohbeti daralt (⌘J)",
-      "aiChatName": "YZ sohbeti – {name}",
-      "connected": "Bağlı",
-      "connecting": "Bağlanıyor…",
       "escToReturn": "Dönmek için Esc",
       "dragDividerDoubleClick": "Ayırıcıyı sürükleyin · %45’e dönmek için çift tıklayın",
       "aiChatCollapsed": "YZ sohbeti (daraltılmış)",
-      "openAiChatJ": "YZ sohbetini aç (⌘J)",
-      "aiServerConnected": "YZ sunucusu bağlı",
-      "aiServerConnecting": "YZ sunucusuna bağlanılıyor"
+      "openAiChatJ": "YZ sohbetini aç (⌘J)"
     },
     "commandPalette": {
       "askAiQuery": "YZ’ye sor: “{query}”…",
@@ -1093,7 +1223,6 @@
       "studio": {
         "inbox": "Gelen kutusu",
         "dashboard": "Pano",
-        "settings": "Stüdyo ayarları",
         "library": "Kütüphane",
         "calendar": "Paylaşım takvimi",
         "sprints": "Sprintler"
@@ -1531,7 +1660,11 @@
       "title": "Başlık",
       "previousPiece": "Önceki parça",
       "nextPiece": "Sonraki parça",
-      "aboutThisPiece": "Bu parça hakkında"
+      "aboutThisPiece": "Bu parça hakkında",
+      "parts": "Parçanın bölümleri",
+      "partText": "Metin",
+      "partDetails": "Ayrıntılar",
+      "partActivity": "Etkinlik"
     },
     "pieceViewTabs": {
       "savedViews": "Kayıtlı görünümler",
@@ -1553,7 +1686,9 @@
       "group": "GRUPLA · ",
       "stageChannel": "AŞAMA / KANAL",
       "stageAndChannel": "Aşama ve kanal",
-      "stageOnly": "Yalnızca aşama"
+      "stageOnly": "Yalnızca aşama",
+      "display": "GÖRÜNÜM",
+      "filtered": "Filtreli"
     },
     "piecesBoard": {
       "aReviewStepApprove": "Bir inceleme aşaması: onayla ya da geri gönder",
@@ -1853,35 +1988,6 @@
       "youReInKovar": "kovar’dasınız ama henüz bu stüdyoda değilsiniz",
       "askAnOwnerOr": "Bir sahibin ya da yöneticinin sizi Stüdyo ayarları › Üyeler’den eklemesini isteyin. Eklediklerinde bu sayfa stüdyoyu gösterir."
     },
-    "studioSettings": {
-      "studio": "STÜDYO",
-      "itsNameAndWhere": "Adı ve şeylerinin nerede tutulduğu.",
-      "channels": "KANALLAR",
-      "channels2": "Kanallar",
-      "whereTheStudioPosts": "Stüdyonun paylaştığı yerler: her kanalın platformları, dili, günlük hedefi ve sıra numarası.",
-      "pipeline": "Süreç",
-      "theStagesEveryPiece": "Her parçanın geçtiği aşamalar. İnceleme aşaması bir insanı bekler: onay ilerletir, geri gönderme notunuzla seçtiğiniz aşamaya döndürür.",
-      "seriesFormats": "SERİLER VE BİÇİMLER",
-      "seriesFormats2": "Seriler ve biçimler",
-      "aSeriesIsA": "Seri, stüdyonuzun tekrar tekrar yaptığı bir parça türüdür: kanalı, biçimi ve yeni bir parçanın başladığı sayfalar.",
-      "members": "ÜYELER",
-      "members2": "Üyeler",
-      "peopleSignInWith": "Kişiler geçiş anahtarıyla giriş yapar. Her birinin bir rolü vardır ve bazı kanallarla sınırlandırılabilir.",
-      "roles": "ROLLER",
-      "rolesPermissions": "Roller ve izinler",
-      "whatEachRoleMay": "Her rolün neler yapabileceği. Bazı kanallarla sınırlı bir üye yalnızca onları görür ve onlarda işlem yapar.",
-      "connections": "BAĞLANTILAR",
-      "connections2": "Bağlantılar",
-      "whereRealNumbersFiles": "Gerçek rakamların, dosyaların ve ajanların nereden geldiği. Buradaki her bağlantı sosyal platformlara karşı salt okunurdur.",
-      "storage": "DEPOLAMA",
-      "storage2": "Depolama",
-      "whereTheStudioS": "Stüdyonun sayfalarının, dosyalarının ve gönderilerinin bulunduğu yer.",
-      "settings": "AYARLAR",
-      "invite": " DAVET ET",
-      "onlyTheStudioS": "Üye ekleyip rolleri yalnızca stüdyo sahipleri belirler.",
-      "agents": "Ajanlar",
-      "aiThatWorksIn": "kovar’ın MCP’si üzerinden stüdyoda, kendi rolü olan bir üye gibi çalışan YZ. Hiçbir ajan paylaşım yapamaz: kovar’da paylaşım aracı yok."
-    },
     "studioSetup": {
       "newStudio": "YENİ STÜDYO",
       "steps": "Adımlar",
@@ -2107,6 +2213,72 @@
     "voiceClosed": "Sesli görüşme kapandı (kod {code})",
     "voiceKeptDropping": "Sesli görüşme sürekli koptu",
     "voiceNeedsKey": "Ses için bir Gemini anahtarı gerekir: kovar’ın .env dosyasına GEMINI_API_KEY ekleyip yeniden başlatın.",
-    "aiHandleTaken": "@ai, kovar’ın kendi yapay zekâsı: başka bir tane seçin"
+    "aiHandleTaken": "@ai, kovar’ın kendi yapay zekâsı: başka bir tane seçin",
+    "unknownConversation": "Bilinmeyen konuşma",
+    "notAvailableThroughKovar": "kovar üzerinden kullanılamaz",
+    "unknownContact": "Bilinmeyen kişi",
+    "unknownTemplate": "Bilinmeyen şablon",
+    "theAiIsOff": "Yapay zekâ kapalı",
+    "emailNotSetUpFillInMail": "E-posta ayarlanmamış: Ayarlar › Posta’yı doldurun",
+    "tooManyEmailsToday": "Bu {count} e-posta; stüdyo bugün {left} tane daha gönderebilir (günde {limit})",
+    "aiDraftFailed": "Yapay zekâ taslağı yazamadı: {detail}"
+  },
+  "chat": {
+    "chatAssistantMessage": {
+      "copy": "Yanıtı kopyala"
+    },
+    "chatComposer": {
+      "commands": "Komutlar",
+      "placeholder": "Yapay zekâya sorun ya da komut için / yazın",
+      "message": "Yapay zekâya mesaj",
+      "send": "Gönder",
+      "stop": "Durdur"
+    },
+    "chatForm": {
+      "choose": "Seçin…",
+      "send": "Gönder",
+      "skip": "Atla"
+    },
+    "chatHeader": {
+      "untitled": "Yeni konuşma",
+      "newChat": "Yeni konuşma",
+      "model": "Model",
+      "agent": "Ajan",
+      "deleteConversation": "Bu konuşmayı sil",
+      "deleteTitle": "“{title}” silinsin mi?",
+      "deleteBody": "Konuşma ve içindeki her şey kalıcı olarak silinir. Onu yalnızca siz görebiliyordunuz.",
+      "delete": "Sil",
+      "deleted": "Konuşma silindi"
+    },
+    "chatPermission": {
+      "title": "Yapay zekâ izin istiyor",
+      "wantsTo": "Yapay zekâ şunu yapmak istiyor: {action}",
+      "allowOnce": "Bir kez izin ver",
+      "alwaysAllow": "Her zaman izin ver",
+      "deny": "Reddet"
+    },
+    "chatThread": {
+      "empty": "Bu çalışma alanı, parçaları, dosyaları ya da işleri hakkında sorun."
+    },
+    "chatTool": {
+      "running": "çalışıyor",
+      "failed": "başarısız",
+      "done": "tamam",
+      "input": "GİRDİ",
+      "output": "ÇIKTI"
+    },
+    "chatWorking": {
+      "step1": "Düşünüyor",
+      "step2": "Stüdyoya bakıyor",
+      "step3": "Yanıt üzerinde çalışıyor",
+      "using": "{tool} kullanıyor"
+    },
+    "chatSteps": {
+      "working": "Çalışıyor",
+      "worked": {
+        "one": "Bitti · {count} adım",
+        "other": "Bitti · {count} adım"
+      }
+    }
   }
 }

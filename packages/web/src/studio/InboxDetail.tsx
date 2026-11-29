@@ -109,7 +109,7 @@ export function InboxDetail({
               </Button>
             )}
             {item.kind === 'access' && canDo(studio.me.role, 'members') && (
-              <ButtonLink variant="primary" to={wsUrl(ws, 'studio/settings/members')}>
+              <ButtonLink variant="primary" to={wsUrl(ws, 'settings/people')}>
                 {t('studio.inboxDetail.setTheirChannels')}
               </ButtonLink>
             )}

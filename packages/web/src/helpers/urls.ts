@@ -10,12 +10,3 @@ export const fileUrl = (ws: string, p: string) => wsUrl(ws, `files/${encodePath(
 export const libraryUrl = (ws: string, path = '') => wsUrl(ws, `opencode${path ? `/${encodePath(path)}` : ''}`)
 
 export const sessionUrl = (ws: string, sessionId: string) => wsUrl(ws, `chat?session=${encodeURIComponent(sessionId)}`)
-
-/** opencode v2's chat session page for this origin: `/server/<base64url(origin)>/session/<id>`. */
-export function chatUrlFor(origin: string, sessionId: string): string {
-  const bytes = new TextEncoder().encode(origin)
-  let bin = ''
-  for (const b of bytes) bin += String.fromCharCode(b)
-  const encoded = btoa(bin).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
-  return `/server/${encoded}/session/${encodeURIComponent(sessionId)}`
-}

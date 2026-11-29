@@ -21,8 +21,8 @@ const LIBRARY_CHUNKS: Array<[string, RegExp]> = [
   ],
 ]
 
-// Same layout as production: kovar's API under /kovar/api, its build under /kovar/assets, and every
-// other path (opencode's chat UI and its API) forwarded through the API server to opencode.
+// Same layout as production: kovar's API under /kovar/api, its build under /kovar/assets, and the AI
+// server's API (/api/*) forwarded through the API server to opencode.
 // KOVAR_API_PORT: a second dev copy (`pnpm dev:preview`) talks to its own api.
 const api = { target: `http://127.0.0.1:${process.env.KOVAR_API_PORT || 3001}`, ws: true }
 
@@ -43,10 +43,10 @@ export default defineConfig({
     port: Number(process.env.KOVAR_WEB_PORT || 5173),
     proxy: {
       '/kovar/api': api,
-      // Anything that isn't the app itself or Vite's dev files.
-      // Not "/" itself (with or without a query): that's the app, and Vite's own HMR websocket.
-      // Not the app's pages either (/w/…, /login): Vite serves index.html for those.
-      '^/(?!(?:w|login|invite|kovar|src|node_modules|@vite|@react-refresh|@id|@fs|__vite[^/?]*)(?:[/?]|$))[^?]': api,
+      // The AI server's API, for the chat (the api adds opencode's password).
+      '/api/': api,
+      // The worker that replaces opencode's old one (api/src/opencode-sw.ts).
+      '/sw.js': api,
     },
   },
   test: {

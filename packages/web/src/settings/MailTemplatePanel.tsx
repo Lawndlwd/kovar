@@ -80,7 +80,7 @@ export function MailTemplatePanel({ template, onClose }: { template: MailTemplat
           <span className="flabel">{t('settings.mailTemplatePanel.placeholders')}</span>
           {template.placeholders.map((p) => (
             <span key={p.key} className="small">
-              <code className="mono-s">{`{{${p.key}}}`}</code> <span className="muted">{p.means}</span>
+              <code className="ph-code">{`{{${p.key}}}`}</code> <span className="muted">{p.means}</span>
             </span>
           ))}
         </div>

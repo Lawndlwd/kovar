@@ -1,8 +1,7 @@
 import { readPref, writePref } from './prefs'
 
 // The docked chat reopens the conversation you were in, per workspace, instead of a fresh one on
-// every page load. The chat runs on the app's own origin (opencode v2), so its address is
-// readable here and its /api/* is proxied by kovar.
+// every page load.
 
 const key = (ws: string) => `kovar:chatSession:${ws}`
 
@@ -12,16 +11,12 @@ export function rememberChatSession(ws: string, id: string | null) {
   writePref(key(ws), id ?? '')
 }
 
-/** "ses_…" from an opencode v2 web address like /server/<key>/session/ses_abc. */
-export function sessionFromPath(pathname: string): string | null {
-  return /\/session\/(ses_[A-Za-z0-9]+)/.exec(pathname)?.[1] ?? null
-}
-
-/** Does opencode still have this session (it may have been deleted)? v2: GET /api/session/<id>. */
+/** Does the AI server still have this session (it may have been deleted)? The client loads with the chat, not the app. */
 export async function sessionExists(id: string): Promise<boolean> {
   try {
-    const res = await fetch(`/api/session/${encodeURIComponent(id)}`)
-    return res.ok
+    const { opencode } = await import('../helpers/opencodeClient')
+    await opencode().session.get({ sessionID: id })
+    return true
   } catch {
     return false
   }

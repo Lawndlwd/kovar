@@ -20,9 +20,7 @@ export function PiecesEmpty({ ws, studio, onNew }: { ws: string; studio: StudioD
               {t('studio.piecesEmpty.newPiece')}
             </Button>
           )}
-          <ButtonLink to={wsUrl(ws, 'studio/settings/pipeline')}>
-            {t('studio.piecesEmpty.adjustThePipeline')}
-          </ButtonLink>
+          <ButtonLink to={wsUrl(ws, 'settings/pipeline')}>{t('studio.piecesEmpty.adjustThePipeline')}</ButtonLink>
           <span className="pieces-empty-ai">
             {t('studio.piecesEmpty.orAskTheAi')}
             {series ? t('studio.piecesEmpty.forSeries', { series }) : ''}”

@@ -14,7 +14,7 @@ import {
 import { api } from '../api'
 import { isTyping } from '../helpers/dom'
 import { FEATURES } from '../helpers/features'
-import { chatUrlFor, sessionUrl, wsUrl } from '../helpers/urls'
+import { sessionUrl, wsUrl } from '../helpers/urls'
 import { useHotkeys } from '../hooks/useHotkeys'
 import { useNarrow } from '../hooks/useNarrow'
 import { usePaneSizes } from '../hooks/usePaneSizes'
@@ -25,7 +25,6 @@ import { useWorkspaceEvents } from '../hooks/useWorkspaceEvents'
 import { t } from '../i18n/t'
 import type { Pane, Shell } from '../types/shell'
 import { VoiceProvider } from '../voice/VoiceProvider'
-import { applyChatDefaults, reloadChat } from './chatAppearance'
 import { ChatDock } from './ChatDock'
 import { lastChatSession, rememberChatSession, sessionExists } from './chatSession'
 import { CommandPalette } from './CommandPalette'
@@ -65,8 +64,10 @@ export function Layout() {
   const [drawer, setDrawer] = useState(false)
   const [dragging, setDragging] = useState(false)
   const appRef = useRef<HTMLDivElement>(null)
-  // One chat iframe per visited workspace, kept alive so conversations survive navigation.
-  const [frames, setFrames] = useState<Record<string, string>>({})
+  // The conversation each visited workspace's chat shows.
+  // The conversation each visited workspace's chat shows; null is a new one, not started yet (it is
+  // created on the AI server with its first message, never just by opening the chat).
+  const [sessions, setSessions] = useState<Record<string, string | null>>({})
 
   // Without the AI there is no chat: no dock, no full-screen chat, nothing to open with ⌘J.
   const ai = FEATURES.ai
@@ -80,10 +81,6 @@ export function Layout() {
   if (!isChat && lastPath !== here) setLastPath(here)
 
   useWorkspaceEvents(ws)
-  // The chat's own light/dark (and a first theme) follow kovar's — see shell/chatAppearance.
-  useEffect(() => {
-    if (applyChatDefaults(theme)) reloadChat()
-  }, [theme])
   useEffect(() => writePref('kovar:lastWorkspace', ws), [ws])
   // The mobile drawer closes on navigation.
   const [drawerAt, setDrawerAt] = useState(location.pathname)
@@ -92,39 +89,37 @@ export function Layout() {
     setDrawer(false)
   }
 
-  // The chat runs on kovar's own origin (which the api proxies to opencode v2).
-  const chatOrigin = window.location.origin
   // A ?session= link points this workspace's chat at that conversation.
-  const sessionFrame = sessionParam ? chatUrlFor(chatOrigin, sessionParam) : null
-  if (sessionFrame && frames[ws] !== sessionFrame) setFrames((f) => ({ ...f, [ws]: sessionFrame }))
-  const hasFrame = frames[ws] !== undefined
+  if (sessionParam && sessions[ws] !== sessionParam) {
+    setSessions((m) => ({ ...m, [ws]: sessionParam }))
+    rememberChatSession(ws, sessionParam)
+  }
+  // First time the chat opens for a workspace: the last conversation if the AI server still has it,
+  // else a new one (undefined while that is being checked).
+  const saved = lastChatSession(ws)
+  const chatSession = ws in sessions ? sessions[ws] : saved ? undefined : null
   useEffect(() => {
-    if (!ai || sessionParam || hasFrame) return
-    // First time the chat opens for this workspace: resume the last conversation, or create one
-    // via kovar's api (v2 has no URL for "a new chat in a folder").
+    if (!ai || !saved || ws in sessions) return
     let cancelled = false
-    const saved = lastChatSession(ws)
-    const open = async (): Promise<string | null> => {
-      if (saved && (await sessionExists(saved))) return chatUrlFor(chatOrigin, saved)
-      if (saved) rememberChatSession(ws, null)
-      try {
-        const { id } = await api.createChatSession(ws)
-        rememberChatSession(ws, id)
-        return chatUrlFor(chatOrigin, id)
-      } catch {
-        // Leave the frame unset rather than crash — the dock shows its empty state.
-        return null
-      }
-    }
-    void open().then((url) => {
+    void sessionExists(saved).then((exists) => {
       if (cancelled) return null
-      if (url) setFrames((f) => (f[ws] ? f : { ...f, [ws]: url }))
+      if (!exists) rememberChatSession(ws, null)
+      setSessions((m) => (ws in m ? m : { ...m, [ws]: exists ? saved : null }))
       return null
     })
     return () => {
       cancelled = true
     }
-  }, [ai, chatOrigin, ws, sessionParam, hasFrame])
+  }, [ai, ws, saved, sessions])
+
+  /** Shows a conversation in this workspace's chat, remembered for the next visit. */
+  const showSession = useCallback(
+    (id: string | null) => {
+      setSessions((m) => ({ ...m, [ws]: id }))
+      rememberChatSession(ws, id)
+    },
+    [ws],
+  )
 
   const toggleFull = useCallback(() => {
     if (isChat) void navigate(lastPath)
@@ -137,10 +132,10 @@ export function Layout() {
         void navigate(sessionUrl(ws, sessionId))
         return
       }
-      setFrames((f) => ({ ...f, [ws]: chatUrlFor(chatOrigin, sessionId) }))
+      showSession(sessionId)
       setSplitPref('split')
     },
-    [chatOrigin, navigate, setSplitPref, ws],
+    [navigate, setSplitPref, showSession, ws],
   )
 
   const toggleDock = useCallback(() => {
@@ -466,7 +461,8 @@ export function Layout() {
                 ws={ws}
                 mode={dock}
                 width={`calc(${(pct * 100).toFixed(1)}% - 12px)`}
-                frames={frames}
+                sessionId={chatSession}
+                onSession={showSession}
                 view={viewOf(ws, splitPath(lastPath).pathname)}
                 onOpen={toggleDock}
                 onFull={toggleFull}

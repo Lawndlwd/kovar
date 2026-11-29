@@ -8,10 +8,20 @@ import type {
 import { encodePath } from './helpers/paths'
 import { serverMessage } from './i18n/t'
 import type { AuthSession, AuthStatus, InviteInput, Passkey, User } from './types/auth'
+import type { ChatSessionSummary } from './types/chat'
 import type { JobRow, RunRecord } from './types/jobs'
 import type { InviteInfo, InviteResult, MailPreview, MailSettings, PendingInvite, SmtpInput } from './types/mail'
 import type { Memory, MemoryPatch, MemoryScope } from './types/memory'
 import type { LibraryItem, LibraryKind, OpencodeHealth } from './types/opencode'
+import type {
+  Contact,
+  ContactInput,
+  EmailDraftRequest,
+  EmailSend,
+  EmailsState,
+  EmailTemplate,
+  EmailTemplateInput,
+} from './types/outreach'
 import type {
   AgentKey,
   Channel,
@@ -144,6 +154,13 @@ export const api = {
   createWorkspace: (name: string) => req<Workspace>('/kovar/api/workspaces', json('POST', { name })),
 
   createChatSession: (w: string) => req<{ id: string }>(`${ws(w)}/chat/session`, json('POST', {})),
+  /** The workspace's folder on the AI server: the chat's sessions, models and agents are scoped to it. */
+  chatLocation: (w: string) => req<{ directory: string }>(`${ws(w)}/chat/location`),
+  /** The asker's own conversations in a workspace (no one sees another's). */
+  chatSessions: (w: string) => req<ChatSessionSummary[]>(`${ws(w)}/chat/sessions`),
+  /** Deletes one of the asker's own conversations for good. */
+  deleteChatSession: (w: string, id: string) =>
+    req<void>(`${ws(w)}/chat/sessions/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   jobs: (w: string) => req<JobRow[]>(`${ws(w)}/jobs`),
   runs: (w: string, name: string) => req<RunRecord[]>(`${ws(w)}/jobs/${encodeURIComponent(name)}/runs`),
   runJob: (w: string, name: string) =>
@@ -187,6 +204,30 @@ export const api = {
     req<void>(`/kovar/api/opencode/files/${encodePath(path)}`, { method: 'DELETE' }),
   resetSkill: (name: string) =>
     req<void>(`/kovar/api/opencode/skills/${encodeURIComponent(name)}/reset`, { method: 'POST' }),
+  // ── a studio's emails to its contacts ──
+  contacts: (w: string) => req<Contact[]>(`${ws(w)}/studio/contacts`),
+  addContact: (w: string, body: ContactInput) => req<Contact>(`${ws(w)}/studio/contacts`, json('POST', body)),
+  importContacts: (w: string, contacts: ContactInput[]) =>
+    req<{ added: number; skipped: number }>(`${ws(w)}/studio/contacts/import`, json('POST', { contacts })),
+  updateContact: (w: string, id: string, body: Omit<ContactInput, 'email'>) =>
+    req<Contact>(`${ws(w)}/studio/contacts/${encodeURIComponent(id)}`, json('PUT', body)),
+  deleteContact: (w: string, id: string) =>
+    req<void>(`${ws(w)}/studio/contacts/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  emailTemplates: (w: string) => req<EmailTemplate[]>(`${ws(w)}/studio/email-templates`),
+  addEmailTemplate: (w: string, body: EmailTemplateInput) =>
+    req<EmailTemplate>(`${ws(w)}/studio/email-templates`, json('POST', body)),
+  updateEmailTemplate: (w: string, id: string, body: EmailTemplateInput) =>
+    req<EmailTemplate>(`${ws(w)}/studio/email-templates/${encodeURIComponent(id)}`, json('PUT', body)),
+  deleteEmailTemplate: (w: string, id: string) =>
+    req<void>(`${ws(w)}/studio/email-templates/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  previewEmailTemplate: (w: string, subject: string, body: string) =>
+    req<MailPreview>(`${ws(w)}/studio/email-templates/preview`, json('POST', { subject, body })),
+  draftEmailTemplate: (w: string, request: EmailDraftRequest) =>
+    req<{ subject: string; body: string }>(`${ws(w)}/studio/email-templates/draft`, json('POST', request)),
+  emails: (w: string) => req<EmailsState>(`${ws(w)}/studio/emails`),
+  sendEmails: (w: string, templateId: string, contactIds: string[], link?: string) =>
+    req<EmailSend[]>(`${ws(w)}/studio/emails`, json('POST', { templateId, contactIds, ...(link ? { link } : {}) })),
+
   // ── studio ──
   studio: (w: string) => req<StudioData>(`${ws(w)}/studio/`),
   createStudio: (w: string, name: string) => req<unknown>(`${ws(w)}/studio/`, json('POST', { name })),

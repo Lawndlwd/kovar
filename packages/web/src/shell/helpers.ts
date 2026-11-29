@@ -7,7 +7,6 @@ import type { DockMode, ViewContext } from '../types/shell'
 const STUDIO_LABELS: Partial<Record<string, string>> = {
   inbox: t('shell.helpers.studio.inbox'),
   dashboard: t('shell.helpers.studio.dashboard'),
-  settings: t('shell.helpers.studio.settings'),
   library: t('shell.helpers.studio.library'),
   calendar: t('shell.helpers.studio.calendar'),
   sprints: t('shell.helpers.studio.sprints'),

@@ -6,6 +6,7 @@ import { api } from '../api'
 import { Button } from '../components/Button'
 import { TextInput } from '../components/TextInput'
 import { errorMessage } from '../helpers/format'
+import { focusOnOpen } from '../helpers/touch'
 import { wsUrl } from '../helpers/urls'
 import { useDismiss } from '../hooks/useDismiss'
 import { t, language } from '../i18n/t'
@@ -93,7 +94,7 @@ export function WorkspaceSwitcher({ sub }: { sub: string }) {
               <TextInput
                 mono
                 compact
-                autoFocus
+                autoFocus={focusOnOpen}
                 placeholder={t('shell.workspaceSwitcher.workspaceName')}
                 aria-label={t('shell.workspaceSwitcher.newWorkspaceName')}
                 value={name}

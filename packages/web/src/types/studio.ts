@@ -1,51 +1,38 @@
-// A studio as the API returns it (/ws/:ws/studio). Mirrors @kovar/db's studio types.
+// A studio as the API returns it (/ws/:ws/studio). Built on @kovar/db's types (type-only: nothing
+// of the server is bundled), so a field the server renames or drops breaks the web app's
+// typecheck instead of failing quietly at runtime. What the web leaves out (`studioId`,
+// `position`…) the API may still send; the app just doesn't read it.
 
-export type StudioRole = 'owner' | 'producer' | 'reviewer' | 'viewer'
+import type {
+  AgentKey as DbAgentKey,
+  Channel as DbChannel,
+  PieceEvent as DbPieceEvent,
+  PiecePage as DbPiecePage,
+  Post as DbPost,
+  PostNumbers as DbPostNumbers,
+  PostState,
+  Series as DbSeries,
+  Sprint as DbSprint,
+  SprintCount,
+  Stage as DbStage,
+  StudioFile as DbStudioFile,
+  StudioFolder as DbStudioFolder,
+  StudioRole,
+} from '@kovar/db'
+
+export type { ChannelInput, NumbersInput, SeriesInput, SprintInput, StageInput, StageKind, StudioRole } from '@kovar/db'
+
+/** `Omit` that fails when a key is gone from `T`, so a field renamed on the server shows up here. */
+type Without<T, K extends keyof T> = Omit<T, K>
 
 /** A member's role, or an agent working with a key. */
 export type AccessRole = StudioRole | 'agent'
 
-export type StageKind = 'idea' | 'make' | 'post' | 'live'
+export type Channel = Without<DbChannel, 'studioId' | 'position'>
 
-export type Channel = {
-  id: string
-  name: string
-  dir: 'ltr' | 'rtl'
-  /** How a running number reads: "CASE #{n}". Null: no running number. */
-  counter: string | null
-  perDayMin: number | null
-  perDayMax: number | null
-  platforms: string[]
-  nextNumber: number
-  /** Context the team and the AI work from. */
-  about: string
-  audience: string
-  language: string
-  voice: string
-  pillars: string[]
-}
+export type Series = Without<DbSeries, 'studioId' | 'nextSeq' | 'position'>
 
-type TemplatePage = { name: string; body: string }
-
-export type Series = {
-  id: string
-  key: string
-  name: string
-  format: string
-  channelId: string | null
-  pages: TemplatePage[]
-}
-
-export type Stage = {
-  id: string
-  name: string
-  kind: StageKind
-  review: boolean
-  backTo: string | null
-  numbers: boolean
-  doneBy: string
-  position: number
-}
+export type Stage = Without<DbStage, 'studioId'>
 
 export type Member = { userId: string; name: string; role: StudioRole; channels: string[]; handle: string }
 
@@ -63,42 +50,8 @@ export type StudioData = {
 /** An agent with a key in the studio, as people see it: "@claude-code", "Claude Code · Mac". */
 export type StudioAgent = { handle: string; name: string }
 
-export type ChannelInput = {
-  name: string
-  dir?: 'ltr' | 'rtl'
-  counter?: string | null
-  perDayMin?: number | null
-  perDayMax?: number | null
-  platforms: string[]
-  about?: string
-  audience?: string
-  language?: string
-  voice?: string
-  pillars?: string[]
-}
-
-export type SeriesInput = {
-  key: string
-  name: string
-  format?: string
-  channelId?: string | null
-  pages?: TemplatePage[]
-}
-
-export type StageInput = {
-  id?: string
-  name: string
-  kind: StageKind
-  review?: boolean
-  backTo?: string | null
-  numbers?: boolean
-  doneBy?: string
-}
-
 /** Where a piece in a review stage stands. */
 type Approval = 'none' | 'waiting' | 'sent-back' | 'new-version'
-
-type PostState = 'todo' | 'live' | 'failed' | 'gone'
 
 export type PieceSummary = {
   id: string
@@ -127,54 +80,13 @@ export type PieceSummary = {
   updatedAt: number
 }
 
-export type PiecePage = {
-  id: string
-  name: string
-  body: string
-  version: number
-  updatedBy: string | null
-  updatedAt: number
-}
+export type PiecePage = Without<DbPiecePage, 'pieceId' | 'position'>
 
-type PieceEventKind =
-  | 'created'
-  | 'comment'
-  | 'approved'
-  | 'sent-back'
-  | 'stage'
-  | 'number'
-  | 'posted'
-  | 'dropped'
-  | 'restored'
+export type PieceEvent = Without<DbPieceEvent, 'pieceId'>
 
-export type PieceEvent = {
-  id: string
-  kind: PieceEventKind
-  userId: string
-  text: string
-  videoAt: number | null
-  data: Record<string, unknown>
-  createdAt: number
-}
+export type Post = Without<DbPost, 'pieceId' | 'note'>
 
-export type Post = {
-  id: string
-  platform: string
-  url: string | null
-  state: PostState
-  postedAt: number | null
-  postedBy: string | null
-}
-
-export type PostNumbers = {
-  postId: string
-  hours: number
-  views: number | null
-  follows: number | null
-  likes: number | null
-  /** 'manual' when a person typed them, else the tool an agent read them with (e.g. 'vidiq'). */
-  source: string
-}
+export type PostNumbers = Without<DbPostNumbers, 'readAt'>
 
 export type PieceDetail = {
   piece: PieceSummary
@@ -200,19 +112,9 @@ export type InboxItem = {
   notificationId: string | null
 }
 
-export type StudioFolder = { id: string; name: string; createdAt: number }
+export type StudioFolder = Without<DbStudioFolder, 'studioId'>
 
-export type StudioFile = {
-  id: string
-  folderId: string | null
-  pieceId: string | null
-  name: string
-  mime: string
-  size: number
-  storage: 's3' | 'disk'
-  uploadedBy: string
-  createdAt: number
-}
+export type StudioFile = Without<DbStudioFile, 'studioId' | 'key' | 'state'>
 
 export type LibraryData = {
   /** Where files are kept: the studio bucket, or this server's disk (no bucket set up). */
@@ -225,26 +127,8 @@ export type LibraryData = {
 /** Where the browser sends a new file's bytes. */
 export type UploadTarget = { url: string; method: 'PUT'; headers: Record<string, string> }
 
-export type Sprint = {
-  id: string
-  name: string
-  /** First and last day, YYYY-MM-DD. */
-  starts: string
-  ends: string
-  goal: string
-  target: number | null
-  targetLabel: string
-  counts: Array<{ day: string; value: number; by: string }>
-}
-
-export type SprintInput = {
-  name: string
-  starts: string
-  ends: string
-  goal?: string
-  target?: number | null
-  targetLabel?: string
-}
+/** A sprint with the progress typed toward its target. */
+export type Sprint = Without<DbSprint, 'studioId' | 'createdAt'> & { counts: Array<Without<SprintCount, 'sprintId'>> }
 
 /** Someone who can sign in to kovar, to add to the studio. */
 export type KovarUser = {
@@ -259,16 +143,7 @@ export type KovarUser = {
 }
 
 /** A key an agent works with (the token itself is shown once, when it is made). */
-export type AgentKey = {
-  id: string
-  name: string
-  handle: string
-  createdBy: string
-  createdAt: number
-  lastUsedAt: number | null
-}
-
-export type NumbersInput = { hours: number; views?: number | null; likes?: number | null; follows?: number | null }
+export type AgentKey = Without<DbAgentKey, 'studioId'>
 
 /** A post with its numbers, for the dashboard. */
 export type PostStats = {

@@ -730,39 +730,6 @@
     }
   },
   "settings": {
-    "chatAppearance": {
-      "aiChatAppearance": "Apparence de la discussion IA",
-      "thisBrowserOpencodeS": "Ce navigateur · réglages propres à opencode",
-      "chatTheme": "Thème de la discussion",
-      "default": "par défaut",
-      "lightDark": "Clair / sombre",
-      "matchKovarSTheme": "Suivre le thème de Kovar",
-      "matchKovarTheme": "Suivre Kovar ({theme})",
-      "chatLightOrDark": "Discussion claire ou sombre",
-      "system": "Système",
-      "light": "Clair",
-      "dark": "Sombre",
-      "fontSize": "Taille du texte",
-      "chatFontSize": "Taille du texte de la discussion",
-      "nPx": "{n} px",
-      "panels": "Panneaux",
-      "sounds": "Sons",
-      "chatSounds": "Sons de la discussion",
-      "agentPermissionAndError": "Sons d’agent, de permission et d’erreur",
-      "more": "Plus",
-      "openTheChatOnce": "Ouvrez la discussion une fois dans ce navigateur (⌘J) : sa taille de texte, ses panneaux et ses sons apparaîtront ici.",
-      "changesReloadTheChat": "Les changements rechargent la discussion. Ce que vous modifiez dans la discussion elle-même est conservé.",
-      "resetToKovarDefaults": "Revenir aux réglages de Kovar",
-      "chatBackToKovar": "Discussion revenue aux réglages de Kovar · Matrix, assortie à Kovar",
-      "panel": {
-        "fileTree": "Arborescence des fichiers",
-        "navigation": "Navigation",
-        "search": "Recherche",
-        "status": "Barre d’état",
-        "terminal": "Terminal",
-        "reasoning": "Résumés du raisonnement"
-      }
-    },
     "inviteForm": {
       "inviteEmailedToValue1": "Invitation envoyée à {email}",
       "admin": "Admin",
@@ -894,15 +861,6 @@
       "signOut": "[Se déconnecter]"
     },
     "settingsView": {
-      "general": "Général",
-      "howKovarLooksIn": "L’apparence de Kovar dans ce navigateur.",
-      "team": "Équipe",
-      "whoIsInThe": "Qui fait partie de l’équipe, son rôle, et les invitations.",
-      "mail": "E-mail",
-      "howKovarSendsEmail": "Comment kovar envoie des e-mails, et lesquels.",
-      "security": "Sécurité",
-      "yourPasskeysRecoveryCodes": "Vos clés d’accès, codes de récupération et appareils connectés.",
-      "howTheAiIs": "Comment l’IA est configurée : la configuration de son serveur, ses agents, commandes et compétences.",
       "settings": "RÉGLAGES",
       "aiServer": "Serveur IA",
       "opencodeJsonAgentsCommands": "opencode.json · agents · commandes · compétences",
@@ -913,7 +871,8 @@
       "followTheSystemOr": "Suivre le système, ou en choisir un.",
       "system": "Système",
       "light": "Clair",
-      "dark": "Sombre"
+      "dark": "Sombre",
+      "invite": "INVITER"
     },
     "smtpForm": {
       "emailSettingsSaved": "Réglages e-mail enregistrés",
@@ -960,6 +919,182 @@
       "language": "Langue",
       "followTheBrowser": "Suivre le navigateur, ou en choisir une. La page se recharge dans la nouvelle langue.",
       "browser": "Navigateur ({language})"
+    },
+    "sectionText": {
+      "general": "Général",
+      "generalLede": "L’apparence de Kovar dans ce navigateur.",
+      "security": "Sécurité",
+      "securityLede": "Vos clés d’accès, codes de récupération et appareils connectés.",
+      "studio": "Studio",
+      "studioLede": "Son nom, et l’endroit où ses éléments sont gardés.",
+      "channels": "Chaînes",
+      "channelsLede": "Où le studio publie : les plateformes, la langue, l’objectif quotidien et le numéro courant de chaque chaîne.",
+      "pipeline": "Pipeline",
+      "pipelineLede": "Les étapes que traverse chaque pièce. Une étape de relecture attend une personne : approuver la fait avancer, renvoyer la ramène à l’étape choisie, avec votre note.",
+      "series": "Séries et formats",
+      "seriesLede": "Une série est un type de pièce que votre studio fait encore et encore : sa chaîne, son format et les pages avec lesquelles commence une nouvelle pièce.",
+      "agentsLede": "Une IA qui travaille dans le studio via le MCP de kovar, comme un membre avec son propre rôle. Aucun agent ne peut publier : kovar n’a pas d’outil de publication.",
+      "storage": "Stockage",
+      "storageLede": "Où vivent les pages, fichiers et publications du studio.",
+      "peopleLede": "Qui fait partie de l’équipe, son rôle, et les invitations.",
+      "mail": "E-mail",
+      "mailLede": "Comment kovar envoie des e-mails, et lesquels.",
+      "aiLede": "Comment l’IA est configurée : la configuration de son serveur, ses agents, commandes et compétences.",
+      "groupStudio": "Studio",
+      "groupTeam": "Équipe",
+      "agents": "Agents et connexions",
+      "people": "Personnes",
+      "groupYou": "Vous",
+      "groupServer": "Serveur",
+      "contacts": "Contacts",
+      "contactsLede": "Les personnes hors du studio à qui il écrit : invités, sponsors, clients. Chacune peut se désabonner.",
+      "emails": "E-mails",
+      "emailsLede": "Les modèles que le studio écrit une fois et envoie à ses contacts, et ce qu’il a envoyé."
+    },
+    "settingsSectionBody": {
+      "studioMembersLede": "Les personnes se connectent avec une clé d’accès. Chacune a un rôle, et peut être limitée à certaines chaînes.",
+      "onlyOwnersAddMembers": "Seuls les propriétaires du studio ajoutent des membres et définissent les rôles.",
+      "roles": "Rôles et permissions",
+      "rolesLede": "Ce que chaque rôle peut faire. Un membre limité à certaines chaînes ne voit et n’agit que sur celles-ci.",
+      "connections": "Connexions",
+      "connectionsLede": "D’où viennent les vrais chiffres, les fichiers et les agents. Chaque connexion ici est en lecture seule vis-à-vis des réseaux sociaux.",
+      "studioMembers": "Membres du studio"
+    },
+    "contactsSection": {
+      "search": "Rechercher un contact",
+      "import": "Importer",
+      "addContact": "Ajouter un contact",
+      "none": "Aucun contact pour l’instant. Ajoutez-les un par un, ou importez une liste.",
+      "person": "PERSONNE",
+      "company": "SOCIÉTÉ",
+      "tags": "ÉTIQUETTES",
+      "unsubscribed": "Désabonné",
+      "count": {
+        "one": "{count} contact",
+        "other": "{count} contacts"
+      }
+    },
+    "contactPanel": {
+      "label": "Contact",
+      "newContact": "Nouveau contact",
+      "email": "E-mail",
+      "name": "Nom",
+      "company": "Société",
+      "tags": "Étiquettes",
+      "note": "Note",
+      "saved": "Contact enregistré",
+      "remove": "Retirer",
+      "removeTitle": "Retirer {who} ?",
+      "removeBody": "Il quitte les contacts. Les e-mails déjà envoyés restent dans l’historique.",
+      "unsubscribedOn": "Désabonné {when} : le studio ne lui écrira plus."
+    },
+    "contactImportPanel": {
+      "title": "Importer des contacts",
+      "paste": "Collez votre liste",
+      "help": "Une personne par ligne (Sam Lee <sam@example.com>), ou le CSV d’un tableur avec une ligne d’en-tête : email, name, company, tags.",
+      "found": {
+        "one": "{count} adresse trouvée",
+        "other": "{count} adresses trouvées"
+      },
+      "importN": {
+        "one": "Importer {count} contact",
+        "other": "Importer {count} contacts"
+      },
+      "done": "{added} ajoutés ; {skipped} ignorés (déjà contacts, ou pas des adresses)."
+    },
+    "contactPlaceholders": {
+      "firstName": "son prénom (ou « there »)",
+      "name": "son nom complet (ou « there »)",
+      "company": "sa société",
+      "email": "son adresse e-mail",
+      "org": "votre organisation ou studio",
+      "sender": "qui l’envoie",
+      "link": "le lien ajouté à l’envoi ; seul sur une ligne, un bouton"
+    },
+    "emailsSection": {
+      "notSetUp": "L’e-mail n’est pas configuré",
+      "setUpOwner": "Les modèles peuvent être écrits dès maintenant ; l’envoi demande le serveur mail dans Réglages › Mail.",
+      "setUpAskOwner": "Les modèles peuvent être écrits dès maintenant ; l’envoi demande que le propriétaire configure l’e-mail.",
+      "openMail": "Ouvrir Mail →",
+      "templates": "MODÈLES",
+      "newTemplate": "Nouveau modèle",
+      "noTemplates": "Aucun modèle pour l’instant. Écrivez-en un, ou laissez l’IA le rédiger.",
+      "edit": "[Modifier]",
+      "send": "[Envoyer]",
+      "sent": "ENVOYÉS · ENCORE {left} SUR {limit} AUJOURD’HUI",
+      "sentPlain": "ENVOYÉS",
+      "delete": "[Supprimer]"
+    },
+    "emailHistory": {
+      "queued": "En attente",
+      "sent": "Envoyé",
+      "failed": "Échec",
+      "unsubscribed": "Désabonné",
+      "none": "Rien n’a encore été envoyé."
+    },
+    "emailTemplatePanel": {
+      "label": "Modèle d’e-mail",
+      "newTemplate": "Nouveau modèle d’e-mail",
+      "writeWithAi": "Écrire avec l’IA",
+      "aiHelp": "Dites à qui il s’adresse et ce qu’il doit dire. L’IA écrit l’objet et le texte ; vous modifiez et enregistrez. Elle n’envoie jamais rien.",
+      "briefExample": "Rappeler à un invité le tournage demain à 10 h, lui demander d’apporter deux tenues",
+      "draft": "Rédiger",
+      "improve": "Réécrire",
+      "name": "Nom",
+      "nameHelp": "Seul le studio le voit.",
+      "subject": "Objet",
+      "body": "Texte",
+      "bodyHelp": "Une ligne vide commence un nouveau paragraphe. Un lien de désabonnement est ajouté en bas.",
+      "placeholders": "VARIABLES",
+      "preview": "APERÇU · UN CONTACT D’EXEMPLE",
+      "subjectColon": "Objet :",
+      "saved": "Modèle enregistré",
+      "send": "Envoyer…",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer « {name} » ?",
+      "deleteBody": "Le modèle disparaît. Les e-mails déjà envoyés restent dans l’historique.",
+      "draftStep1": "Lecture de la demande",
+      "draftStep2": "Recherche du bon ton",
+      "draftStep3": "Rédaction de l’objet",
+      "draftStep4": "Choix des mots",
+      "draftStep5": "Ajout des variables"
+    },
+    "emailSendPanel": {
+      "title": "Envoyer « {name} »",
+      "link": "Lien",
+      "linkHelp": "Facultatif : ce que {{link}} représente dans cet e-mail.",
+      "linkBad": "Un lien commence par https://",
+      "to": "À",
+      "search": "Rechercher",
+      "tag": "Étiquette",
+      "everyone": "Toutes les étiquettes",
+      "noContacts": "Aucun contact à qui écrire : ajoutez-en dans Réglages › Contacts.",
+      "allShown": "Choisir toutes les personnes affichées",
+      "allShownN": {
+        "one": "Toutes les personnes affichées ({count})",
+        "other": "Toutes les personnes affichées ({count})"
+      },
+      "count": {
+        "one": "{count} choisi · encore {left} autorisés aujourd’hui",
+        "other": "{count} choisis · encore {left} autorisés aujourd’hui"
+      },
+      "sendN": {
+        "one": "Envoyer à {count} personne",
+        "other": "Envoyer à {count} personnes"
+      },
+      "confirmTitle": {
+        "one": "Envoyer « {name} » à {count} personne ?",
+        "other": "Envoyer « {name} » à {count} personnes ?"
+      },
+      "confirmBody": "Ces personnes sont hors du studio. Chacune reçoit son propre e-mail, avec un lien pour se désabonner. Impossible d’annuler.",
+      "sending": {
+        "one": "Envoi de {count} e-mail",
+        "other": "Envoi de {count} e-mails"
+      },
+      "picked": {
+        "one": "{count} choisi",
+        "other": "{count} choisis"
+      }
     }
   },
   "shell": {
@@ -983,15 +1118,10 @@
       "fullScreenChatJ": "Discussion en plein écran (⌘⇧J)",
       "popOutChat": "Détacher la discussion",
       "collapseChatJ": "Réduire la discussion (⌘J)",
-      "aiChatName": "Discussion IA – {name}",
-      "connected": "Connecté",
-      "connecting": "Connexion…",
       "escToReturn": "Échap pour revenir",
       "dragDividerDoubleClick": "Faites glisser le séparateur · double-clic pour revenir à 45 %",
       "aiChatCollapsed": "Discussion IA (réduite)",
-      "openAiChatJ": "Ouvrir la discussion IA (⌘J)",
-      "aiServerConnected": "Serveur IA connecté",
-      "aiServerConnecting": "Connexion au serveur IA"
+      "openAiChatJ": "Ouvrir la discussion IA (⌘J)"
     },
     "commandPalette": {
       "askAiQuery": "Demander à l’IA « {query} »…",
@@ -1093,7 +1223,6 @@
       "studio": {
         "inbox": "Boîte de réception",
         "dashboard": "Tableau de bord",
-        "settings": "Réglages du studio",
         "library": "Bibliothèque",
         "calendar": "Calendrier des publications",
         "sprints": "Sprints"
@@ -1531,7 +1660,11 @@
       "title": "Titre",
       "previousPiece": "Pièce précédente",
       "nextPiece": "Pièce suivante",
-      "aboutThisPiece": "À propos de cette pièce"
+      "aboutThisPiece": "À propos de cette pièce",
+      "parts": "Parties de la pièce",
+      "partText": "Texte",
+      "partDetails": "Détails",
+      "partActivity": "Activité"
     },
     "pieceViewTabs": {
       "savedViews": "Vues enregistrées",
@@ -1553,7 +1686,9 @@
       "group": "GROUPER · ",
       "stageChannel": "ÉTAPE / CHAÎNE",
       "stageAndChannel": "Étape et chaîne",
-      "stageOnly": "Étape seulement"
+      "stageOnly": "Étape seulement",
+      "display": "AFFICHAGE",
+      "filtered": "Filtré"
     },
     "piecesBoard": {
       "aReviewStepApprove": "Une étape de relecture : approuver ou renvoyer",
@@ -1853,35 +1988,6 @@
       "youReInKovar": "Vous êtes dans kovar, mais pas encore dans ce studio",
       "askAnOwnerOr": "Demandez à un propriétaire ou un admin de vous ajouter dans Réglages du studio › Membres. Dès que c’est fait, cette page affiche le studio."
     },
-    "studioSettings": {
-      "studio": "STUDIO",
-      "itsNameAndWhere": "Son nom, et l’endroit où ses éléments sont gardés.",
-      "channels": "CHAÎNES",
-      "channels2": "Chaînes",
-      "whereTheStudioPosts": "Où le studio publie : les plateformes, la langue, l’objectif quotidien et le numéro courant de chaque chaîne.",
-      "pipeline": "Pipeline",
-      "theStagesEveryPiece": "Les étapes que traverse chaque pièce. Une étape de relecture attend une personne : approuver la fait avancer, renvoyer la ramène à l’étape choisie, avec votre note.",
-      "seriesFormats": "SÉRIES ET FORMATS",
-      "seriesFormats2": "Séries et formats",
-      "aSeriesIsA": "Une série est un type de pièce que votre studio fait encore et encore : sa chaîne, son format et les pages avec lesquelles commence une nouvelle pièce.",
-      "members": "MEMBRES",
-      "members2": "Membres",
-      "peopleSignInWith": "Les personnes se connectent avec une clé d’accès. Chacune a un rôle, et peut être limitée à certaines chaînes.",
-      "roles": "RÔLES",
-      "rolesPermissions": "Rôles et permissions",
-      "whatEachRoleMay": "Ce que chaque rôle peut faire. Un membre limité à certaines chaînes ne voit et n’agit que sur celles-ci.",
-      "connections": "CONNEXIONS",
-      "connections2": "Connexions",
-      "whereRealNumbersFiles": "D’où viennent les vrais chiffres, les fichiers et les agents. Chaque connexion ici est en lecture seule vis-à-vis des réseaux sociaux.",
-      "storage": "STOCKAGE",
-      "storage2": "Stockage",
-      "whereTheStudioS": "Où vivent les pages, fichiers et publications du studio.",
-      "settings": "RÉGLAGES",
-      "invite": " INVITER",
-      "onlyTheStudioS": "Seuls les propriétaires du studio ajoutent des membres et définissent les rôles.",
-      "agents": "Agents",
-      "aiThatWorksIn": "Une IA qui travaille dans le studio via le MCP de kovar, comme un membre avec son propre rôle. Aucun agent ne peut publier : kovar n’a pas d’outil de publication."
-    },
     "studioSetup": {
       "newStudio": "NOUVEAU STUDIO",
       "steps": "Étapes",
@@ -2107,6 +2213,72 @@
     "voiceClosed": "L’appel vocal s’est fermé (code {code})",
     "voiceKeptDropping": "L’appel vocal n’arrêtait pas de couper",
     "voiceNeedsKey": "La voix a besoin d’une clé Gemini : ajoutez GEMINI_API_KEY au .env de kovar et redémarrez-le.",
-    "aiHandleTaken": "@ai est l’IA de kovar : choisissez-en un autre"
+    "aiHandleTaken": "@ai est l’IA de kovar : choisissez-en un autre",
+    "unknownConversation": "Conversation inconnue",
+    "notAvailableThroughKovar": "Indisponible via kovar",
+    "unknownContact": "Contact inconnu",
+    "unknownTemplate": "Modèle inconnu",
+    "theAiIsOff": "L’IA est désactivée",
+    "emailNotSetUpFillInMail": "L’e-mail n’est pas configuré : remplissez Réglages › Mail",
+    "tooManyEmailsToday": "Cela fait {count} e-mails ; le studio peut encore en envoyer {left} aujourd’hui ({limit} par jour)",
+    "aiDraftFailed": "L’IA n’a pas pu rédiger le brouillon : {detail}"
+  },
+  "chat": {
+    "chatAssistantMessage": {
+      "copy": "Copier la réponse"
+    },
+    "chatComposer": {
+      "commands": "Commandes",
+      "placeholder": "Demandez à l’IA, ou tapez / pour une commande",
+      "message": "Message à l’IA",
+      "send": "Envoyer",
+      "stop": "Arrêter"
+    },
+    "chatForm": {
+      "choose": "Choisir…",
+      "send": "Envoyer",
+      "skip": "Passer"
+    },
+    "chatHeader": {
+      "untitled": "Nouvelle conversation",
+      "newChat": "Nouvelle conversation",
+      "model": "Modèle",
+      "agent": "Agent",
+      "deleteConversation": "Supprimer cette conversation",
+      "deleteTitle": "Supprimer « {title} » ?",
+      "deleteBody": "La conversation et tout son contenu sont supprimés définitivement. Vous seul pouviez la voir.",
+      "delete": "Supprimer",
+      "deleted": "Conversation supprimée"
+    },
+    "chatPermission": {
+      "title": "L’IA demande une autorisation",
+      "wantsTo": "L’IA veut : {action}",
+      "allowOnce": "Autoriser une fois",
+      "alwaysAllow": "Toujours autoriser",
+      "deny": "Refuser"
+    },
+    "chatThread": {
+      "empty": "Posez une question sur cet espace, ses pièces, ses fichiers ou ses tâches."
+    },
+    "chatTool": {
+      "running": "en cours",
+      "failed": "échec",
+      "done": "terminé",
+      "input": "ENTRÉE",
+      "output": "SORTIE"
+    },
+    "chatWorking": {
+      "step1": "Réflexion",
+      "step2": "Coup d’œil au studio",
+      "step3": "Préparation de la réponse",
+      "using": "Utilise {tool}"
+    },
+    "chatSteps": {
+      "working": "En cours",
+      "worked": {
+        "one": "Terminé · {count} étape",
+        "other": "Terminé · {count} étapes"
+      }
+    }
   }
 }

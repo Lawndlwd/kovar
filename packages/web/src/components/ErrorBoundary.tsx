@@ -34,7 +34,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!this.state.error) return this.props.children
     return (
       <div className="page col g16" role="alert">
-        <h1 className="display" style={{ fontSize: 28 }}>
+        <h1 className="display" style={{ fontSize: 'var(--fs-28)' }}>
           {t('components.errorBoundary.somethingWentWrong')}
         </h1>
         <p className="lede">{t('components.errorBoundary.thisViewHitAn')}</p>

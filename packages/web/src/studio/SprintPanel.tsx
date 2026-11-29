@@ -9,6 +9,7 @@ import { IconButton } from '../components/IconButton'
 import { TextArea } from '../components/TextArea'
 import { TextInput } from '../components/TextInput'
 import { addDays, ymd } from '../helpers/dates'
+import { focusOnOpen } from '../helpers/touch'
 import { usePanelEscape } from '../hooks/usePanelEscape'
 import { useStudioWrite } from '../hooks/useStudioWrite'
 import { t } from '../i18n/t'
@@ -97,7 +98,7 @@ export function SprintPanel({
       >
         <Field label={t('common.name')}>
           <TextInput
-            autoFocus
+            autoFocus={focusOnOpen}
             value={value.name}
             onChange={(e) => set({ name: e.target.value })}
             placeholder={t('studio.sprintPanel.n10kFollowers')}

@@ -24,6 +24,7 @@ export function Popover({
   open: boolean
   onClose: () => void
   align?: 'start' | 'end'
+  /** At least as wide as the anchor (a select's options under it). */
   matchWidth?: boolean
   className?: string
   style?: CSSProperties
@@ -39,12 +40,13 @@ export function Popover({
       const el = ref.current
       if (!a || !el) return null
       const h = el.offsetHeight
-      const w = matchWidth ? a.width : el.offsetWidth
+      // At least the anchor's width; wider when the options need it (kovar.css caps it to the screen).
+      const w = matchWidth ? Math.max(a.width, el.offsetWidth) : el.offsetWidth
       const below = window.innerHeight - a.bottom
       const top = below < h + 12 && a.top > below ? Math.max(8, a.top - h - 6) : a.bottom + 6
       let left = align === 'end' ? a.right - w : a.left
       left = keepInViewport(left, w)
-      return { top, left, ...(matchWidth ? { width: a.width } : {}) }
+      return { top, left, ...(matchWidth ? { minWidth: a.width } : {}) }
     },
     { enabled: open },
   )

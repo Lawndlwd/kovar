@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router'
 
 import { Loading } from '../components/Loading'
-import { canDo, isForbidden } from '../helpers/studio'
+import { isForbidden } from '../helpers/studio'
 import { wsUrl } from '../helpers/urls'
 import { useStudio } from '../hooks/useStudio'
 import { t } from '../i18n/t'
@@ -14,7 +14,7 @@ import { PiecesView } from './PiecesView'
 import { PieceView } from './PieceView'
 import { SprintsView } from './SprintsView'
 import { StudioNoAccess } from './StudioNoAccess'
-import { StudioSettings } from './StudioSettings'
+import { StudioSettingsRedirect } from './StudioSettingsRedirect'
 import { StudioSetup } from './StudioSetup'
 
 /** The studio pages under /w/:ws/studio: pieces, a piece, the Inbox and settings; the setup when there is no studio yet. */
@@ -52,16 +52,7 @@ export function StudioView() {
       <Route path="library" element={<LibraryView ws={ws} studio={studio} />} />
       <Route path="calendar" element={<CalendarView ws={ws} studio={studio} />} />
       <Route path="sprints" element={<SprintsView ws={ws} studio={studio} />} />
-      <Route
-        path="settings/:tab?"
-        element={
-          canDo(studio.me.role, 'configure') ? (
-            <StudioSettings ws={ws} studio={studio} />
-          ) : (
-            <Navigate to="../pieces" replace />
-          )
-        }
-      />
+      <Route path="settings/:tab?" element={<StudioSettingsRedirect ws={ws} />} />
       <Route path="*" element={<Navigate to="pieces" replace />} />
     </Routes>
   )

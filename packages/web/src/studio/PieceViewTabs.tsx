@@ -9,6 +9,7 @@ import { TextButton } from '../components/TextButton'
 import { TextInput } from '../components/TextInput'
 import { Toggle } from '../components/Toggle'
 import { type PieceFilter, type PieceView, filterCount, formatPlural, matches, viewOf } from '../helpers/pieceViews'
+import { useNarrow } from '../hooks/useNarrow'
 import { t } from '../i18n/t'
 import type { PieceSummary, StudioData } from '../types/studio'
 import { PiecesViewSwitch } from './PiecesViewSwitch'
@@ -69,67 +70,97 @@ export function PieceViewTabs({
     onFilter(out)
   }
   const count = filterCount(filter)
+  // A phone has no room for a row of tabs and buttons: a view picker, Filter, and Display for the rest.
+  const narrow = useNarrow()
+  const [displayOpen, setDisplayOpen] = useState(false)
+  const displayBtn = useRef<HTMLButtonElement>(null)
+  const groups = [
+    { on: true, label: t('studio.pieceViewTabs.stageAndChannel') },
+    { on: false, label: t('studio.pieceViewTabs.stageOnly') },
+  ]
+  const viewControls = (
+    <>
+      {current?.custom && (
+        <TextButton
+          aria-label={t('studio.pieceViewTabs.removeTheViewName', { name: current.name })}
+          onClick={() => onRemoveView(current.id)}
+        >
+          {t('studio.pieceViewTabs.removeView')}
+        </TextButton>
+      )}
+      {naming === null ? (
+        <TextButton
+          className="pv-add"
+          disabled={count === 0 || current !== undefined}
+          title={
+            count === 0 ? t('studio.pieceViewTabs.filterThePiecesFirst') : t('studio.pieceViewTabs.saveThisFilterAs')
+          }
+          onClick={() => setNaming('')}
+        >
+          {t('studio.pieceViewTabs.view')}
+        </TextButton>
+      ) : (
+        <TextInput
+          compact
+          autoFocus
+          style={{ width: 180 }}
+          value={naming}
+          placeholder={t('studio.pieceViewTabs.nameThisView')}
+          aria-label={t('studio.pieceViewTabs.nameOfTheNew')}
+          onChange={(e) => setNaming(e.target.value)}
+          onBlur={() => setNaming(null)}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setNaming(null)
+            if (e.key === 'Enter' && naming.trim()) {
+              onSaveView(naming.trim())
+              setNaming(null)
+            }
+          }}
+        />
+      )}
+    </>
+  )
 
   return (
     <div className="pv-row">
-      <div className="pv-tabs">
-        <Segmented
-          variant="tabs"
-          label={t('studio.pieceViewTabs.savedViews')}
-          value={current?.id ?? ''}
+      {narrow ? (
+        <Select
+          className="pv-views"
+          ariaLabel={t('studio.pieceViewTabs.savedViews')}
+          value={current?.id}
+          placeholder={t('studio.pieceViewTabs.filtered')}
           onChange={(id) => {
             const v = views.find((x) => x.id === id)
             if (v) onFilter(v.filter)
           }}
           options={views.map((v) => ({
             value: v.id,
-            label: (
-              <>
-                {v.name}
-                <span className="pv-n">{live.filter((p) => matches(p, v.filter)).length}</span>
-              </>
-            ),
+            label: `${v.name} · ${live.filter((p) => matches(p, v.filter)).length}`,
           }))}
         />
-        {current?.custom && (
-          <TextButton
-            aria-label={t('studio.pieceViewTabs.removeTheViewName', { name: current.name })}
-            onClick={() => onRemoveView(current.id)}
-          >
-            {t('studio.pieceViewTabs.removeView')}
-          </TextButton>
-        )}
-        {naming === null ? (
-          <TextButton
-            className="pv-add"
-            disabled={count === 0 || current !== undefined}
-            title={
-              count === 0 ? t('studio.pieceViewTabs.filterThePiecesFirst') : t('studio.pieceViewTabs.saveThisFilterAs')
-            }
-            onClick={() => setNaming('')}
-          >
-            {t('studio.pieceViewTabs.view')}
-          </TextButton>
-        ) : (
-          <TextInput
-            compact
-            autoFocus
-            style={{ width: 180 }}
-            value={naming}
-            placeholder={t('studio.pieceViewTabs.nameThisView')}
-            aria-label={t('studio.pieceViewTabs.nameOfTheNew')}
-            onChange={(e) => setNaming(e.target.value)}
-            onBlur={() => setNaming(null)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') setNaming(null)
-              if (e.key === 'Enter' && naming.trim()) {
-                onSaveView(naming.trim())
-                setNaming(null)
-              }
+      ) : (
+        <div className="pv-tabs">
+          <Segmented
+            variant="tabs"
+            label={t('studio.pieceViewTabs.savedViews')}
+            value={current?.id ?? ''}
+            onChange={(id) => {
+              const v = views.find((x) => x.id === id)
+              if (v) onFilter(v.filter)
             }}
+            options={views.map((v) => ({
+              value: v.id,
+              label: (
+                <>
+                  {v.name}
+                  <span className="pv-n">{live.filter((p) => matches(p, v.filter)).length}</span>
+                </>
+              ),
+            }))}
           />
-        )}
-      </div>
+          {viewControls}
+        </div>
+      )}
       <span className="grow" />
       <Button
         ref={filterBtn}
@@ -202,38 +233,75 @@ export function PieceViewTabs({
           )}
         </div>
       </Popover>
-      {view === 'board' && (
+      {narrow ? (
         <>
           <Button
-            ref={groupBtn}
+            ref={displayBtn}
             size="sm"
             className="pv-btn"
-            aria-expanded={groupOpen}
-            onClick={() => setGroupOpen((o) => !o)}
+            aria-expanded={displayOpen}
+            onClick={() => setDisplayOpen((o) => !o)}
           >
-            {t('studio.pieceViewTabs.group')}
-            {byChannel ? t('studio.pieceViewTabs.stageChannel') : t('common.stage')}
+            {t('studio.pieceViewTabs.display')}
           </Button>
-          <Popover anchor={groupBtn} open={groupOpen} onClose={() => setGroupOpen(false)} align="end" role="menu">
-            {[
-              { on: true, label: t('studio.pieceViewTabs.stageAndChannel') },
-              { on: false, label: t('studio.pieceViewTabs.stageOnly') },
-            ].map((g) => (
-              <MenuItem
-                key={g.label}
-                on={byChannel === g.on}
-                onClick={() => {
-                  onGroup(g.on)
-                  setGroupOpen(false)
-                }}
-              >
-                {g.label}
-              </MenuItem>
-            ))}
+          <Popover
+            anchor={displayBtn}
+            open={displayOpen}
+            onClose={() => setDisplayOpen(false)}
+            align="end"
+            className="menu pv-pop"
+          >
+            <div className="col g12">
+              <PiecesViewSwitch ws={ws} view={view} onView={onView} />
+              {view === 'board' && (
+                <div className="col">
+                  {groups.map((g) => (
+                    <MenuItem key={g.label} on={byChannel === g.on} onClick={() => onGroup(g.on)}>
+                      {g.label}
+                    </MenuItem>
+                  ))}
+                </div>
+              )}
+              <div className="row g8 wrap">{viewControls}</div>
+            </div>
           </Popover>
         </>
+      ) : (
+        <>
+          {view === 'board' && (
+            <>
+              <Button
+                ref={groupBtn}
+                size="sm"
+                className="pv-btn"
+                aria-expanded={groupOpen}
+                onClick={() => setGroupOpen((o) => !o)}
+              >
+                {t('studio.pieceViewTabs.group')}
+                {byChannel ? t('studio.pieceViewTabs.stageChannel') : t('common.stage')}
+              </Button>
+              <Popover anchor={groupBtn} open={groupOpen} onClose={() => setGroupOpen(false)} align="end" role="menu">
+                {[
+                  { on: true, label: t('studio.pieceViewTabs.stageAndChannel') },
+                  { on: false, label: t('studio.pieceViewTabs.stageOnly') },
+                ].map((g) => (
+                  <MenuItem
+                    key={g.label}
+                    on={byChannel === g.on}
+                    onClick={() => {
+                      onGroup(g.on)
+                      setGroupOpen(false)
+                    }}
+                  >
+                    {g.label}
+                  </MenuItem>
+                ))}
+              </Popover>
+            </>
+          )}
+          <PiecesViewSwitch ws={ws} view={view} onView={onView} />
+        </>
       )}
-      <PiecesViewSwitch ws={ws} view={view} onView={onView} />
     </div>
   )
 }

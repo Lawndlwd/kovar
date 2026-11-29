@@ -42,7 +42,6 @@ const PAGES: Array<[string, string]> = [
   [t('shell.helpers.studio.calendar'), 'studio/calendar'],
   [t('shell.helpers.studio.sprints'), 'studio/sprints'],
   [t('shell.helpers.studio.library'), 'studio/library'],
-  [t('shell.helpers.studio.settings'), 'studio/settings'],
   ...(FEATURES.ai
     ? ([
         [t('common.memory'), 'memory'],

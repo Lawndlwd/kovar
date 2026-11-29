@@ -7,6 +7,7 @@ import { Loading } from '../components/Loading'
 import { Page } from '../components/Page'
 import { PageBar } from '../components/PageBar'
 import { PageBody } from '../components/PageBody'
+import { Segmented } from '../components/Segmented'
 import { Tag } from '../components/Tag'
 import { TextArea } from '../components/TextArea'
 import { aspectRatio, timecode } from '../helpers/format'
@@ -51,6 +52,8 @@ export function PieceView({ ws, studio }: { ws: string; studio: StudioData }) {
   const [pausedAt, setPausedAt] = useState<number | null>(null)
   const [postsOpen, setPostsOpen] = useState(false)
   const [meta, setMeta] = useState<{ ratio: string; length: string } | null>(null)
+  // On a phone the page shows one part at a time (kovar.css hides the others; a wide page shows all).
+  const [part, setPart] = useState<'text' | 'details' | 'activity'>('text')
 
   if (isLoading) return <Loading />
   if (isForbidden(error)) return <PieceNoAccess ws={ws} id={id} studio={studio} message={error.message} />
@@ -135,7 +138,7 @@ export function PieceView({ ws, studio }: { ws: string; studio: StudioData }) {
                 aria-label={t('studio.pieceView.title')}
                 className="title-in piece-title piece-title-area"
                 rows={1}
-                autoGrow={80}
+                autoGrow={400}
                 value={title ?? piece.title}
                 onChange={(e) => setTitle(e.target.value.replaceAll('\n', ' '))}
                 onBlur={saveTitle}
@@ -187,7 +190,20 @@ export function PieceView({ ws, studio }: { ws: string; studio: StudioData }) {
         </PageBar>
       }
     >
-      <PageBody columns className="piece-body">
+      <PageBody columns className={`piece-body show-${part}`}>
+        <div className="piece-parts">
+          <Segmented
+            variant="joined"
+            label={t('studio.pieceView.parts')}
+            value={part}
+            onChange={setPart}
+            options={[
+              { value: 'text', label: t('studio.pieceView.partText') },
+              { value: 'details', label: t('studio.pieceView.partDetails') },
+              { value: 'activity', label: t('studio.pieceView.partActivity') },
+            ]}
+          />
+        </div>
         <section className="piece-main">
           <div className="piece-work">
             <PieceFigure

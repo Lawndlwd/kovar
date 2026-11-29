@@ -1,160 +1,111 @@
-import type { ReactNode } from 'react'
-import { Navigate, useLocation, useParams, useSearchParams } from 'react-router'
+import { useState } from 'react'
+import { Link, Navigate, useLocation, useParams } from 'react-router'
 
-import { ButtonLink } from '../components/ButtonLink'
-import { Card } from '../components/Card'
+import { Button } from '../components/Button'
+import { Loading } from '../components/Loading'
 import { Page } from '../components/Page'
 import { PageBar } from '../components/PageBar'
 import { PageBody } from '../components/PageBody'
 import { PageColumn } from '../components/PageColumn'
-import { Segmented } from '../components/Segmented'
 import { FEATURES } from '../helpers/features'
+import { landingSection, sectionFrom, settingsMenu, type SettingsAccess } from '../helpers/settingsSections'
+import { canDo } from '../helpers/studio'
 import { wsUrl } from '../helpers/urls'
-import { useMail } from '../hooks/useMail'
+import { useNarrow } from '../hooks/useNarrow'
+import { useSettingsPanel } from '../hooks/useSettingsPanel'
+import { useStudio } from '../hooks/useStudio'
 import { useCurrentUser } from '../hooks/useUsers'
 import { t, language } from '../i18n/t'
-import { useShell } from '../shell/ShellContext'
-import type { Theme } from '../types/shell'
-import { ChatAppearance } from './ChatAppearance'
-import { LanguageCard } from './LanguageCard'
-import { MailSection } from './MailSection'
-import { MailTemplatePanel } from './MailTemplatePanel'
-import { OrgCard } from './OrgCard'
-import { SecurityPanel } from './SecurityPanel'
+import { IconChevDown, IconPlus } from '../icons'
+import { StudioInvite } from '../studio/StudioInvite'
+import { SECTION_TEXT } from './sectionText'
 import { SettingsNav } from './SettingsNav'
-import { UsersPanel } from './UsersPanel'
+import { SettingsSectionBody } from './SettingsSectionBody'
 
-type SectionId = 'general' | 'team' | 'mail' | 'security' | 'ai'
-
-type Section = { id: SectionId; label: string; lede: string; ownerOnly?: boolean }
-
-const SECTIONS: Section[] = [
-  { id: 'general', label: t('settings.settingsView.general'), lede: t('settings.settingsView.howKovarLooksIn') },
-  { id: 'team', label: t('settings.settingsView.team'), lede: t('settings.settingsView.whoIsInThe') },
-  {
-    id: 'mail',
-    label: t('settings.settingsView.mail'),
-    lede: t('settings.settingsView.howKovarSendsEmail'),
-    ownerOnly: true,
-  },
-  {
-    id: 'security',
-    label: t('settings.settingsView.security'),
-    lede: t('settings.settingsView.yourPasskeysRecoveryCodes'),
-  },
-  ...(FEATURES.ai ? [{ id: 'ai' as const, label: t('common.ai'), lede: t('settings.settingsView.howTheAiIs') }] : []),
-]
-
-/** Settings, one section per page: /w/:ws/settings/:section. */
+/**
+ * Settings, all on one page: your own (how kovar looks, your sign-in), the studio's (for those who
+ * run it), the team, and the server's (for the owner). One section at a time: /w/:ws/settings/:section.
+ */
 export function SettingsView() {
-  const { ws = '', section = '' } = useParams()
+  const { ws = '', section } = useParams()
   const { search } = useLocation()
-  const [params, setParams] = useSearchParams()
   const me = useCurrentUser()
-  const sections = SECTIONS.filter((s) => !s.ownerOnly || me?.role === 'owner')
-  const current = sections.find((s) => s.id === section)
-  // Settings › Mail opens an email's template beside the page (?template=invite).
-  const openKind = current?.id === 'mail' ? params.get('template') : null
-  const openTemplate = useMail(openKind !== null).settings.data?.templates.find(
-    (template) => template.kind === openKind,
-  )
-  // /settings, or a section that doesn't exist (or isn't yours), opens the first one.
-  if (!current) return <Navigate to={`${wsUrl(ws, `settings/${sections[0]?.id ?? 'general'}`)}${search}`} replace />
+  const studioQuery = useStudio(ws)
+  const studio = studioQuery.data ?? undefined
+  const [inviting, setInviting] = useState(false)
+  const access: SettingsAccess = {
+    configureStudio: !!studio && canDo(studio.me.role, 'configure'),
+    owner: me?.role === 'owner',
+    ai: FEATURES.ai,
+  }
+  const menu = settingsMenu(access)
+  const asked = sectionFrom(section)
+  const current = asked !== undefined && menu.some((g) => g.sections.includes(asked)) ? asked : undefined
+  const side = useSettingsPanel(current ?? 'general', ws)
+  // A phone opens Settings on the list of sections, and a section with a way back to it.
+  const narrow = useNarrow()
+  // Who may see the studio's sections is known once the studio is read.
+  if (studioQuery.isLoading) return <Loading />
+  // /settings, an old name (members, team…), or a section that isn't yours: where it belongs.
+  if (!current && narrow && section === undefined)
+    return (
+      <Page
+        bar={
+          <PageBar
+            path={[(studio?.studio.name ?? ws).toLocaleUpperCase(language), t('settings.settingsView.settings')]}
+            title={t('common.settings')}
+          />
+        }
+      >
+        <PageBody>
+          <SettingsNav ws={ws} current={undefined} menu={menu} className="settings-index" />
+        </PageBody>
+      </Page>
+    )
+  if (!current) return <Navigate to={`${wsUrl(ws, `settings/${landingSection(access)}`)}${search}`} replace />
+  if (current !== section) return <Navigate to={`${wsUrl(ws, `settings/${current}`)}${search}`} replace />
 
+  const text = SECTION_TEXT[current]
+  const canInvite = current === 'people' && !!studio && canDo(studio.me.role, 'members')
   return (
     <Page
       bar={
         <PageBar
-          path={[
-            ws.toLocaleUpperCase(language),
-            t('settings.settingsView.settings'),
-            current.label.toLocaleUpperCase(language),
-          ]}
-          title={current.label}
-          sub={current.lede}
-        />
+          path={
+            narrow
+              ? [
+                  <Link key="back" className="pagebar-link pagebar-back" to={wsUrl(ws, 'settings')}>
+                    <IconChevDown size={14} className="ic-dir" style={{ rotate: '90deg' }} />
+                    {t('settings.settingsView.settings')}
+                  </Link>,
+                  text.label.toLocaleUpperCase(language),
+                ]
+              : [
+                  (studio?.studio.name ?? ws).toLocaleUpperCase(language),
+                  t('settings.settingsView.settings'),
+                  text.label.toLocaleUpperCase(language),
+                ]
+          }
+          title={text.label}
+          sub={text.lede}
+        >
+          {canInvite && (
+            <Button variant="primary" onClick={() => setInviting(true)}>
+              <IconPlus size={13} />
+              {t('settings.settingsView.invite')}
+            </Button>
+          )}
+        </PageBar>
       }
-      panel={
-        openTemplate ? (
-          <MailTemplatePanel key={openTemplate.kind} template={openTemplate} onClose={() => setParams({})} />
-        ) : undefined
-      }
+      panel={side.panel}
     >
       <PageBody columns className="settings-layout">
-        <SettingsNav ws={ws} current={current.id} sections={sections} />
+        {!narrow && <SettingsNav ws={ws} current={current} menu={menu} />}
         <PageColumn className="settings-body col g24">
-          <SectionBody
-            id={current.id}
-            ws={ws}
-            owner={me?.role === 'owner'}
-            onOpenTemplate={(kind) => setParams({ template: kind })}
-          />
+          <SettingsSectionBody id={current} ws={ws} studio={studio} owner={access.owner} onOpen={side.open} />
         </PageColumn>
       </PageBody>
+      {inviting && studio && <StudioInvite ws={ws} studio={studio} onClose={() => setInviting(false)} />}
     </Page>
-  )
-}
-
-function SectionBody({
-  id,
-  ws,
-  owner,
-  onOpenTemplate,
-}: {
-  id: SectionId
-  ws: string
-  owner: boolean
-  onOpenTemplate: (kind: string) => void
-}): ReactNode {
-  switch (id) {
-    case 'general':
-      return <GeneralSection />
-    case 'team':
-      return (
-        <>
-          <OrgCard canEdit={owner} />
-          <UsersPanel />
-        </>
-      )
-    case 'mail':
-      return <MailSection onOpen={onOpenTemplate} />
-    case 'security':
-      return <SecurityPanel />
-    case 'ai':
-      return (
-        <Card title={t('settings.settingsView.aiServer')} meta={t('settings.settingsView.opencodeJsonAgentsCommands')}>
-          <div className="row between wrap g12">
-            <span className="small muted">{t('settings.settingsView.theConfigEveryChat')}</span>
-            <ButtonLink size="sm" to={wsUrl(ws, 'opencode')}>
-              {t('settings.settingsView.openOpencode')}
-            </ButtonLink>
-          </div>
-        </Card>
-      )
-  }
-}
-
-function GeneralSection() {
-  const shell = useShell()
-  return (
-    <>
-      <Card title={t('settings.settingsView.appearance')} meta={t('settings.settingsView.thisBrowser')}>
-        <div className="row between wrap g12">
-          <span className="small muted">{t('settings.settingsView.followTheSystemOr')}</span>
-          <Segmented<Theme>
-            label={t('common.theme')}
-            value={shell.theme}
-            onChange={shell.setTheme}
-            options={[
-              { value: 'system', label: t('settings.settingsView.system') },
-              { value: 'light', label: t('settings.settingsView.light') },
-              { value: 'dark', label: t('settings.settingsView.dark') },
-            ]}
-          />
-        </div>
-      </Card>
-      <LanguageCard />
-      <ChatAppearance />
-    </>
   )
 }

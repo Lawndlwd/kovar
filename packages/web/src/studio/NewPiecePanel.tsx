@@ -10,6 +10,7 @@ import { TextInput } from '../components/TextInput'
 import { ymd } from '../helpers/dates'
 import { formatLabel, mentionPeople, sameTitle, stageNameOf } from '../helpers/studio'
 import { currentSprint } from '../helpers/studioPlan'
+import { focusOnOpen } from '../helpers/touch'
 import { wsUrl } from '../helpers/urls'
 import { useNow } from '../hooks/useNow'
 import { usePanelEscape } from '../hooks/usePanelEscape'
@@ -102,7 +103,7 @@ export function NewPiecePanel({
           <label className="np-field">
             <span className="dash-k">{t('studio.newPiecePanel.title')}</span>
             <TextInput
-              autoFocus
+              autoFocus={focusOnOpen}
               className="np-title"
               value={title}
               invalid={!!taken}
@@ -217,7 +218,7 @@ export function NewPiecePanel({
       )}
       {studio.series.length > 0 && (
         <div className="np-foot">
-          <span className="dash-k">{t('studio.newPiecePanel.toCreateEscTo')}</span>
+          <span className="dash-k kbd-hint">{t('studio.newPiecePanel.toCreateEscTo')}</span>
           <Button
             type="submit"
             form="new-piece"
