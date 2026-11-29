@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express'
 
-// opencode v2's web UI registers /sw.js with scope "/". Sharing zync's origin, its worker answers
+// opencode v2's web UI registers /sw.js with scope "/". Sharing kovar's origin, its worker answers
 // every navigation (/, /w/*, /login) with opencode's own index.html, before the request reaches the
-// server. So zync answers /sw.js itself with a worker that replaces it and handles nothing.
+// server. So kovar answers /sw.js itself with a worker that replaces it and handles nothing.
 //
 // It stays registered, without a fetch listener, because opencode registers /sw.js on each load:
 // unregistering would only repeat this on every chat frame. opencode's precache is the sign that

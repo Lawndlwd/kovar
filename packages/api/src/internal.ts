@@ -1,14 +1,19 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
+import type { DatabaseSync } from 'node:sqlite'
 
+import { UserStore } from '@kovar/db'
 import express, { type NextFunction, type Request, type Response } from 'express'
 
-import type { Connections } from './connections/service.js'
 import { errorHandler } from './middleware/error-handler.js'
+import type { Actor } from './studio/context.js'
+import type { FileStorage } from './studio/file-storage.js'
+import { studioRoutes } from './studio/routes.js'
 
-// The api's internal side: what the product's AI reads through its MCP tools (packages/jobs
-// connections/client.ts). A separate app on its own port (ZYNC_INTERNAL_PORT, 3002), reachable
+// The api's internal side: what the product's AI reaches through its MCP tools (packages/jobs
+// connections/client.ts). A separate app on its own port (KOVAR_INTERNAL_PORT, 3002), reachable
 // only on the compose network: the Cloudflare tunnel points at the public port, never this one.
-// Every request carries ZYNC_INTERNAL_TOKEN. Read-only: nothing here writes to any service.
+// Every request carries KOVAR_INTERNAL_TOKEN. The AI reads the team (read-only) and works in the
+// studios as the agent "ai", through the same routes the web uses: it never opens the database.
 
 const digest = (s: string) => createHash('sha256').update(s).digest()
 
@@ -26,58 +31,29 @@ function bearer(token: string) {
   }
 }
 
-const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined)
+/** The studios, for the AI: it works in any of them as the agent "ai" (studio/access.ts says what it may do). */
+export type InternalStudio = { workspacesRoot: string; files: { storage: FileStorage; maxUpload: number } }
 
-export function internalApp(connections: Connections, token: string) {
+const AI: Actor = { id: 'ai', name: 'AI', role: 'member', agent: { studioId: null } }
+
+export function internalApp(token: string, db?: DatabaseSync, studio?: InternalStudio) {
   const app = express()
   app.disable('x-powered-by')
   app.use(bearer(token))
-
-  app.get('/internal/connections', async (_req, res) => {
-    res.json(await connections.list())
-  })
-
-  app.get('/internal/mail', async (req, res) => {
-    const limit = Number(req.query.limit)
-    res.json(
-      await connections.mail({
-        since: str(req.query.since),
-        query: str(req.query.query),
-        connection: str(req.query.connection),
-        limit: Number.isFinite(limit) ? limit : undefined,
-      }),
+  if (db && studio) {
+    app.set('workspacesRoot', studio.workspacesRoot)
+    app.use(
+      '/internal/ws/:ws/studio',
+      studioRoutes(db, () => AI, studio.files),
     )
-  })
+  }
 
-  app.get('/internal/mail/:connection/:id', async (req, res) => {
-    res.json(await connections.readMail(req.params.connection, req.params.id))
-  })
-
-  app.get('/internal/events', async (req, res) => {
-    res.json(await connections.events(str(req.query.from) ?? '', str(req.query.to) ?? ''))
-  })
-
-  app.get('/internal/messages', async (req, res) => {
-    const provider = req.query.provider
-    res.json(
-      await connections.messages({
-        since: str(req.query.since),
-        provider: provider === 'slack' || provider === 'telegram' ? provider : undefined,
-        connection: str(req.query.connection),
-      }),
-    )
-  })
-
-  app.get('/internal/chats', async (req, res) => {
-    res.json(await connections.chats(str(req.query.connection)))
-  })
-
-  app.get('/internal/chats/:connection/:chat', async (req, res) => {
-    const limit = Number(req.query.limit)
-    res.json(
-      await connections.readChat(req.params.connection, req.params.chat, Number.isFinite(limit) ? limit : undefined),
-    )
-  })
+  if (db) {
+    const users = new UserStore(db)
+    app.get('/internal/users', (_req, res) => {
+      res.json(users.list().map((u) => ({ id: u.id, name: u.name, role: u.role })))
+    })
+  }
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Not found' })

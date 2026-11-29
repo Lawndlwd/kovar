@@ -8,7 +8,7 @@ import {
   requestRun,
   validateJob,
   writeJob,
-} from '@zync/jobs'
+} from '@kovar/jobs'
 import express, { Router } from 'express'
 
 import { JobPatchBody } from './body.js'

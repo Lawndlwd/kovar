@@ -1,38 +1,45 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
+import type { DatabaseSync } from 'node:sqlite'
 
-import { createWorkspace, defaultTimezone, listWorkspaces, type OpencodeClient } from '@zync/jobs'
+import { MailStore, SettingsStore } from '@kovar/db'
+import { createWorkspace, defaultTimezone, listWorkspaces, type OpencodeClient } from '@kovar/jobs'
 import express from 'express'
 
-import { guard } from './auth/guard.js'
+import { guard, userOf } from './auth/guard.js'
 import { pageCsp, securityHeaders } from './auth/headers.js'
 import { authRoutes } from './auth/routes.js'
 import type { Auth } from './auth/service.js'
-import { becomingRoutes } from './becoming-routes.js'
-import { boardsRoutes } from './boards-routes.js'
 import { WorkspaceBody } from './body.js'
-import { briefsRoutes } from './briefs-routes.js'
-import { calendarRoutes } from './calendar-routes.js'
 import { chatRoutes } from './chat-routes.js'
-import { connectionsRoutes } from './connections-routes.js'
-import type { Connections } from './connections/service.js'
-import { eventsHandler } from './events.js'
-import { fsRoutes } from './fs-routes.js'
+import { createEventsHandler } from './events.js'
 import { jobsRoutes } from './jobs-routes.js'
-import { globalMemoryRoutes, personNotesRoutes, workspaceMemoryRoutes } from './memory-routes.js'
+import { createMailer, type Transport } from './mail/mailer.js'
+import { mailRoutes } from './mail/routes.js'
+import { secretKey } from './mail/seal.js'
+import { globalMemoryRoutes, workspaceMemoryRoutes } from './memory-routes.js'
 import { errorHandler } from './middleware/error-handler.js'
+import { requestLog } from './middleware/request-log.js'
 import { opencodeProxy } from './opencode-proxy.js'
 import { opencodeRoutes, type RestartTiming } from './opencode-routes.js'
 import { opencodeSwReplacement } from './opencode-sw.js'
-import { peopleRoutes } from './people-routes.js'
+import { orgRoutes } from './org-routes.js'
+import { DEFAULT_FEATURES, type Features } from './settings.js'
 import { appFallback } from './spa.js'
-import { trainingRoutes } from './training-routes.js'
+import { studioActor } from './studio/agent-actor.js'
+import type { Actor } from './studio/context.js'
+import { diskStorage, type FileStorage } from './studio/file-storage.js'
+import { studioRoutes } from './studio/routes.js'
 
-/** zync's own REST API. Namespaced so the root stays free for opencode's UI (see opencode-proxy). */
-const API = '/zync/api'
+/** kovar's own REST API. Namespaced so the root stays free for opencode's UI (see opencode-proxy). */
+const API = '/kovar/api'
 
 export type AppOptions = {
   workspacesRoot: string
+  /** What's on (the AI, the voice) and the studio options the web app offers (default: all on). */
+  features?: Features
+  /** How email leaves (tests replace SMTP). */
+  mailTransport?: Transport
   webDist?: string
   /** Forward opencode's web UI and API through this app (internal URL, e.g. http://opencode:4096). */
   opencodeUrl?: string
@@ -42,31 +49,66 @@ export type AppOptions = {
   opencodeConfigPath?: string
   opencodeClient?: OpencodeClient
   restartTiming?: RestartTiming
-  /** zync's own opencode skills (opencode/skills), copied into the config folder at start-up. */
+  /** kovar's own opencode skills (ai-server/skills), copied into the config folder at start-up. */
   opencodeSkillsDir?: string
   /**
    * Sign-in and the request guard. Without it every request is let through: only for tests and
-   * `ZYNC_INSECURE_DEV` on localhost (see index.ts).
+   * `KOVAR_INSECURE_DEV` on localhost (see index.ts).
    */
   auth?: Auth
-  /** Connected accounts (Settings → Connections). */
-  connections?: Connections
+  /** One JSON log line per request (off in tests). */
+  logRequests?: boolean
+  /**
+   * Insecure dev only (no `auth`): the studio database and the one local user every request acts
+   * as. With `auth`, studios live in its database and the signed-in user acts.
+   */
+  devStudio?: { db: DatabaseSync; actor: Actor }
+  /** Where studio Library files go (default: a `media` folder next to the workspaces root). */
+  library?: FileStorage
+  /** The largest file the Library takes, in bytes (default 5 GB). */
+  maxUpload?: number
 }
 
 export function createApp(opts: AppOptions) {
+  const features = opts.features ?? DEFAULT_FEATURES
   const app = express()
   app.disable('x-powered-by')
   app.set('workspacesRoot', opts.workspacesRoot)
+  if (opts.logRequests) app.use(requestLog)
   const { auth } = opts
   if (auth) {
     // First, before any route: nothing is served to a request that doesn't pass the guard.
     app.use(securityHeaders(auth.cfg.origin.startsWith('https:')))
     app.use(guard(auth))
-    app.use(`${API}/auth`, authRoutes(auth))
+    // Email (Settings › Mail): invites go out with it. Its password is sealed with a key file next to the database.
+    const mailKey = secretKey(auth.cfg.dir)
+    const settings = new SettingsStore(auth.db)
+    const mailer = createMailer(new MailStore(auth.db), mailKey, {
+      orgName: () => settings.orgName(),
+      transport: opts.mailTransport,
+    })
+    app.use(`${API}/org`, express.json(), orgRoutes(auth, settings))
+    app.use(`${API}/auth`, authRoutes(auth, mailer))
+    app.use(`${API}/mail`, express.json(), mailRoutes(auth, mailer, mailKey))
   }
 
+  // Public (see guard.ts) so it says nothing but up or down: down when the database can't be read.
   app.get(`${API}/health`, (_req, res) => {
-    res.json({ ok: true })
+    try {
+      auth?.db.prepare('SELECT 1').get()
+      res.json({ ok: true })
+    } catch {
+      res.status(503).json({ ok: false })
+    }
+  })
+
+  // Read by the browser before the app starts (index.html), so what's off is never drawn. Public: it
+  // says only which features are on, and the sign-in page loads it too.
+  app.get(`${API}/config.js`, (_req, res) => {
+    res
+      .type('text/javascript')
+      .set('cache-control', 'no-cache')
+      .send(`window.__KOVAR__ = ${JSON.stringify(features)}\n`)
   })
 
   app.get(`${API}/config`, (_req, res) => {
@@ -81,21 +123,44 @@ export function createApp(opts: AppOptions) {
     res.status(201).json(await createWorkspace(WorkspaceBody.parse(req.body).name, opts.workspacesRoot))
   })
 
-  app.use(`${API}/people`, peopleRoutes(opts.workspacesRoot))
-  app.use(`${API}/people`, personNotesRoutes(opts.workspacesRoot))
-  app.use(`${API}/memory`, globalMemoryRoutes(opts.workspacesRoot))
-  app.use(`${API}/ws/:ws/memory`, workspaceMemoryRoutes(opts.workspacesRoot))
-  app.use(`${API}/ws/:ws/boards`, boardsRoutes())
-  app.use(`${API}/ws/:ws/calendar`, calendarRoutes())
-  app.use(`${API}/ws/:ws/briefs`, briefsRoutes())
-  app.use(`${API}/ws/:ws/becoming`, becomingRoutes(opts.connections, opts.opencodeClient))
-  app.use(`${API}/ws/:ws/training`, trainingRoutes(opts.opencodeClient))
-  app.use(`${API}/ws/:ws/chat`, chatRoutes(opts.opencodeClient))
-  if (opts.connections) app.use(`${API}/connections`, connectionsRoutes(opts.connections))
-  app.use(`${API}/ws/:ws`, fsRoutes())
-  app.use(`${API}/ws/:ws/jobs`, jobsRoutes())
-  app.get(`${API}/ws/:ws/events`, eventsHandler)
-  if (opts.opencodeConfigPath)
+  // The AI's parts: its memory, the chat, jobs and its config. Without the AI they don't exist.
+  if (features.ai) {
+    app.use(`${API}/memory`, globalMemoryRoutes(opts.workspacesRoot))
+    app.use(`${API}/ws/:ws/memory`, workspaceMemoryRoutes(opts.workspacesRoot))
+    app.use(`${API}/ws/:ws/chat`, chatRoutes(opts.opencodeClient))
+  }
+  const library = opts.library ?? diskStorage(path.resolve(opts.workspacesRoot, '../media'))
+  const files = { storage: library, maxUpload: opts.maxUpload ?? 5 * 1024 ** 3, checkpoints: features.checkpoints }
+  // Where studio files go (Studio settings › Storage): a bucket's name, never its keys.
+  app.get(`${API}/storage`, (_req, res) => {
+    res.json({ files: library.kind, bucket: library.kind === 's3' ? library.bucket : null })
+  })
+  if (auth)
+    app.use(
+      `${API}/ws/:ws/studio`,
+      studioRoutes(
+        auth.db,
+        studioActor(auth.db, (req) => {
+          const u = userOf(auth, req)
+          return u ? { id: u.id, name: u.name, role: u.role } : undefined
+        }),
+        files,
+      ),
+    )
+  else if (opts.devStudio) {
+    const { db, actor } = opts.devStudio
+    app.use(
+      `${API}/ws/:ws/studio`,
+      studioRoutes(
+        db,
+        studioActor(db, () => actor),
+        files,
+      ),
+    )
+  }
+  if (features.ai) app.use(`${API}/ws/:ws/jobs`, jobsRoutes())
+  app.get(`${API}/ws/:ws/events`, createEventsHandler())
+  if (features.ai && opts.opencodeConfigPath)
     app.use(
       `${API}/opencode`,
       opencodeRoutes(opts.opencodeConfigPath, opts.opencodeClient, opts.restartTiming, opts.opencodeSkillsDir),
@@ -108,10 +173,14 @@ export function createApp(opts: AppOptions) {
   app.get('/sw.js', opencodeSwReplacement)
 
   const web = opts.webDist && existsSync(opts.webDist) ? opts.webDist : null
-  const proxy = opts.opencodeUrl ? opencodeProxy(opts.opencodeUrl, opts.opencodeAuth) : null
-  if (web) app.use('/zync/assets', express.static(path.join(web, 'zync/assets'), { immutable: true, maxAge: '1y' }))
+  const proxy = features.ai && opts.opencodeUrl ? opencodeProxy(opts.opencodeUrl, opts.opencodeAuth) : null
+  if (web) app.use('/kovar/assets', express.static(path.join(web, 'kovar/assets'), { immutable: true, maxAge: '1y' }))
+  // The app icon (web/public), on the paths browsers and phones ask for; public, for the sign-in page too.
+  for (const icon of ['favicon.svg', 'apple-touch-icon.png'])
+    if (web) app.get(`/${icon}`, (_req, res) => res.sendFile(path.join(web, icon), { maxAge: '1d' }))
 
-  const csp = auth && web ? pageCsp(path.join(web, 'index.html')) : undefined
+  const mediaHosts = library.kind === 's3' ? [library.origin] : []
+  const csp = auth && web ? pageCsp(path.join(web, 'index.html'), mediaHosts) : undefined
   app.use(appFallback(web, proxy, csp))
   app.use(errorHandler)
 

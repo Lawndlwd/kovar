@@ -2,13 +2,13 @@ import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { parseFrontmatter } from '@zync/jobs'
+import { parseFrontmatter } from '@kovar/jobs'
 import { describe, expect, it } from 'vitest'
 
-// zync's own opencode skills must have valid YAML frontmatter, or opencode (and the OpenCode page)
+// kovar's own opencode skills must have valid YAML frontmatter, or opencode (and the OpenCode page)
 // can't read them. A plain value containing ": " is the usual trap: quote it.
 
-const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../opencode/skills')
+const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../ai-server/skills')
 
 describe('built-in skills', () => {
   it('have a parseable name and description', async () => {

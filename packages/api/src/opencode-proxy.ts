@@ -4,10 +4,10 @@ import type { Duplex } from 'node:stream'
 import type { Request, Response } from 'express'
 
 // opencode's web UI served through the app's own domain, so opencode never needs a public address.
-// opencode has no base-path option, so it keeps the root: zync lives under /zync/*, "/" and /w/*,
+// opencode has no base-path option, so it keeps the root: kovar lives under /kovar/*, "/" and /w/*,
 // and everything else is forwarded here (HTTP, event streams and websocket upgrades).
 // opencode wants HTTP Basic auth; the proxy adds it, so the browser never holds opencode's password
-// and only zync's own sign-in (auth/guard) stands in front.
+// and only kovar's own sign-in (auth/guard) stands in front.
 
 const HOP = ['connection', 'keep-alive', 'proxy-connection', 'transfer-encoding', 'upgrade', 'te', 'trailer']
 

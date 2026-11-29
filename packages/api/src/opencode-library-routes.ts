@@ -14,7 +14,7 @@ import {
 /** The AI's agents, commands and skills: markdown files in opencode's config folder (`configDir`). */
 export function opencodeLibraryRoutes(
   configDir: string,
-  /** zync's own skills (copied into the config folder at start-up), to compare and reset. */
+  /** kovar's own skills (copied into the config folder at start-up), to compare and reset. */
   builtinSkillsDir?: string,
 ): Router {
   const r = Router()

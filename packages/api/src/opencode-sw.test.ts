@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import { createApp } from './app.js'
 import { OPENCODE_SW_REPLACEMENT } from './opencode-sw.js'
+import { serve } from './test/serve.js'
 
 type Tab = { frameType: string; url: string }
 type Listener = (event: { waitUntil: (work: Promise<unknown>) => void }) => void
@@ -58,23 +59,23 @@ describe('opencode service worker replacement', () => {
 
   it("clears opencode's precache and reloads open tabs, not their frames", async () => {
     const result = await activate(
-      ['workbox-precache-v2-https://zync.example/', 'other'],
+      ['workbox-precache-v2-https://kovar.example/', 'other'],
       [
-        { frameType: 'top-level', url: 'https://zync.example/w/notes' },
-        { frameType: 'nested', url: 'https://zync.example/server/x/session/ses_1' },
+        { frameType: 'top-level', url: 'https://kovar.example/w/notes' },
+        { frameType: 'nested', url: 'https://kovar.example/server/x/session/ses_1' },
       ],
     )
-    expect(result.deleted).toEqual(['workbox-precache-v2-https://zync.example/'])
-    expect(result.reloaded).toEqual(['https://zync.example/w/notes'])
+    expect(result.deleted).toEqual(['workbox-precache-v2-https://kovar.example/'])
+    expect(result.reloaded).toEqual(['https://kovar.example/w/notes'])
   })
 
   it('does not reload when opencode registers it again', async () => {
-    const result = await activate([], [{ frameType: 'top-level', url: 'https://zync.example/w/notes' }])
+    const result = await activate([], [{ frameType: 'top-level', url: 'https://kovar.example/w/notes' }])
     expect(result.reloaded).toEqual([])
   })
 
-  it("is served by zync instead of opencode's worker", async () => {
-    const root = await mkdtemp(path.join(tmpdir(), 'zync-sw-'))
+  it("is served by kovar instead of opencode's worker", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), 'kovar-sw-'))
     const seen: Array<string | undefined> = []
     const upstream = createServer((req, res) => {
       seen.push(req.url)
@@ -87,7 +88,8 @@ describe('opencode service worker replacement', () => {
     if (address === null || typeof address === 'string') throw new Error('no port')
     try {
       const app = createApp({ workspacesRoot: root, opencodeUrl: `http://127.0.0.1:${address.port}` })
-      const res = await request(app).get('/sw.js').expect(200)
+      const appSrv = await serve(app)
+      const res = await request(appSrv).get('/sw.js').expect(200)
       expect(res.headers['content-type']).toContain('text/javascript')
       expect(res.headers['cache-control']).toBe('no-cache')
       expect(res.text).toBe(OPENCODE_SW_REPLACEMENT)

@@ -1,4 +1,4 @@
-import { codeOf, errorMessage, statusOf } from '@zync/jobs'
+import { codeOf, errorMessage, statusOf } from '@kovar/jobs'
 import type { NextFunction, Request, Response } from 'express'
 
 const field = (err: unknown, key: string): unknown =>
@@ -19,20 +19,25 @@ function statusFor(err: unknown, invalid: boolean): number {
 
 /**
  * Every error thrown by a route ends here: ZodError → 400 with the issues, `status` → itself,
- * ENOENT → 404, EEXIST → 409, anything else → 500 (logged). The body is `{ error }`, plus the
- * current `mtime` for conflicts that carry one, and `stepUp` when a fresh passkey check is needed.
+ * ENOENT → 404, EEXIST → 409, anything else → 500 (logged with the request id). The body is
+ * `{ error }`, plus the current `mtime` (or studio page, `current`) for conflicts that carry one, and `stepUp` when a fresh
+ * passkey check is needed. A 500's message stays in the log: it can name paths and internals.
  */
-export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
+export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   const invalid = field(err, 'name') === 'ZodError'
   const status = statusFor(err, invalid)
-  if (status >= 500) console.error(err)
+  const requestId = res.getHeader('x-request-id')
+  if (status >= 500) console.error(JSON.stringify({ level: 'error', requestId, path: req.path }), err)
   const message = field(err, 'message')
   const mtime = field(err, 'mtime')
   const retryAfter = field(err, 'retryAfter')
   if (typeof retryAfter === 'number') res.setHeader('Retry-After', String(Math.ceil(retryAfter / 1000)))
+  const shown = invalid ? errorMessage(err) : typeof message === 'string' ? message : 'Internal error'
   res.status(status).json({
-    error: invalid ? errorMessage(err) : typeof message === 'string' ? message : 'Internal error',
+    error: status >= 500 ? 'Internal error' : shown,
     ...(typeof mtime === 'number' ? { mtime } : {}),
     ...(field(err, 'stepUp') === true ? { stepUp: true } : {}),
+    // A studio page saved over a newer version: the page as it is now, for the editor to show.
+    ...(status === 409 && typeof field(err, 'current') === 'object' ? { current: field(err, 'current') } : {}),
   })
 }

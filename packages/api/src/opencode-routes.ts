@@ -1,6 +1,6 @@
 import path from 'node:path'
 
-import { OpencodeClient } from '@zync/jobs'
+import { OpencodeClient } from '@kovar/jobs'
 import { Router } from 'express'
 
 import { opencodeConfigRoutes, type RestartTiming } from './opencode-config-routes.js'
@@ -13,7 +13,7 @@ export function opencodeRoutes(
   configPath: string,
   client = new OpencodeClient(),
   timing: RestartTiming = { pollMs: 250, downMs: 6000, upMs: 60_000 },
-  /** zync's own skills (copied into the config folder at start-up), to compare and reset. */
+  /** kovar's own skills (copied into the config folder at start-up), to compare and reset. */
   builtinSkillsDir?: string,
 ): Router {
   const r = Router()

@@ -5,6 +5,7 @@ import request from 'supertest'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { opencodeProxy } from './opencode-proxy.js'
+import { serve } from './test/serve.js'
 
 const AUTH = `Basic ${Buffer.from('opencode:pw').toString('base64')}`
 
@@ -40,13 +41,15 @@ const appWith = (auth?: string) => express().use(opencodeProxy(target, auth))
 
 describe('opencode proxy', () => {
   it("adds opencode's credentials, replacing whatever the browser sent", async () => {
-    const res = await request(appWith(AUTH)).get('/api/info?x=1').set('Authorization', 'Basic bm9wZTpub3Bl')
+    const res = await request(await serve(appWith(AUTH)))
+      .get('/api/info?x=1')
+      .set('Authorization', 'Basic bm9wZTpub3Bl')
     expect(res.status).toBe(200)
     expect(res.body).toEqual({ url: '/api/info?x=1' })
   })
 
   it("never passes opencode's login challenge on to the browser", async () => {
-    const res = await request(appWith()).get('/api/info')
+    const res = await request(await serve(appWith())).get('/api/info')
     expect(res.status).toBe(401)
     expect(res.headers['www-authenticate']).toBeUndefined()
   })

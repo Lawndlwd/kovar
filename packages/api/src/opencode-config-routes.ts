@@ -1,11 +1,11 @@
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import { badRequest, conflict, errorMessage, httpError, type OpencodeClient, sleep } from '@zync/jobs'
+import { badRequest, conflict, errorMessage, httpError, type OpencodeClient, sleep } from '@kovar/jobs'
 import express, { Router } from 'express'
 
 // The opencode config file the chat and jobs run with, editable from Settings, plus a reload.
-// The file is only ever written when it parses as JSON (opencode/configure.mjs needs plain JSON).
+// The file is only ever written when it parses as JSON (ai-server/configure.mjs needs plain JSON).
 
 export type RestartTiming = {
   pollMs: number
@@ -49,7 +49,7 @@ export function opencodeConfigRoutes(configPath: string, client: OpencodeClient,
     res.json({ url: client.baseUrl, ...((await client.healthInfo()) ?? { healthy: false }) })
   })
 
-  // A real restart (opencode loads providers/models once per process): ask opencode/run.sh, which
+  // A real restart (opencode loads providers/models once per process): ask ai-server/run.sh, which
   // watches <config dir>/.restart, then wait for opencode to go down and come back up.
   r.post('/restart', async (_req, res) => {
     const until = async (ok: (up: boolean) => boolean, ms: number) => {
@@ -62,7 +62,7 @@ export function opencodeConfigRoutes(configPath: string, client: OpencodeClient,
     await writeFile(path.join(path.dirname(configPath), '.restart'), `${Date.now()}\n`)
     if (!(await until((up) => !up, timing.downMs))) {
       throw conflict(
-        'The AI server did not restart: it is not running under zync’s supervisor. Restart it once by hand (pnpm dev:opencode, or redeploy).',
+        'The AI server did not restart: it is not running under kovar’s supervisor. Restart it once by hand (pnpm dev:opencode, or redeploy).',
       )
     }
     if (!(await until((up) => up, timing.upMs))) {

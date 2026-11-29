@@ -9,7 +9,7 @@ import {
   parseFrontmatter,
   safeResolve,
   stringifyFrontmatter,
-} from '@zync/jobs'
+} from '@kovar/jobs'
 
 // opencode's config folder (next to opencode.json) holds the AI's agents, commands and skills as
 // markdown files:
@@ -18,8 +18,8 @@ import {
 //   commands/<name>.md          frontmatter: description, agent, model… · body: the template ($ARGUMENTS)
 //   skills/<name>/SKILL.md      frontmatter: name, description · body: instructions (+ any other files)
 //
-// opencode also accepts the singular folder names; both are listed. zync's own skills are copied into
-// skills/ when the AI server starts (opencode/configure.mjs), so everything lives in this one folder;
+// opencode also accepts the singular folder names; both are listed. kovar's own skills are copied into
+// skills/ when the AI server starts (ai-server/configure.mjs), so everything lives in this one folder;
 // `builtinDir` is where the originals are, to tell whether a copy was changed and to reset it.
 
 export const LIBRARY_KINDS = ['agent', 'command', 'skill'] as const
@@ -39,9 +39,9 @@ export type LibraryItem = {
   /** The markdown file, relative to the config folder (e.g. "skills/kanban/SKILL.md"). */
   path: string
   description?: string
-  /** A zync skill (it was copied from the app's own skills). */
+  /** A kovar skill (it was copied from the app's own skills). */
   builtin?: boolean
-  /** A zync skill whose copy differs from the app's version. */
+  /** A kovar skill whose copy differs from the app's version. */
   modified?: boolean
   /** Skills: the other files in the skill's folder, relative to the config folder. */
   files?: string[]
@@ -189,11 +189,11 @@ export async function createLibraryItem(
   return rel
 }
 
-/** Put a zync skill back to the app's version. */
+/** Put a kovar skill back to the app's version. */
 export async function resetSkill(configDir: string, builtinDir: string | undefined, name: string) {
-  if (!builtinDir || !NAME_RE.test(name)) throw notFound(`"${name}" is not a zync skill`)
+  if (!builtinDir || !NAME_RE.test(name)) throw notFound(`"${name}" is not a kovar skill`)
   const from = path.join(builtinDir, name)
-  if (!(await stat(from).catch(() => null))?.isDirectory()) throw notFound(`"${name}" is not a zync skill`)
+  if (!(await stat(from).catch(() => null))?.isDirectory()) throw notFound(`"${name}" is not a kovar skill`)
   const to = await libraryPath(configDir, `skills/${name}`)
   await rm(to, { recursive: true, force: true })
   await cp(from, to, { recursive: true })

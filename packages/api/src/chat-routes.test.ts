@@ -2,11 +2,12 @@ import { mkdir, mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { OpencodeClient } from '@zync/jobs'
+import { OpencodeClient } from '@kovar/jobs'
 import request from 'supertest'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createApp } from './app.js'
+import { serve } from './test/serve.js'
 
 let root: string
 
@@ -20,7 +21,8 @@ describe('chat session', () => {
     const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ data: { id: 'ses_new' } }))
     vi.stubGlobal('fetch', fetchMock)
     const app = createApp({ workspacesRoot: root, opencodeClient: new OpencodeClient({ baseUrl: 'http://oc.test' }) })
-    const res = await request(app).post('/zync/api/ws/alpha/chat/session').expect(201)
+    const appSrv = await serve(app)
+    const res = await request(appSrv).post('/kovar/api/ws/alpha/chat/session').expect(201)
     expect(res.body).toEqual({ id: 'ses_new' })
     const [url, init] = fetchMock.mock.calls[0] ?? []
     expect(url).toBe('http://oc.test/api/session')
@@ -32,7 +34,8 @@ describe('chat session', () => {
 
   it('503s without an AI server and 404s an unknown workspace', async () => {
     const app = createApp({ workspacesRoot: root })
-    expect((await request(app).post('/zync/api/ws/alpha/chat/session')).status).toBe(503)
-    expect((await request(app).post('/zync/api/ws/nope/chat/session')).status).toBe(404)
+    const appSrv = await serve(app)
+    expect((await request(appSrv).post('/kovar/api/ws/alpha/chat/session')).status).toBe(503)
+    expect((await request(appSrv).post('/kovar/api/ws/nope/chat/session')).status).toBe(404)
   })
 })

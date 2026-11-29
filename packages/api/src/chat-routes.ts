@@ -1,4 +1,4 @@
-import { httpError, type OpencodeClient } from '@zync/jobs'
+import { httpError, type OpencodeClient } from '@kovar/jobs'
 import { Router } from 'express'
 
 import { wsOf } from './workspace-param.js'
