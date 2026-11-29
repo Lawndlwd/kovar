@@ -47,3 +47,6 @@ data/
 
 # AI provider keys for the opencode container (docker-compose.yml)
 ai.env
+
+# graphify local knowledge graph
+graphify-out/

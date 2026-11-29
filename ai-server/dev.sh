@@ -36,4 +36,6 @@ mkdir -p "$WORKSPACES_ROOT" "$(dirname "$config")"
 run="$PWD/ai-server/run.sh"
 cd "$WORKSPACES_ROOT"
 # Supervised so Settings → Restart AI server can restart it (see run.sh, beside this file).
-exec "$run" "$config" --hostname 127.0.0.1 --port 4096
+# Listens where OPENCODE_URL points (the api and scheduler read the same), default port 4096.
+port=$(printf %s "${OPENCODE_URL:-http://127.0.0.1:4096}" | sed -E 's#^[a-z]+://[^:/]+:?([0-9]*).*#\1#')
+exec "$run" "$config" --hostname 127.0.0.1 --port "${port:-4096}"

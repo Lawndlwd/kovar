@@ -5,7 +5,8 @@
 //     agent and command lives in one folder the app can manage (the OpenCode page). A skill is copied
 //     once: after that the copy is yours to edit or delete (the page can reset it to kovar's version).
 //     A skill kovar no longer ships (RETIRED) is removed again, since its tools are gone.
-//   - a "job" agent used for unattended scheduled runs, and a "search" one for the voice's web lookups
+//   - a "job" agent used for unattended scheduled runs, a "search" one for the voice's web lookups,
+//     and a "writer" one that drafts email templates
 //   - the kovar plugin (the folder packages/jobs/dist/opencode-plugin, loaded through its server.js): the
 //     AI's memory, see packages/jobs/src/opencode-plugin/server.ts
 //   - opencode v1 → v2 fixes for custom providers, which v2 reads differently (see v2Compat)
@@ -153,6 +154,25 @@ config.agent.search ??= {
     websearch: 'allow',
     webfetch: 'allow',
   },
+}
+
+// Drafts a studio's email templates (packages/api/src/mail/template-draft.ts): it only writes, so it
+// may only read (never edit, run or fetch). One read-only tool, not none: OpenCode's free models refuse
+// a request that carries no tools at all ("Free usage limit reached"), while every other agent works.
+const WRITER_PERMISSION = { '*': 'deny', read: 'allow' }
+config.agent.writer ??= {
+  description: 'Drafts the emails a kovar studio sends its contacts, as JSON with a subject and a body.',
+  mode: 'primary',
+  hidden: true,
+  steps: 3,
+  prompt:
+    'You write short, warm, clear emails for a small content studio. Answer only with what you are asked for, in the format asked. Never ask questions.',
+  permission: WRITER_PERMISSION,
+}
+// A writer made before that (no tools at all, one step) is brought up to date.
+if (JSON.stringify(config.agent.writer.permission) === JSON.stringify({ '*': 'deny' })) {
+  config.agent.writer.permission = WRITER_PERMISSION
+  if (config.agent.writer.steps === 1) config.agent.writer.steps = 3
 }
 
 mkdirSync(path.dirname(target), { recursive: true })
