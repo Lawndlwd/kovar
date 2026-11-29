@@ -1,6 +1,8 @@
 import type { IncomingHttpHeaders, IncomingMessage } from 'node:http'
 import type { Duplex } from 'node:stream'
 
+import type { UserRow } from '@kovar/db'
+import { httpError } from '@kovar/jobs'
 import type { NextFunction, Request, Response } from 'express'
 
 import { parseCookies, SESSION_COOKIE } from './cookies.js'
@@ -9,34 +11,49 @@ import type { Session } from './store.js'
 
 // The single gate every request passes, HTTP and WebSocket alike, before anything else runs:
 //   1. Host is exactly the app's host             → no DNS-rebinding
-//   2. Cloudflare Access token (when configured)  → nothing reaches zync around Access
+//   2. Cloudflare Access token (when configured)  → nothing reaches kovar around Access
 //   3. no cross-site requests, Origin = the app   → no CSRF, no cross-site WebSocket
 //   4. a live session, except for the sign-in page and its API
 // Anything not explicitly public needs a session: a new route is protected without doing anything.
 
-const HEALTH = '/zync/api/health'
+const HEALTH = '/kovar/api/health'
 /** Reachable without a session (still after checks 1–3). */
 const PUBLIC = new Set([
   '/login',
-  '/zync/api/auth/status',
-  '/zync/api/auth/setup/options',
-  '/zync/api/auth/setup/verify',
-  '/zync/api/auth/login/options',
-  '/zync/api/auth/login/verify',
-  '/zync/api/auth/recovery',
-  '/zync/api/auth/logout',
-  // Google's consent screen sends the browser back here without the (SameSite=Strict) session
-  // cookie; the one-time state it carries was issued to a signed-in session (connections/service.ts).
-  '/zync/api/connections/google/callback',
+  '/invite',
+  '/favicon.svg',
+  '/apple-touch-icon.png',
+  '/kovar/api/auth/status',
+  // Which features are on (config.js): nothing private, and the sign-in page loads it too.
+  '/kovar/api/config.js',
+  '/kovar/api/auth/setup/options',
+  '/kovar/api/auth/setup/verify',
+  '/kovar/api/auth/login/options',
+  '/kovar/api/auth/login/verify',
+  '/kovar/api/auth/recovery',
+  '/kovar/api/auth/logout',
+  '/kovar/api/auth/invite/info',
+  '/kovar/api/auth/invite/options',
+  '/kovar/api/auth/invite/verify',
   // Replaces opencode's worker (opencode-sw.ts). It holds no data, and a browser whose session ended
   // must still get it: the old worker would otherwise keep answering /login with opencode's page.
   '/sw.js',
 ])
-const isPublic = (path: string) => PUBLIC.has(path) || path.startsWith('/zync/assets/')
+const isPublic = (path: string) => PUBLIC.has(path) || path.startsWith('/kovar/assets/') || path.startsWith('/invite/')
+
 /** The app's pages: without a session they redirect to the sign-in page. */
 const isPage = (path: string) => path === '/' || path === '/w' || path.startsWith('/w/')
 
 const SAFE = new Set(['GET', 'HEAD', 'OPTIONS'])
+
+/**
+ * A studio request carrying an agent key (Claude Code, a script): it has no session and no Origin,
+ * and needs none. A browser never sends this header by itself, so it can't be forged cross-site;
+ * the studio routes check the key itself (an unknown one gets 401).
+ */
+const STUDIO_PATH = /^\/kovar\/api\/ws\/[^/]+\/studio(\/|$)/
+const isAgentCall = (path: string, h: IncomingHttpHeaders) =>
+  STUDIO_PATH.test(path) && (header(h, 'authorization') ?? '').startsWith('Bearer kvr_')
 
 type Refusal = { status: number; error: string }
 export type Verdict = { ok: true; session: Session | null } | ({ ok: false } & Refusal)
@@ -75,6 +92,8 @@ export async function check(
   if (auth.verifyAccess && !(await auth.verifyAccess(header(h, 'cf-access-jwt-assertion'))))
     return { ok: false, status: 403, error: 'Cloudflare Access is required' }
 
+  if (!upgrade && isAgentCall(path, h)) return { ok: true, session: null }
+
   const site = header(h, 'sec-fetch-site')
   const topLevelVisit =
     method === 'GET' && header(h, 'sec-fetch-mode') === 'navigate' && header(h, 'sec-fetch-dest') === 'document'
@@ -93,6 +112,28 @@ const sessions = new WeakMap<Request, Session>()
 
 /** The session of a request that passed the guard (null on public paths without one). */
 export const sessionOf = (req: Request): Session | null => sessions.get(req) ?? null
+
+/** The user behind the current session, or undefined if no session. */
+export function userOf(auth: Auth, req: Request): UserRow | undefined {
+  const s = sessionOf(req)
+  if (!s) return undefined
+  return auth.store.getUser(s.userId)
+}
+
+/** The owner making this request, with their session; throws 401 signed out, 403 for anyone else. */
+export function needOwner(auth: Auth, req: Request): { session: Session; user: UserRow } {
+  const s = sessionOf(req)
+  if (!s) throw httpError(401, 'Not signed in')
+  const u = auth.store.getUser(s.userId)
+  if (u?.role !== 'owner') throw httpError(403, 'Owner access required')
+  return { session: s, user: u }
+}
+
+/** The user behind a WebSocket upgrade's session cookie (the upgrade already passed `check`). */
+export async function userOfUpgrade(auth: Auth, req: IncomingMessage): Promise<UserRow | undefined> {
+  const s = await sessionOfHeaders(auth, req.headers)
+  return s ? auth.store.getUser(s.userId) : undefined
+}
 
 /** Express middleware: the gate for every HTTP request. */
 export function guard(auth: Auth) {

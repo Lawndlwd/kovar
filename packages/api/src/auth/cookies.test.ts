@@ -4,9 +4,9 @@ import { cookie, parseCookies } from './cookies.js'
 
 describe('cookies', () => {
   it('parses a cookie header', () => {
-    const c = parseCookies('a=1; __Host-zync-session=abc%3D; a=2; broken; bad=%E0')
+    const c = parseCookies('a=1; __Host-kovar-session=abc%3D; a=2; broken; bad=%E0')
     expect(c.get('a')).toBe('1')
-    expect(c.get('__Host-zync-session')).toBe('abc=')
+    expect(c.get('__Host-kovar-session')).toBe('abc=')
     expect(c.has('bad')).toBe(false)
     expect(parseCookies(undefined).size).toBe(0)
   })

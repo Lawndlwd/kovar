@@ -1,5 +1,5 @@
 // Slows down guessing: after a few failed sign-ins, every further try is refused for a while, and
-// the wait doubles each time (up to an hour). One person uses zync, so the limit is global as well
+// the wait doubles each time (up to an hour). The team uses kovar, so the limit is global as well
 // as per address: a spread-out attack is slowed the same way.
 
 const FREE_TRIES = 5

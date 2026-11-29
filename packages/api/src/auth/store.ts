@@ -1,239 +1,218 @@
-import { chmod, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
-import path from 'node:path'
+/* oxlint-disable typescript/no-unsafe-type-assertion -- Session/Credential mapped from db rows */
+import type { DatabaseSync } from 'node:sqlite'
 
-import { codeOf, conflict, notFound } from '@zync/jobs'
-import { z } from 'zod'
+import { type UserRow, UserStore } from '@kovar/db'
 
 import { hashSecret, humanCode, normalizeCode, randomToken } from './crypto.js'
 
-// The one user's passkeys, recovery codes and sessions, in one JSON file (0600, in a 0700 folder).
-// Secrets are never stored: sessions and recovery codes are kept as SHA-256 hashes, passkeys as
-// public keys. A file that doesn't parse stops the app (fail closed) rather than starting empty.
+export type Credential = {
+  id: string
+  publicKey: string
+  counter: number
+  transports: string[]
+  name: string
+  createdAt: number
+  lastUsedAt: number | undefined
+}
 
-const CredentialSchema = z.object({
-  /** base64url credential id */
-  id: z.string().min(1),
-  /** base64url COSE public key */
-  publicKey: z.string().min(1),
-  counter: z.number().int().min(0),
-  transports: z.array(z.string()),
-  name: z.string(),
-  createdAt: z.number(),
-  lastUsedAt: z.number().optional(),
-})
-export type Credential = z.infer<typeof CredentialSchema>
+export type Session = {
+  id: string
+  userId: string
+  tokenHash: string
+  createdAt: number
+  lastSeenAt: number
+  authAt: number
+  ip: string
+  userAgent: string
+}
 
-const SessionSchema = z.object({
-  /** Public id, to list and revoke a session; the token itself is only in the browser's cookie. */
-  id: z.string(),
-  tokenHash: z.string(),
-  createdAt: z.number(),
-  lastSeenAt: z.number(),
-  /** Last passkey (or recovery code) check, for actions that need a recent one. */
-  authAt: z.number(),
-  ip: z.string(),
-  userAgent: z.string(),
-})
-export type Session = z.infer<typeof SessionSchema>
-
-const AuthFileSchema = z.object({
-  /** WebAuthn user handle (random, not personal). */
-  userId: z.string(),
-  credentials: z.array(CredentialSchema),
-  recoveryHashes: z.array(z.string()),
-  sessions: z.array(SessionSchema),
-})
-type AuthFile = z.infer<typeof AuthFileSchema>
-
-const FILE = 'auth.json'
-const MAX_SESSIONS = 20
 const RECOVERY_CODES = 10
-/** lastSeenAt is written at most this often, so reads don't rewrite the file every request. */
 const TOUCH_MS = 60_000
 
 export type SessionTiming = { idleMs: number; maxAgeMs: number }
 
 export class AuthStore {
-  private data: Promise<AuthFile> | null = null
-  private writing: Promise<void> = Promise.resolve()
+  readonly users: UserStore
 
   constructor(
-    private readonly dir: string,
+    private readonly db: DatabaseSync,
     private readonly timing: SessionTiming,
     private readonly now: () => number = Date.now,
-  ) {}
+  ) {
+    this.users = new UserStore(db, now)
+  }
 
-  private async read(): Promise<AuthFile> {
-    let src: string
-    try {
-      src = await readFile(path.join(this.dir, FILE), 'utf8')
-    } catch (err) {
-      if (codeOf(err) === 'ENOENT')
-        return { userId: randomToken(16), credentials: [], recoveryHashes: [], sessions: [] }
-      throw err
+  async hasCredentials(): Promise<boolean> {
+    for (const u of this.users.list()) {
+      if (this.users.credentials(u.id).length > 0) return true
     }
-    return AuthFileSchema.parse(JSON.parse(src))
+    return false
   }
 
-  private async load(): Promise<AuthFile> {
-    this.data ??= this.read()
-    return this.data
+  async hasUsers(): Promise<boolean> {
+    return this.users.count() > 0
   }
 
-  /** Replace the file atomically (write a temporary file, then rename), private to this user. */
-  private async persist(snapshot: string): Promise<void> {
-    await mkdir(this.dir, { recursive: true, mode: 0o700 })
-    await chmod(this.dir, 0o700)
-    const tmp = path.join(this.dir, `${FILE}.${process.pid}.tmp`)
-    await writeFile(tmp, snapshot, { mode: 0o600 })
-    await rename(tmp, path.join(this.dir, FILE))
+  // ── user management ──
+
+  createUser(
+    id: string,
+    userHandle: string,
+    name: string,
+    opts: { email?: string; role?: UserRow['role'] } = {},
+  ): UserRow {
+    return this.users.create(id, userHandle, { name, email: opts.email, role: opts.role })
   }
 
-  /** Change the data and persist it; changes are applied one after the other. */
-  private async update<T>(fn: (d: AuthFile) => T): Promise<T> {
-    const d = await this.load()
-    const result = fn(d)
-    const snapshot = `${JSON.stringify(d, null, 2)}\n`
-    const write = this.writing.then(() => this.persist(snapshot))
-    this.writing = write.catch(() => {})
-    await write
-    return result
+  getUser(id: string): UserRow | undefined {
+    return this.users.get(id)
   }
 
-  async userId(): Promise<string> {
-    return (await this.load()).userId
+  listUsers(): UserRow[] {
+    return this.users.list()
   }
 
   // ── passkeys ──
 
-  async credentials(): Promise<Credential[]> {
-    return (await this.load()).credentials
+  async credentials(userId: string): Promise<Credential[]> {
+    return this.users.credentials(userId).map(toCredential)
   }
 
-  async hasCredentials(): Promise<boolean> {
-    return (await this.load()).credentials.length > 0
+  async allCredentials(): Promise<Array<Credential & { userId: string }>> {
+    const all: Array<Credential & { userId: string }> = []
+    for (const u of this.users.list()) {
+      for (const c of this.users.credentials(u.id)) {
+        all.push({ ...toCredential(c), userId: u.id })
+      }
+    }
+    return all
   }
 
-  async addCredential(c: Omit<Credential, 'createdAt'>): Promise<Credential> {
-    return this.update((d) => {
-      if (d.credentials.some((x) => x.id === c.id)) throw conflict('This passkey is already registered')
-      const cred = { ...c, createdAt: this.now() }
-      d.credentials.push(cred)
-      return cred
+  async findCredentialById(credentialId: string): Promise<(Credential & { userId: string }) | undefined> {
+    for (const u of this.users.list()) {
+      const c = this.users.credentials(u.id).find((cr) => cr.id === credentialId)
+      if (c) return { ...toCredential(c), userId: u.id }
+    }
+    return undefined
+  }
+
+  async addCredential(userId: string, c: Omit<Credential, 'createdAt' | 'lastUsedAt'>): Promise<Credential> {
+    const row = this.users.addCredential({
+      id: c.id,
+      user_id: userId,
+      public_key: c.publicKey,
+      counter: c.counter,
+      transports: JSON.stringify(c.transports),
+      name: c.name,
     })
+    return toCredential(row)
   }
 
-  /** Record a successful use: the authenticator's new signature counter and when. */
   async useCredential(id: string, counter: number): Promise<void> {
-    await this.update((d) => {
-      const c = d.credentials.find((x) => x.id === id)
-      if (!c) throw notFound('Unknown passkey')
-      c.counter = counter
-      c.lastUsedAt = this.now()
-    })
+    this.users.useCredential(id, counter)
   }
 
-  /** Remove a passkey. The last one can't be removed: there would be no way back in. */
-  async removeCredential(id: string): Promise<void> {
-    await this.update((d) => {
-      if (!d.credentials.some((x) => x.id === id)) throw notFound('Unknown passkey')
-      if (d.credentials.length === 1) throw conflict('This is your only passkey: add another one first')
-      d.credentials = d.credentials.filter((x) => x.id !== id)
-    })
+  async removeCredential(userId: string, id: string): Promise<void> {
+    if (!this.users.removeCredential(userId, id)) {
+      throw new Error('Cannot remove the last passkey')
+    }
   }
 
   // ── sessions ──
 
-  /** A new session; the token is returned once, for the cookie. */
-  async createSession(meta: { ip: string; userAgent: string }): Promise<{ token: string; session: Session }> {
+  async createSession(
+    userId: string,
+    meta: { ip: string; userAgent: string },
+  ): Promise<{ token: string; session: Session }> {
     const token = randomToken()
-    const now = this.now()
-    const session: Session = {
-      id: randomToken(9),
-      tokenHash: hashSecret(token),
-      createdAt: now,
-      lastSeenAt: now,
-      authAt: now,
-      ip: meta.ip,
-      userAgent: meta.userAgent.slice(0, 300),
-    }
-    await this.update((d) => {
-      d.sessions = [...this.live(d.sessions), session].slice(-MAX_SESSIONS)
-    })
-    return { token, session }
+    const row = this.users.createSession(userId, hashSecret(token), meta)
+    return { token, session: toSession(row) }
   }
 
-  private live(sessions: Session[]): Session[] {
-    const now = this.now()
-    return sessions.filter((s) => now - s.lastSeenAt < this.timing.idleMs && now - s.createdAt < this.timing.maxAgeMs)
-  }
-
-  /** The live session for a cookie token, or null (unknown, idle too long, or too old). */
   async findSession(token: string): Promise<Session | null> {
     const hash = hashSecret(token)
-    const d = await this.load()
-    const s = this.live(d.sessions).find((x) => x.tokenHash === hash)
-    if (!s) return null
-    if (this.now() - s.lastSeenAt > TOUCH_MS) {
-      await this.update((f) => {
-        f.sessions = this.live(f.sessions)
-        const cur = f.sessions.find((x) => x.id === s.id)
-        if (cur) cur.lastSeenAt = this.now()
-      })
+    const row = this.users.findSessionByHash(hash, this.timing)
+    if (!row) return null
+    if (this.now() - row.last_seen_at > TOUCH_MS) {
+      this.users.touchSession(row.id)
     }
-    return s
+    return toSession(row)
   }
 
-  async sessions(): Promise<Session[]> {
-    return this.live((await this.load()).sessions)
+  async sessions(userId: string): Promise<Session[]> {
+    return this.users.sessions(userId, this.timing).map(toSession)
   }
 
-  /** The session just passed a passkey check again. */
-  async stepUp(id: string): Promise<void> {
-    await this.update((d) => {
-      const s = d.sessions.find((x) => x.id === id)
-      if (s) s.authAt = this.now()
-    })
+  async stepUp(sessionId: string): Promise<void> {
+    this.users.stepUpSession(sessionId)
   }
 
   async revokeSession(id: string): Promise<void> {
-    await this.update((d) => {
-      d.sessions = d.sessions.filter((x) => x.id !== id)
-    })
+    this.users.revokeSession(id)
   }
 
-  /** Sign out every other device (`keep`), or everywhere when omitted. */
-  async revokeSessions(keep?: string): Promise<number> {
-    return this.update((d) => {
-      const before = d.sessions.length
-      d.sessions = d.sessions.filter((x) => x.id === keep)
-      return before - d.sessions.length
-    })
+  async revokeSessions(userId: string, keep?: string): Promise<number> {
+    return this.users.revokeSessions(userId, keep)
   }
 
   // ── recovery codes ──
 
-  /** Replace the recovery codes; the new ones are returned once and only their hashes are kept. */
-  async newRecoveryCodes(): Promise<string[]> {
+  async newRecoveryCodes(userId: string): Promise<string[]> {
     const codes = Array.from({ length: RECOVERY_CODES }, humanCode)
-    await this.update((d) => {
-      d.recoveryHashes = codes.map((c) => hashSecret(normalizeCode(c)))
-    })
+    this.users.setRecoveryCodes(
+      userId,
+      codes.map((c) => hashSecret(normalizeCode(c))),
+    )
     return codes
   }
 
-  async recoveryCodesLeft(): Promise<number> {
-    return (await this.load()).recoveryHashes.length
+  async recoveryCodesLeft(userId: string): Promise<number> {
+    return this.users.recoveryCodesLeft(userId)
   }
 
-  /** Use a recovery code: true (and it can't be used again) when it is one of ours. */
-  async consumeRecoveryCode(code: string): Promise<boolean> {
-    const hash = hashSecret(normalizeCode(code))
-    return this.update((d) => {
-      const i = d.recoveryHashes.indexOf(hash)
-      if (i < 0) return false
-      d.recoveryHashes.splice(i, 1)
-      return true
-    })
+  async consumeRecoveryCode(userId: string, code: string): Promise<boolean> {
+    return this.users.consumeRecoveryCode(userId, hashSecret(normalizeCode(code)))
+  }
+}
+
+function toCredential(row: {
+  id: string
+  public_key: string
+  counter: number
+  transports: string
+  name: string
+  created_at: number
+  last_used_at: number | null
+}): Credential {
+  return {
+    id: row.id,
+    publicKey: row.public_key,
+    counter: row.counter,
+    transports: JSON.parse(row.transports) as string[],
+    name: row.name,
+    createdAt: row.created_at,
+    lastUsedAt: row.last_used_at ?? undefined,
+  }
+}
+
+function toSession(row: {
+  id: string
+  user_id: string
+  token_hash: string
+  created_at: number
+  last_seen_at: number
+  auth_at: number
+  ip: string
+  user_agent: string
+}): Session {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    tokenHash: row.token_hash,
+    createdAt: row.created_at,
+    lastSeenAt: row.last_seen_at,
+    authAt: row.auth_at,
+    ip: row.ip,
+    userAgent: row.user_agent,
   }
 }

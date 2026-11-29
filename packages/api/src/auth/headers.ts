@@ -19,10 +19,11 @@ export function securityHeaders(https: boolean) {
 
 /**
  * The Content-Security-Policy for the app's page: its own scripts only (plus the inline theme
- * script, allowed by hash), styles and fonts from itself and Google Fonts, no plugins, no base or
- * form tricks, framed only by itself.
+ * script, allowed by hash), styles and fonts from itself only, no plugins, no base or
+ * form tricks, framed only by itself. `mediaHosts` may serve videos, pictures and PDFs too (the bucket
+ * of a production workspace). Pages show https pictures and YouTube players (no-cookie) from links.
  */
-export function pageCsp(indexHtmlPath: string): string {
+export function pageCsp(indexHtmlPath: string, mediaHosts: string[] = []): string {
   const html = readFileSync(indexHtmlPath, 'utf8')
   const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(
     (m) =>
@@ -33,12 +34,15 @@ export function pageCsp(indexHtmlPath: string): string {
   return [
     "default-src 'self'",
     `script-src 'self' ${hashes.join(' ')}`.trim(),
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' data: https://fonts.gstatic.com",
-    "img-src 'self' data: blob: https://raw.githubusercontent.com",
-    "media-src 'self' blob:",
-    "connect-src 'self'",
-    "frame-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:",
+    // Pictures linked in a page show from wherever they are (https only).
+    "img-src 'self' data: blob: https:",
+    ["media-src 'self' blob:", ...mediaHosts].join(' '),
+    // Library uploads go straight to the bucket.
+    ["connect-src 'self'", ...mediaHosts].join(' '),
+    // YouTube players (its no-cookie domain) and PDFs from the bucket show inside pages.
+    ["frame-src 'self' https://www.youtube-nocookie.com", ...mediaHosts].join(' '),
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'none'",

@@ -1,3 +1,6 @@
+import type { DatabaseSync } from 'node:sqlite'
+
+import { type Invite, type InviteInput, InviteStore } from '@kovar/db'
 import type {
   AuthenticationResponseJSON,
   AuthenticatorTransport,
@@ -6,7 +9,7 @@ import type {
 import type { z } from 'zod'
 
 import type { AuthenticationBody, RegistrationBody } from '../body.js'
-import { type Alert, ntfyAlert } from './alerts.js'
+import { type Alert, pushAlert } from './alerts.js'
 import { type AccessVerifier, accessVerifier } from './cf-access.js'
 import type { AuthConfig } from './config.js'
 import { humanCode, normalizeCode, randomToken, sameSecret } from './crypto.js'
@@ -15,12 +18,14 @@ import { AuthStore } from './store.js'
 import { type Webauthn, webauthn } from './webauthn.js'
 
 /** What a passkey ceremony is for; a ceremony started for one purpose can't finish another. */
-export type CeremonyKind = 'setup' | 'login' | 'add'
+export type CeremonyKind = 'setup' | 'login' | 'add' | 'invite'
 
 type Ceremony = { kind: CeremonyKind; challenge: string; expires: number; sessionId: string | null }
 
 const CEREMONY_MS = 5 * 60_000
 const SETUP_CODE_MS = 60 * 60_000
+/** An invite link works for a week: long enough for an email that sits in an inbox. */
+const INVITE_MS = 7 * 24 * 60 * 60_000
 
 /** Everything the guard and the auth routes share. One per app. */
 export class Auth {
@@ -31,9 +36,11 @@ export class Auth {
   readonly alert: Alert
   private ceremonies = new Map<string, Ceremony>()
   private setup: { code: string; expires: number } | null = null
+  readonly invites: InviteStore
 
   constructor(
     readonly cfg: AuthConfig,
+    readonly db: DatabaseSync,
     deps: Partial<{
       store: AuthStore
       webauthn: Webauthn
@@ -43,10 +50,11 @@ export class Auth {
     }> = {},
     readonly now: () => number = deps.now ?? Date.now,
   ) {
-    this.store = deps.store ?? new AuthStore(cfg.dir, cfg, this.now)
+    this.store = deps.store ?? new AuthStore(db, cfg, this.now)
+    this.invites = new InviteStore(db, this.now)
     this.limiter = new FailureLimiter(this.now)
     this.webauthn = deps.webauthn ?? webauthn(cfg)
-    this.alert = deps.alert ?? ntfyAlert(process.env)
+    this.alert = deps.alert ?? pushAlert
     this.verifyAccess = deps.verifyAccess ?? (cfg.cfAccess ? accessVerifier(cfg.cfAccess) : null)
   }
 
@@ -68,6 +76,29 @@ export class Auth {
 
   endSetup(): void {
     this.setup = null
+  }
+
+  // ── invite flow ──
+
+  /** A new invite, kept in the database; the code (in the link) is the only copy. */
+  createInvite(input: InviteInput, createdBy: string): { code: string; invite: Invite } {
+    const code = humanCode()
+    return { code, invite: this.invites.create(normalizeCode(code), input, createdBy, this.now() + INVITE_MS) }
+  }
+
+  /** The same invite with a new code and a fresh week: the old link stops working. */
+  renewInvite(id: string): { code: string; invite: Invite } | null {
+    const code = humanCode()
+    const invite = this.invites.renew(id, normalizeCode(code), this.now() + INVITE_MS)
+    return invite ? { code, invite } : null
+  }
+
+  checkInvite(code: string): Invite | null {
+    return this.invites.byCode(normalizeCode(code)) ?? null
+  }
+
+  consumeInvite(code: string): Invite | null {
+    return this.invites.consume(normalizeCode(code)) ?? null
   }
 
   /** Start a ceremony: its id goes in a cookie, its challenge to the browser. */

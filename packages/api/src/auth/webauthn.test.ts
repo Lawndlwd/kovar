@@ -6,7 +6,7 @@ import { webauthn } from './webauthn.js'
 
 // The real library, not the fake the route tests use: the challenge in the options must be the
 // exact token the server keeps, or no answer can ever match it.
-const wa = webauthn(authConfig('https://zync.test', '/unused'))
+const wa = webauthn(authConfig('https://kovar.test', '/unused'))
 
 describe('webauthn options', () => {
   it('asks the browser to sign exactly the stored challenge', { timeout: 60_000 }, async () => {
@@ -17,7 +17,7 @@ describe('webauthn options', () => {
 
   it('requires a discoverable, user-verified passkey bound to the host', async () => {
     const opts = await wa.registrationOptions(randomToken(16), [], randomToken())
-    expect(opts.rp.id).toBe('zync.test')
+    expect(opts.rp.id).toBe('kovar.test')
     expect(opts.authenticatorSelection).toMatchObject({ residentKey: 'required', userVerification: 'required' })
     expect(opts.attestation).toBe('none')
   })

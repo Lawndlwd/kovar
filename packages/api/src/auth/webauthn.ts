@@ -48,10 +48,10 @@ export function webauthn(cfg: AuthConfig): Webauthn {
   return {
     registrationOptions: async (userId, exclude, challenge) =>
       (await load()).generateRegistrationOptions({
-        rpName: 'zync',
+        rpName: 'kovar',
         rpID: cfg.rpId,
         userName: 'owner',
-        userDisplayName: 'zync owner',
+        userDisplayName: 'kovar owner',
         userID: Buffer.from(userId, 'base64url'),
         challenge: bytes(challenge),
         attestationType: 'none',

@@ -22,15 +22,16 @@ describe('teamHost', () => {
 describe('authConfigFromEnv', () => {
   it('reads the app address and Cloudflare Access', () => {
     const cfg = authConfigFromEnv({
-      APP_URL: 'https://zync.levende.net',
-      ZYNC_AUTH_DIR: '/zync-auth',
+      APP_URL: 'https://kovar.levende.net',
+      KOVAR_DATA_DIR: '/kovar-data',
       CF_ACCESS_TEAM_DOMAIN: 'https://levende.cloudflareaccess.com',
       CF_ACCESS_AUD: ' aud-tag ',
     })
     expect(cfg).toMatchObject({
-      origin: 'https://zync.levende.net',
-      host: 'zync.levende.net',
-      rpId: 'zync.levende.net',
+      origin: 'https://kovar.levende.net',
+      host: 'kovar.levende.net',
+      rpId: 'kovar.levende.net',
+      dbPath: '/kovar-data/kovar.db',
     })
     expect(cfg.cfAccess).toEqual({ teamDomain: 'levende.cloudflareaccess.com', aud: 'aud-tag', email: undefined })
   })
@@ -40,8 +41,12 @@ describe('authConfigFromEnv', () => {
     expect(() => authConfigFromEnv({ APP_URL: 'https://z.test', CF_ACCESS_AUD: 'x' })).toThrow('both')
   })
 
+  it('needs a data volume in production', () => {
+    expect(() => authConfigFromEnv({ APP_URL: 'https://z.test', NODE_ENV: 'production' })).toThrow('KOVAR_DATA_DIR')
+  })
+
   it('refuses plain http except on localhost', () => {
-    expect(() => authConfig('http://zync.levende.net', '/x')).toThrow('https')
+    expect(() => authConfig('http://kovar.levende.net', '/x')).toThrow('https')
     expect(authConfig('http://localhost:5173', '/x').origin).toBe('http://localhost:5173')
   })
 })

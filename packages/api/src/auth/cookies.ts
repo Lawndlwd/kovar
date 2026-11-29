@@ -2,9 +2,9 @@
 // so the browser only accepts it over HTTPS, for this exact host, on path "/": no subdomain or
 // plain-HTTP page can set or overwrite it.
 
-export const SESSION_COOKIE = '__Host-zync-session'
+export const SESSION_COOKIE = '__Host-kovar-session'
 /** Binds a passkey ceremony (options → answer) to the browser that started it. */
-export const CEREMONY_COOKIE = '__Host-zync-ceremony'
+export const CEREMONY_COOKIE = '__Host-kovar-ceremony'
 
 export function parseCookies(header: string | undefined): Map<string, string> {
   const out = new Map<string, string>()

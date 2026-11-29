@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 /** Cloudflare Access in front of the app: every request must carry a token it signed for us. */
 export type CfAccessConfig = {
-  /** Bare host, e.g. "levende.cloudflareaccess.com" (see teamHost). */
+  /** Bare host, e.g. "yourteam.cloudflareaccess.com" (see teamHost). */
   teamDomain: string
   /** The Access application's AUD tag. */
   aud: string
@@ -12,14 +12,16 @@ export type CfAccessConfig = {
 }
 
 export type AuthConfig = {
-  /** The app's public origin, e.g. "https://zync.example.com": the only Origin accepted. */
+  /** The app's public origin, e.g. "https://kovar.example.com": the only Origin accepted. */
   origin: string
   /** Its host (with port when not the default): the only Host header accepted. */
   host: string
   /** WebAuthn relying party id: the hostname. Passkeys are bound to it. */
   rpId: string
-  /** Where credentials and sessions are kept. Not a workspace: the AI must never read it. */
+  /** Where the SQLite database lives. Not a workspace: the AI must never read it. */
   dir: string
+  /** Full path to the SQLite database file. */
+  dbPath: string
   cfAccess?: CfAccessConfig | undefined
   /** A session ends after this long without a request… */
   idleMs: number
@@ -34,8 +36,8 @@ const HOUR = 3_600_000
 const DEV_DIR = fileURLToPath(new URL('../../../../data/auth', import.meta.url))
 
 /**
- * A Cloudflare Access team domain as its bare host: "https://levende.cloudflareaccess.com/" and
- * "levende.cloudflareaccess.com" both give "levende.cloudflareaccess.com". Anything that isn't a
+ * A Cloudflare Access team domain as its bare host: "https://yourteam.cloudflareaccess.com/" and
+ * "yourteam.cloudflareaccess.com" both give "yourteam.cloudflareaccess.com". Anything that isn't a
  * cloudflareaccess.com team is refused: the signing keys are fetched from there.
  */
 export function teamHost(value: string): string {
@@ -60,6 +62,7 @@ export function authConfig(appUrl: string, dir: string, overrides: Partial<AuthC
     host: url.host,
     rpId: url.hostname,
     dir,
+    dbPath: path.join(dir, 'kovar.db'),
     idleMs: 12 * HOUR,
     maxAgeMs: 7 * 24 * HOUR,
     stepUpMs: 10 * 60_000,
@@ -68,17 +71,20 @@ export function authConfig(appUrl: string, dir: string, overrides: Partial<AuthC
 }
 
 /**
- * Auth settings from the environment: APP_URL (required), ZYNC_AUTH_DIR, and CF_ACCESS_TEAM_DOMAIN +
- * CF_ACCESS_AUD (+ CF_ACCESS_EMAIL) when Cloudflare Access sits in front.
+ * Auth settings from the environment: APP_URL (required), KOVAR_DATA_DIR (required in production),
+ * and CF_ACCESS_TEAM_DOMAIN + CF_ACCESS_AUD (+ CF_ACCESS_EMAIL) when Cloudflare Access sits in front.
  */
 export function authConfigFromEnv(env: NodeJS.ProcessEnv): AuthConfig {
   const appUrl = env.APP_URL
-  if (!appUrl) throw new Error('APP_URL is required: the address you open zync at, e.g. https://zync.example.com')
+  if (!appUrl) throw new Error('APP_URL is required: the address you open kovar at, e.g. https://kovar.example.com')
   const teamDomain = env.CF_ACCESS_TEAM_DOMAIN
   const aud = env.CF_ACCESS_AUD
   if (Boolean(teamDomain) !== Boolean(aud))
     throw new Error('Set both CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD, or neither')
-  return authConfig(appUrl, path.resolve(env.ZYNC_AUTH_DIR || DEV_DIR), {
+  // The database (and uploads) must live on a volume in production, never inside the image.
+  if (env.NODE_ENV === 'production' && !env.KOVAR_DATA_DIR)
+    throw new Error('KOVAR_DATA_DIR is required in production: the volume holding the database')
+  return authConfig(appUrl, path.resolve(env.KOVAR_DATA_DIR || DEV_DIR), {
     cfAccess:
       teamDomain && aud
         ? { teamDomain: teamHost(teamDomain), aud: aud.trim(), email: env.CF_ACCESS_EMAIL || undefined }

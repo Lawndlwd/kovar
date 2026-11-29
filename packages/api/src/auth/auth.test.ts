@@ -1,27 +1,29 @@
-import { mkdtemp, readFile, stat, writeFile } from 'node:fs/promises'
+import { mkdirSync } from 'node:fs'
+import { mkdtemp } from 'node:fs/promises'
+import type { Server } from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
+import { openDatabase, StudioStore } from '@kovar/db'
 import request from 'supertest'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { z } from 'zod'
 
 import { createApp } from '../app.js'
-import { Connections } from '../connections/service.js'
+import type { OutgoingMail } from '../mail/mailer.js'
+import { serve } from '../test/serve.js'
 import { authConfig } from './config.js'
 import { check } from './guard.js'
 import { Auth } from './service.js'
-import { AuthStore } from './store.js'
 import type { Webauthn } from './webauthn.js'
 
-const HOST = 'zync.test'
+const HOST = 'kovar.test'
 const ORIGIN = `https://${HOST}`
 
 // A fake authenticator: a response "signs" the challenge by carrying it as clientDataJSON.
 const fakeWebauthn: Webauthn = {
   registrationOptions: async (_user, _exclude, challenge) => ({
     challenge,
-    rp: { name: 'zync' },
+    rp: { name: 'kovar' },
     user: { id: 'u', name: 'owner', displayName: 'owner' },
     pubKeyCredParams: [],
   }),
@@ -49,14 +51,28 @@ let now: number
 let dir: string
 let auth: Auth
 let app: ReturnType<typeof createApp>
+let appSrv: Server
 let alerts: ReturnType<typeof vi.fn<(title: string, message: string) => void>>
+/** Emails the app sent, with the SMTP password it used. */
+let outbox: Array<{ password: string; mail: OutgoingMail }>
 
 beforeEach(async () => {
   now = 1_000_000
-  dir = await mkdtemp(path.join(tmpdir(), 'zync-auth-'))
+  dir = await mkdtemp(path.join(tmpdir(), 'kovar-auth-'))
   alerts = vi.fn<(title: string, message: string) => void>()
-  auth = new Auth(authConfig(ORIGIN, path.join(dir, 'auth')), { webauthn: fakeWebauthn, alert: alerts, now: () => now })
-  app = createApp({ workspacesRoot: dir, auth })
+  const authDir = path.join(dir, 'auth')
+  mkdirSync(authDir, { recursive: true })
+  const db = openDatabase(path.join(authDir, 'kovar.db'))
+  auth = new Auth(authConfig(ORIGIN, authDir), db, { webauthn: fakeWebauthn, alert: alerts, now: () => now })
+  outbox = []
+  app = createApp({
+    workspacesRoot: dir,
+    auth,
+    mailTransport: async (s, mail) => {
+      outbox.push({ password: s.password, mail })
+    },
+  })
+  appSrv = await serve(app)
 })
 
 /** Cookies set by a response, as a Cookie header value. */
@@ -70,17 +86,17 @@ const cookiesOf = (res: request.Response) =>
     .map((c) => c.split(';')[0] ?? '')
     .filter((c) => c !== '' && !c.endsWith('='))
 
-const get = (url: string, cookies: string[] = []) => request(app).get(url).set('Host', HOST).set('Cookie', cookies)
+const get = (url: string, cookies: string[] = []) => request(appSrv).get(url).set('Host', HOST).set('Cookie', cookies)
 const post = (url: string, body: object = {}, cookies: string[] = []) =>
-  request(app).post(url).set('Host', HOST).set('Origin', ORIGIN).set('Cookie', cookies).send(body)
+  request(appSrv).post(url).set('Host', HOST).set('Origin', ORIGIN).set('Cookie', cookies).send(body)
 
 /** Set up with the setup code and one passkey; returns the session cookie. */
 async function setUp(credId = 'cred-1'): Promise<{ session: string[]; recoveryCodes: string[] }> {
   const code = await auth.newSetupCode()
-  const opts = await post('/zync/api/auth/setup/options', { code })
+  const opts = await post('/kovar/api/auth/setup/options', { code })
   expect(opts.status).toBe(200)
   const verify = await post(
-    '/zync/api/auth/setup/verify',
+    '/kovar/api/auth/setup/verify',
     { ...registration(credId, opts.body.challenge), name: 'Laptop' },
     cookiesOf(opts),
   )
@@ -89,13 +105,13 @@ async function setUp(credId = 'cred-1'): Promise<{ session: string[]; recoveryCo
 }
 
 async function signIn(credId = 'cred-1', cookies: string[] = []) {
-  const opts = await post('/zync/api/auth/login/options', {}, cookies)
-  return post('/zync/api/auth/login/verify', assertion(credId, opts.body.challenge), [...cookies, ...cookiesOf(opts)])
+  const opts = await post('/kovar/api/auth/login/options', {}, cookies)
+  return post('/kovar/api/auth/login/verify', assertion(credId, opts.body.challenge), [...cookies, ...cookiesOf(opts)])
 }
 
 describe('the gate', () => {
   it('lets nothing through without a session', async () => {
-    expect((await get('/zync/api/workspaces')).status).toBe(401)
+    expect((await get('/kovar/api/workspaces')).status).toBe(401)
     expect((await get('/some/opencode/path')).status).toBe(401)
   })
 
@@ -103,23 +119,6 @@ describe('the gate', () => {
     const res = await get('/sw.js')
     expect(res.status).toBe(200)
     expect(res.headers['content-type']).toContain('text/javascript')
-  })
-
-  it("lets Google's sign-in come back without a session, but only with a state the app issued", async () => {
-    const connections = new Connections({
-      dir: path.join(dir, 'connections'),
-      google: { clientId: 'id', clientSecret: 's', redirectUri: `${ORIGIN}/zync/api/connections/google/callback` },
-    })
-    app = createApp({ workspacesRoot: dir, auth, connections })
-    const cross = (url: string) =>
-      get(url).set('Sec-Fetch-Site', 'cross-site').set('Sec-Fetch-Mode', 'navigate').set('Sec-Fetch-Dest', 'document')
-    // Anything else about connections still needs a session.
-    expect((await get('/zync/api/connections')).status).toBe(401)
-    expect((await cross('/zync/api/connections/google/callback?state=forged&code=x')).status).toBe(400)
-    const state = new URL(connections.googleStart('/w/notes/settings')).searchParams.get('state') ?? ''
-    const res = await cross(`/zync/api/connections/google/callback?state=${state}&error=access_denied`)
-    expect(res.status).toBe(302)
-    expect(res.headers.location).toBe('/w/notes/settings?connectError=Google+access+was+refused')
   })
 
   it('sends a page visit to the sign-in page, and back afterwards', async () => {
@@ -130,21 +129,41 @@ describe('the gate', () => {
 
   it('refuses another Host even with a valid session (DNS rebinding)', async () => {
     const { session } = await setUp()
-    const res = await request(app).get('/zync/api/workspaces').set('Host', 'evil.test').set('Cookie', session)
+    const res = await request(appSrv).get('/kovar/api/workspaces').set('Host', 'evil.test').set('Cookie', session)
     expect(res.status).toBe(421)
   })
 
   it('answers the container health check on any host', async () => {
-    expect((await request(app).get('/zync/api/health').set('Host', 'localhost:3001')).body).toEqual({ ok: true })
+    expect((await request(appSrv).get('/kovar/api/health').set('Host', 'localhost:3001')).body).toEqual({ ok: true })
   })
 
   it('refuses cross-site and cross-origin requests (CSRF)', async () => {
     const { session } = await setUp()
-    expect((await get('/zync/api/workspaces', session).set('Sec-Fetch-Site', 'cross-site')).status).toBe(403)
-    const noOrigin = await request(app).post('/zync/api/workspaces').set('Host', HOST).set('Cookie', session).send({})
+    expect((await get('/kovar/api/workspaces', session).set('Sec-Fetch-Site', 'cross-site')).status).toBe(403)
+    const noOrigin = await request(appSrv)
+      .post('/kovar/api/workspaces')
+      .set('Host', HOST)
+      .set('Cookie', session)
+      .send({})
     expect(noOrigin.status).toBe(403)
-    const otherOrigin = await post('/zync/api/workspaces', { name: 'x' }, session).set('Origin', 'https://evil.test')
+    const otherOrigin = await post('/kovar/api/workspaces', { name: 'x' }, session).set('Origin', 'https://evil.test')
     expect(otherOrigin.status).toBe(403)
+  })
+
+  it('lets an agent key reach the studio routes only, without a session or Origin', async () => {
+    const bearer = { Authorization: 'Bearer kvr_unknown', Host: HOST }
+    // Past the gate, the studio route itself refuses an unknown key.
+    expect((await request(appSrv).post('/kovar/api/ws/prod/studio/pieces').set(bearer).send({})).status).toBe(401)
+    const elsewhere = await request(appSrv).get('/kovar/api/workspaces').set(bearer)
+    expect(elsewhere.status).toBe(401)
+    expect(elsewhere.body).toEqual({ error: 'Sign in required' })
+    expect(
+      (
+        await request(appSrv)
+          .get('/kovar/api/ws/prod/studio/')
+          .set({ ...bearer, Host: 'evil.test' })
+      ).status,
+    ).toBe(421)
   })
 
   it('lets a link from elsewhere open a page', async () => {
@@ -173,7 +192,7 @@ describe('the gate', () => {
   })
 
   it('sets strict browser security headers', async () => {
-    const res = await get('/zync/api/auth/status')
+    const res = await get('/kovar/api/auth/status')
     expect(res.headers['strict-transport-security']).toContain('max-age=')
     expect(res.headers['x-frame-options']).toBe('SAMEORIGIN')
     expect(res.headers['referrer-policy']).toBe('no-referrer')
@@ -183,36 +202,40 @@ describe('the gate', () => {
 describe('Cloudflare Access', () => {
   it('refuses every request without a valid Access token, even the sign-in API', async () => {
     const verifyAccess = vi.fn<(t: string | undefined) => Promise<boolean>>(async (t) => t === 'good')
-    auth = new Auth(authConfig(ORIGIN, path.join(dir, 'cf')), { webauthn: fakeWebauthn, alert: alerts, verifyAccess })
+    const cfDir = path.join(dir, 'cf')
+    mkdirSync(cfDir, { recursive: true })
+    const cfDb = openDatabase(path.join(cfDir, 'kovar.db'))
+    auth = new Auth(authConfig(ORIGIN, cfDir), cfDb, { webauthn: fakeWebauthn, alert: alerts, verifyAccess })
     app = createApp({ workspacesRoot: dir, auth })
-    expect((await get('/zync/api/auth/status')).status).toBe(403)
-    expect((await get('/zync/api/auth/status').set('Cf-Access-Jwt-Assertion', 'forged')).status).toBe(403)
-    expect((await get('/zync/api/auth/status').set('Cf-Access-Jwt-Assertion', 'good')).status).toBe(200)
+    appSrv = await serve(app)
+    expect((await get('/kovar/api/auth/status')).status).toBe(403)
+    expect((await get('/kovar/api/auth/status').set('Cf-Access-Jwt-Assertion', 'forged')).status).toBe(403)
+    expect((await get('/kovar/api/auth/status').set('Cf-Access-Jwt-Assertion', 'good')).status).toBe(200)
   })
 })
 
 describe('setup', () => {
   it('needs the setup code from the server log', async () => {
     await auth.newSetupCode()
-    const res = await post('/zync/api/auth/setup/options', { code: 'AAAA-BBBB-CCCC-DDDD' })
+    const res = await post('/kovar/api/auth/setup/options', { code: 'AAAA-BBBB-CCCC-DDDD' })
     expect(res.status).toBe(401)
   })
 
   it('registers the first passkey, signs in and hands out recovery codes once', async () => {
     const { session, recoveryCodes } = await setUp()
     expect(recoveryCodes).toHaveLength(10)
-    expect((await get('/zync/api/auth/status', session)).body).toMatchObject({
+    expect((await get('/kovar/api/auth/status', session)).body).toMatchObject({
       authenticated: true,
       setupRequired: false,
     })
-    expect(alerts).toHaveBeenCalledWith('zync set up', expect.any(String))
+    expect(alerts).toHaveBeenCalledWith('kovar set up', expect.any(String))
   })
 
   it('sets a __Host- session cookie the page scripts cannot read', async () => {
     const code = await auth.newSetupCode()
-    const opts = await post('/zync/api/auth/setup/options', { code })
-    const res = await post('/zync/api/auth/setup/verify', registration('c', opts.body.challenge), cookiesOf(opts))
-    const set = setCookies(res).find((c) => c.startsWith('__Host-zync-session='))
+    const opts = await post('/kovar/api/auth/setup/options', { code })
+    const res = await post('/kovar/api/auth/setup/verify', registration('c', opts.body.challenge), cookiesOf(opts))
+    const set = setCookies(res).find((c) => c.startsWith('__Host-kovar-session='))
     expect(set).toMatch(/Path=\/; Secure; HttpOnly; SameSite=Strict/)
   })
 
@@ -220,21 +243,21 @@ describe('setup', () => {
     const { session } = await setUp()
     const code = await auth.newSetupCode()
     expect(code).toBeNull()
-    expect((await post('/zync/api/auth/setup/options', { code: 'x' }, session)).status).toBe(409)
+    expect((await post('/kovar/api/auth/setup/options', { code: 'x' }, session)).status).toBe(409)
   })
 
   it('refuses a registration answered for another challenge', async () => {
     const code = await auth.newSetupCode()
-    const opts = await post('/zync/api/auth/setup/options', { code })
-    const res = await post('/zync/api/auth/setup/verify', registration('c', 'wrong'), cookiesOf(opts))
+    const opts = await post('/kovar/api/auth/setup/options', { code })
+    const res = await post('/kovar/api/auth/setup/verify', registration('c', 'wrong'), cookiesOf(opts))
     expect(res.status).toBe(401)
     expect(await auth.store.hasCredentials()).toBe(false)
   })
 
   it('locks out after repeated wrong codes', async () => {
     await auth.newSetupCode()
-    for (let i = 0; i < 5; i++) await post('/zync/api/auth/setup/options', { code: 'nope' })
-    const res = await post('/zync/api/auth/setup/options', { code: 'nope' })
+    for (let i = 0; i < 5; i++) await post('/kovar/api/auth/setup/options', { code: 'nope' })
+    const res = await post('/kovar/api/auth/setup/options', { code: 'nope' })
     expect(res.status).toBe(429)
     expect(res.headers['retry-after']).toBe('60')
     expect(alerts).toHaveBeenCalledWith('Sign-in locked', expect.any(String))
@@ -246,48 +269,50 @@ describe('sign-in', () => {
     await setUp()
     const res = await signIn()
     expect(res.status).toBe(200)
-    expect((await get('/zync/api/workspaces', cookiesOf(res))).status).toBe(200)
+    expect((await get('/kovar/api/workspaces', cookiesOf(res))).status).toBe(200)
   })
 
   it('refuses an unknown passkey or a bad signature', async () => {
     await setUp()
     expect((await signIn('someone-else')).status).toBe(401)
-    const opts = await post('/zync/api/auth/login/options')
-    expect((await post('/zync/api/auth/login/verify', assertion('cred-1', 'forged'), cookiesOf(opts))).status).toBe(401)
+    const opts = await post('/kovar/api/auth/login/options')
+    expect((await post('/kovar/api/auth/login/verify', assertion('cred-1', 'forged'), cookiesOf(opts))).status).toBe(
+      401,
+    )
   })
 
   it('uses each challenge once', async () => {
     await setUp()
-    const opts = await post('/zync/api/auth/login/options')
+    const opts = await post('/kovar/api/auth/login/options')
     const body = assertion('cred-1', opts.body.challenge)
-    expect((await post('/zync/api/auth/login/verify', body, cookiesOf(opts))).status).toBe(200)
-    expect((await post('/zync/api/auth/login/verify', body, cookiesOf(opts))).status).toBe(400)
+    expect((await post('/kovar/api/auth/login/verify', body, cookiesOf(opts))).status).toBe(200)
+    expect((await post('/kovar/api/auth/login/verify', body, cookiesOf(opts))).status).toBe(400)
   })
 
   it('accepts each recovery code once', async () => {
     const { recoveryCodes } = await setUp()
     const code = recoveryCodes[0] ?? ''
-    const first = await post('/zync/api/auth/recovery', { code: code.toLowerCase() })
+    const first = await post('/kovar/api/auth/recovery', { code: code.toLowerCase() })
     expect(first.status).toBe(200)
-    expect((await get('/zync/api/workspaces', cookiesOf(first))).status).toBe(200)
-    expect((await post('/zync/api/auth/recovery', { code })).status).toBe(401)
+    expect((await get('/kovar/api/workspaces', cookiesOf(first))).status).toBe(200)
+    expect((await post('/kovar/api/auth/recovery', { code })).status).toBe(401)
   })
 
   it('ends a session on logout, after 12 h idle, and after 7 days', async () => {
     const { session } = await setUp()
-    await post('/zync/api/auth/logout', {}, session)
-    expect((await get('/zync/api/workspaces', session)).status).toBe(401)
+    await post('/kovar/api/auth/logout', {}, session)
+    expect((await get('/kovar/api/workspaces', session)).status).toBe(401)
 
     const idle = cookiesOf(await signIn())
     now += 13 * 3_600_000
-    expect((await get('/zync/api/workspaces', idle)).status).toBe(401)
+    expect((await get('/kovar/api/workspaces', idle)).status).toBe(401)
 
     const old = cookiesOf(await signIn())
     for (let h = 0; h < 7 * 24; h += 6) {
       now += 6 * 3_600_000
-      await get('/zync/api/workspaces', old)
+      await get('/kovar/api/workspaces', old)
     }
-    expect((await get('/zync/api/workspaces', old)).status).toBe(401)
+    expect((await get('/kovar/api/workspaces', old)).status).toBe(401)
   })
 })
 
@@ -295,15 +320,15 @@ describe('account security', () => {
   it('needs a fresh passkey check to add a passkey or new recovery codes', async () => {
     const { session } = await setUp()
     now += 11 * 60_000
-    const stale = await post('/zync/api/auth/recovery-codes', {}, session)
+    const stale = await post('/kovar/api/auth/recovery-codes', {}, session)
     expect(stale.status).toBe(403)
     expect(stale.body.stepUp).toBe(true)
     expect((await signIn('cred-1', session)).status).toBe(200)
-    expect((await post('/zync/api/auth/recovery-codes', {}, session)).status).toBe(200)
+    expect((await post('/kovar/api/auth/recovery-codes', {}, session)).status).toBe(200)
 
-    const opts = await post('/zync/api/auth/passkeys/options', {}, session)
+    const opts = await post('/kovar/api/auth/passkeys/options', {}, session)
     const added = await post(
-      '/zync/api/auth/passkeys/verify',
+      '/kovar/api/auth/passkeys/verify',
       { ...registration('cred-2', opts.body.challenge), name: 'Phone' },
       [...session, ...cookiesOf(opts)],
     )
@@ -313,8 +338,8 @@ describe('account security', () => {
 
   it("won't remove the last passkey", async () => {
     const { session } = await setUp()
-    const res = await request(app)
-      .delete('/zync/api/auth/passkeys/cred-1')
+    const res = await request(appSrv)
+      .delete('/kovar/api/auth/passkeys/cred-1')
       .set('Host', HOST)
       .set('Origin', ORIGIN)
       .set('Cookie', session)
@@ -324,27 +349,161 @@ describe('account security', () => {
   it('signs out every other device', async () => {
     const { session } = await setUp()
     const other = cookiesOf(await signIn())
-    const res = await post('/zync/api/auth/sessions/revoke-others', {}, session)
+    const res = await post('/kovar/api/auth/sessions/revoke-others', {}, session)
     expect(res.body.revoked).toBe(1)
-    expect((await get('/zync/api/workspaces', other)).status).toBe(401)
-    expect((await get('/zync/api/workspaces', session)).status).toBe(200)
+    expect((await get('/kovar/api/workspaces', other)).status).toBe(401)
+    expect((await get('/kovar/api/workspaces', session)).status).toBe(200)
+  })
+})
+
+/** Set up, with a studio for workspace Production owned by the first user; the owner's session. */
+async function ownerWithStudio(): Promise<string[]> {
+  const { session } = await setUp()
+  const ownerId = auth.store.listUsers()[0]?.id ?? ''
+  new StudioStore(auth.db).create('Production', 'Production', ownerId)
+  return session
+}
+
+/** Someone accepts invite `code` with passkey `credId`. */
+async function join(code: string, credId = 'cred-2') {
+  const opts = await post('/kovar/api/auth/invite/options', { code })
+  return post(
+    '/kovar/api/auth/invite/verify',
+    { ...registration(credId, opts.body.challenge), code, name: 'Dogu' },
+    cookiesOf(opts),
+  )
+}
+
+describe('invites', () => {
+  it('puts an invited member straight into the studio they were invited to, with that role', async () => {
+    const session = await ownerWithStudio()
+    const made = await post(
+      '/kovar/api/auth/invite',
+      { role: 'member', workspace: 'Production', studioRole: 'reviewer' },
+      session,
+    )
+    expect(made.body).toMatchObject({ role: 'member', workspace: 'Production', studioRole: 'reviewer' })
+    const joined = await join(made.body.code)
+    expect(joined.status).toBe(201)
+    expect(joined.body.workspace).toBe('Production')
+    expect(new StudioStore(auth.db).member('Production', joined.body.user.id)).toMatchObject({ role: 'reviewer' })
+  })
+
+  it('limits an invited member to the channels picked, and says which on the join page', async () => {
+    const session = await ownerWithStudio()
+    const studios = new StudioStore(auth.db)
+    const ar = studios.addChannel('Production', { name: 'Arabic', dir: 'rtl', counter: null, platforms: ['tiktok'] })
+    const bad = await post(
+      '/kovar/api/auth/invite',
+      { role: 'member', workspace: 'Production', studioRole: 'reviewer', channels: ['nope'] },
+      session,
+    )
+    expect(bad.status).toBe(404)
+    const made = await post(
+      '/kovar/api/auth/invite',
+      { role: 'member', workspace: 'Production', studioRole: 'reviewer', channels: [ar.id] },
+      session,
+    )
+    expect(made.body.channels).toEqual([ar.id])
+    expect((await post('/kovar/api/auth/invite/info', { code: made.body.code })).body.sees).toEqual(['Arabic'])
+    const joined = await join(made.body.code)
+    expect(studios.member('Production', joined.body.user.id)).toMatchObject({ role: 'reviewer', channels: [ar.id] })
+  })
+
+  it('asks which studio a member joins, and only offers real studios', async () => {
+    const session = await ownerWithStudio()
+    expect((await post('/kovar/api/auth/invite', { role: 'member' }, session)).status).toBe(400)
+    expect((await post('/kovar/api/auth/invite', { role: 'member', workspace: 'Nowhere' }, session)).status).toBe(409)
+  })
+
+  it('emails the invite once Settings › Mail is filled in, and greets them by name on the join page', async () => {
+    const session = await ownerWithStudio()
+    const smtp = { host: 'smtp.tem.scaleway.com', port: 465, user: 'u', fromAddress: 'kovar@example.com' }
+    const noMail = await post(
+      '/kovar/api/auth/invite',
+      { role: 'member', workspace: 'Production', email: 'a@example.com' },
+      session,
+    )
+    expect(noMail.body).toMatchObject({ sent: false, sendError: expect.stringContaining('Settings › Mail') })
+    const put = await request(appSrv)
+      .put('/kovar/api/mail/smtp')
+      .set('Host', HOST)
+      .set('Origin', ORIGIN)
+      .set('Cookie', session)
+      .send({ ...smtp, password: 's3cret' })
+    expect(put.status).toBe(204)
+    const settings = await get('/kovar/api/mail', session)
+    expect(settings.body.smtp).toEqual({ ...smtp, fromName: 'kovar', hasPassword: true })
+    expect(JSON.stringify(settings.body)).not.toContain('s3cret')
+
+    const made = await post(
+      '/kovar/api/auth/invite',
+      {
+        role: 'member',
+        workspace: 'Production',
+        studioRole: 'viewer',
+        email: 'dogu@example.com',
+        name: 'Dogu',
+        note: 'Welcome aboard!',
+      },
+      session,
+    )
+    expect(made.body).toMatchObject({ sent: true, email: 'dogu@example.com' })
+    const mail = outbox.at(-1)
+    expect(mail?.password).toBe('s3cret')
+    expect(mail?.mail.to).toBe('dogu@example.com')
+    expect(mail?.mail.text).toContain('Welcome aboard!')
+    expect(mail?.mail.text).toContain(made.body.link)
+    expect((await post('/kovar/api/auth/invite/info', { code: made.body.code })).body).toMatchObject({
+      name: 'Dogu',
+      workspace: 'Production',
+      studioRole: 'viewer',
+      note: 'Welcome aboard!',
+    })
+    expect((await post('/kovar/api/auth/invite/info', { code: made.body.code })).body.invitedBy).toEqual(
+      expect.any(String),
+    )
+    expect((await get('/kovar/api/auth/invites', session)).body.map((i: { email: string }) => i.email)).toContain(
+      'dogu@example.com',
+    )
+
+    // Sent again: a new link, and the old one stops working.
+    const again = await post(`/kovar/api/auth/invites/${made.body.id}/resend`, {}, session)
+    expect(again.body.code).not.toBe(made.body.code)
+    expect((await post('/kovar/api/auth/invite/info', { code: made.body.code })).status).toBe(400)
+    const joined = await join(again.body.code)
+    expect(joined.body.user.name).toBe('Dogu')
+    expect(auth.store.getUser(joined.body.user.id)?.email).toBe('dogu@example.com')
+  })
+
+  it('revokes an invite: its link stops working', async () => {
+    const session = await ownerWithStudio()
+    const made = await post('/kovar/api/auth/invite', { role: 'member', workspace: 'Production' }, session)
+    await request(appSrv)
+      .delete(`/kovar/api/auth/invites/${made.body.id}`)
+      .set('Host', HOST)
+      .set('Origin', ORIGIN)
+      .set('Cookie', session)
+      .expect(204)
+    expect((await post('/kovar/api/auth/invite/info', { code: made.body.code })).status).toBe(400)
+  })
+
+  it('still invites an admin without a studio: they own every one', async () => {
+    const session = await ownerWithStudio()
+    const made = await post('/kovar/api/auth/invite', { role: 'admin' }, session)
+    const joined = await join(made.body.code)
+    expect(joined.status).toBe(201)
+    expect(joined.body.user.role).toBe('admin')
+    expect(joined.body.workspace).toBeUndefined()
   })
 })
 
 describe('AuthStore', () => {
-  it('keeps secrets hashed, in a private file', async () => {
+  it('stores recovery codes as hashes, not plaintext', async () => {
     const { recoveryCodes } = await setUp()
-    const file = path.join(dir, 'auth', 'auth.json')
-    const text = await readFile(file, 'utf8')
-    expect(text).not.toContain(recoveryCodes[0])
-    expect((await stat(file)).mode & 0o777).toBe(0o600)
-    expect((await stat(path.join(dir, 'auth'))).mode & 0o777).toBe(0o700)
-  })
-
-  it('fails closed on a damaged file', async () => {
-    await setUp()
-    await writeFile(path.join(dir, 'auth', 'auth.json'), '{"credentials": "oops"}')
-    const store = new AuthStore(path.join(dir, 'auth'), { idleMs: 1, maxAgeMs: 1 })
-    await expect(store.hasCredentials()).rejects.toBeInstanceOf(z.ZodError)
+    const dbContent = JSON.stringify(auth.db.prepare('SELECT hash FROM recovery_codes').all())
+    for (const code of recoveryCodes) {
+      expect(dbContent).not.toContain(code)
+    }
   })
 })
