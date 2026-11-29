@@ -26,9 +26,6 @@ dist-ssr
 # Data files
 data/
 
-# Internal docs and plans
-docs/
-
 # Python venv
 .venv/
 **/.venv/
@@ -47,3 +44,6 @@ docs/
 
 
 .claude
+
+# AI provider keys for the opencode container (docker-compose.yml)
+ai.env

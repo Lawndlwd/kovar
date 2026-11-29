@@ -1,9 +1,35 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  "includeEntryExports": true,
   "workspaces": {
-    ".": { "entry": ["opencode/configure.mjs"] },
-    "packages/api": { "project": ["src/**/*.ts"] },
-    "packages/jobs": { "entry": ["src/scheduler.ts", "src/opencode-plugin/server.ts"], "project": ["src/**/*.ts"] },
-    "packages/web": { "project": ["src/**/*.{ts,tsx}"] }
+    ".": {
+      "entry": [
+        "ai-server/configure.mjs"
+      ]
+    },
+    "packages/api": {
+      "project": [
+        "src/**/*.ts"
+      ]
+    },
+    "packages/db": {
+      "project": [
+        "src/**/*.ts"
+      ]
+    },
+    "packages/jobs": {
+      "entry": [
+        "src/scheduler.ts",
+        "src/opencode-plugin/server.ts"
+      ],
+      "project": [
+        "src/**/*.ts"
+      ]
+    },
+    "packages/web": {
+      "project": [
+        "src/**/*.{ts,tsx}"
+      ]
+    }
   }
 }

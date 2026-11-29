@@ -1,5 +1,5 @@
 {
-  "name": "zync",
+  "name": "kovar",
   "private": true,
   "version": "0.1.0",
   "packageManager": "pnpm@10.29.2",
@@ -10,12 +10,13 @@
   "type": "module",
   "scripts": {
     "dev": "turbo dev",
-    "dev:opencode": "sh scripts/dev-opencode.sh",
+    "dev:opencode": "sh ai-server/dev.sh",
+    "dev:preview": "sh packages/api/dev-preview.sh",
     "build": "turbo build",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
-    "lint": "turbo build --filter=@zync/jobs --output-logs=errors-only && oxlint",
-    "lint:fix": "turbo build --filter=@zync/jobs --output-logs=errors-only && oxlint --fix",
+    "lint": "turbo build --filter=@kovar/jobs --output-logs=errors-only && oxlint",
+    "lint:fix": "turbo build --filter=@kovar/jobs --output-logs=errors-only && oxlint --fix",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "knip": "knip",
@@ -28,5 +29,15 @@
     "oxlint-tsgolint": "^7.0.2003",
     "turbo": "^2.5.0",
     "typescript": "^7.0.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ],
+    "ignoredBuiltDependencies": [
+      "bufferutil",
+      "utf-8-validate",
+      "es5-ext"
+    ]
   }
 }

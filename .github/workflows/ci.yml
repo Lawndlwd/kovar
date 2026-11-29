@@ -43,3 +43,33 @@ jobs:
 
       - name: Dead code
         run: pnpm knip
+
+  # The image is what production runs: build it and check the api boots and answers its health check
+  # (the same probe as docker-compose.yml), so a package missing from the Dockerfile fails here.
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t kovar:ci .
+
+      - name: Boot the api
+        run: |
+          docker run -d --name kovar-ci \
+            -e APP_URL=https://kovar.ci.test \
+            -e KOVAR_DATA_DIR=/kovar-data \
+            -e OPENCODE_URL=http://127.0.0.1:4096 \
+            kovar:ci api
+          for i in $(seq 1 30); do
+            if docker exec kovar-ci curl -fsS http://localhost:3001/kovar/api/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs kovar-ci
+          exit 1
+
+      - name: Stops cleanly
+        run: |
+          docker stop -t 15 kovar-ci
+          test "$(docker inspect -f '{{.State.ExitCode}}' kovar-ci)" = 0 || { docker logs kovar-ci; exit 1; }

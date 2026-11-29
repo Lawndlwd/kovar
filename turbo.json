@@ -29,16 +29,16 @@
   },
   "globalPassThroughEnv": [
     "WORKSPACES_ROOT",
-    "OPENCODE_URL",
-    "OPENCODE_PASSWORD",
-    "OPENCODE_SERVER_PASSWORD",
     "APP_URL",
     "PORT",
     "TZ",
-    "NTFY_URL",
-    "NTFY_TOPIC",
-    "NTFY_TOKEN",
-    "JOB_TIMEOUT_MIN",
-    "JOB_DEFAULT_AGENT"
+    "OPENCODE_URL",
+    "OPENCODE_PASSWORD",
+    "NTFY_*",
+    "NOTIFY_WEBHOOK_URL",
+    "JOB_*",
+    "KOVAR_*",
+    "CF_ACCESS_*",
+    "GEMINI_API_KEY"
   ]
 }
