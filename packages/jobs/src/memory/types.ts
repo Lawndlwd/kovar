@@ -1,10 +1,10 @@
 import { z } from 'zod'
 
-// The AI's memory is plain markdown, like everything else in zync:
+// The AI's memory is plain markdown, like everything else in kovar:
 //
-//   <root>/.zync/memory/<title>.md        remembered everywhere (global)
-//   <ws>/.zync/memory/<title>.md          remembered in one workspace
-//   <root>/.zync/people/<id>.md           what the AI knows about a person (@me = the user, @ai = itself)
+//   <root>/.kovar/memory/<title>.md        remembered everywhere (global)
+//   <ws>/.kovar/memory/<title>.md          remembered in one workspace
+//   <root>/.kovar/people/<id>.md           what the AI knows about a person (@me = the user, @ai = itself)
 //
 // A memory's file name is its title; the frontmatter holds `type`, `description` (the one line shown
 // in the index) and `pinned` (full text always in the prompt). The opencode plugin (opencode-plugin/server.ts)
@@ -12,7 +12,7 @@ import { z } from 'zod'
 // and gives the AI tools to read and write them. The Memory and People pages edit the same files.
 
 export const MEMORY_TYPES = ['rule', 'preference', 'habit', 'fact'] as const
-export type MemoryType = (typeof MEMORY_TYPES)[number]
+type MemoryType = (typeof MEMORY_TYPES)[number]
 export type MemoryScope = 'global' | 'workspace'
 
 export type Memory = {

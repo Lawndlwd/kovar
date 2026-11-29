@@ -1,10 +1,9 @@
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { createPerson, deletePerson, readPersonNotes, writePersonNotes } from '../people/index.js'
 import {
   buildMemoryPrompt,
   createMemory,
@@ -65,25 +64,8 @@ describe('memory files', () => {
   })
 })
 
-describe('people notes', () => {
-  it('reads, writes, clears, and is removed with the person', async () => {
-    const p = await createPerson({ name: 'Sofia' }, root)
-    await writePersonNotes(p.id, 'Designer.\n', root)
-    expect(await readPersonNotes(p.id, root)).toBe('Designer.')
-    await expect(writePersonNotes('nobody', 'x', root)).rejects.toMatchObject({ status: 404 })
-    await deletePerson(p.id, root)
-    expect(await readPersonNotes(p.id, root)).toBe('')
-    await writePersonNotes('me', 'Dev in Paris', root)
-    await writePersonNotes('me', '  ', root)
-    await expect(readFile(path.join(root, '.zync/people/me.md'))).rejects.toThrow('ENOENT')
-  })
-})
-
 describe('prompt', () => {
-  it('has people notes, pinned memories in full and an index of the rest', async () => {
-    await writePersonNotes('me', 'Levende, dev in Paris.', root)
-    const sofia = await createPerson({ name: 'Sofia' }, root)
-    await writePersonNotes(sofia.id, 'Designer.', root)
+  it('has pinned memories in full and an index of the rest', async () => {
     await createMemory(globalMemoryDir(root), 'global', {
       title: 'Commits',
       body: 'Gitmoji.',
@@ -98,8 +80,6 @@ describe('prompt', () => {
     await writeFile(path.join(root, 'beta.md'), '')
 
     const text = await buildMemoryPrompt({ root, wsPath: ws })
-    expect(text).toContain('## About the user (@me, Me)\nLevende, dev in Paris.')
-    expect(text).toContain('### Sofia (@sofia)\nDesigner.')
     expect(text).toContain('### Commits [global · rule]\nGitmoji.')
     expect(text).toContain('- Deploy [workspace] — Where it runs')
     expect(text).not.toContain('Dokploy.')
@@ -113,11 +93,10 @@ describe('prompt', () => {
     expect(await buildMemoryPrompt({ root })).toContain('Memory is empty so far')
   })
 
-  it('searches memories and notes', async () => {
-    await writePersonNotes('me', 'Loves espresso.', root)
+  it('searches memories', async () => {
     await createMemory(globalMemoryDir(root), 'global', { title: 'Coffee order', body: 'Double espresso, no sugar.' })
     const hits = await searchMemory('espresso', { root })
-    expect(hits.map((h) => h.title)).toEqual(['Coffee order', 'Me (@me)'])
+    expect(hits.map((h) => h.title)).toEqual(['Coffee order'])
     expect(await searchMemory('   ', { root })).toEqual([])
   })
 })

@@ -1,8 +1,8 @@
-import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
 
 import { codeOf, conflict, notFound } from '../errors.js'
-import { checkMdFile, listMdFiles } from '../helpers/files.js'
+import { checkMdFile, listMdFiles, writeFileAtomic } from '../helpers/files.js'
 import { memoryFile, parseMemory, serializeMemory } from './memory-file.js'
 import { type Memory, type MemoryPatch, type MemoryScope, TypeSchema } from './types.js'
 
@@ -45,7 +45,7 @@ export async function createMemory(
   await mkdir(dir, { recursive: true })
   const blank: Memory = { file, title: '', scope, pinned: false, updated: '', body: '', extra: {} }
   const m = applyPatch(blank, input)
-  await writeFile(path.join(dir, file), serializeMemory(m), { flag: 'wx' }).catch((err: unknown) => {
+  await writeFileAtomic(path.join(dir, file), serializeMemory(m), { exclusive: true }).catch((err: unknown) => {
     if (codeOf(err) === 'EEXIST') throw conflict(`A memory called "${path.basename(file, '.md')}" already exists`)
     throw err
   })
@@ -62,7 +62,7 @@ export async function updateMemory(dir: string, scope: MemoryScope, file: string
       throw conflict(`A memory called "${path.basename(target, '.md')}" already exists`)
     await rename(path.join(dir, current.file), path.join(dir, target))
   }
-  await writeFile(path.join(dir, target), serializeMemory(applyPatch(current, patch)))
+  await writeFileAtomic(path.join(dir, target), serializeMemory(applyPatch(current, patch)))
   return readOne(dir, target, scope)
 }
 
