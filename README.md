@@ -83,7 +83,7 @@ docker compose up -d --build
 The api listens on `127.0.0.1:3001`: point your HTTPS proxy (or a [Cloudflare tunnel](docs/self-hosting.md#deploy)) at it.
 Open `APP_URL/login`, enter the **setup code** printed in the api log, create your passkey. Done.
 
-Want the AI too? Set `COMPOSE_PROFILES=ai` and put your provider keys in `ai.env`.
+Want the AI too? Set `COMPOSE_PROFILES=ai` and add your provider keys to the same `.env`.
 
 **Local**:
 

@@ -62,8 +62,10 @@ environment):
    may be missing or root-owned: the containers hand it to their `node` user (uid 1000) on start.
 2. Copy `.env.example` to `.env` and fill in `APP_URL` and what you use: a bucket (`KOVAR_S3_*`),
    notifications (`NTFY_*` or `NOTIFY_WEBHOOK_URL`), and for the AI `OPENCODE_PASSWORD` and
-   `KOVAR_INTERNAL_TOKEN` (both `openssl rand -hex 32`), with your providers' keys in `ai.env`
-   (only the AI container gets them).
+   `KOVAR_INTERNAL_TOKEN` (both `openssl rand -hex 32`), with your providers' keys
+   (`ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`…) in the same file. It is the only place settings
+   live: the AI container reads it too, minus kovar's own settings (`KOVAR_*`, `CF_*`,
+   `CLOUDFLARE_*`, `GEMINI_API_KEY`), which it never gets.
 3. Choose how people reach it:
    - **A reverse proxy on the host** (Traefik, Caddy, nginx, Dokploy's domains): the api listens on
      `127.0.0.1:3001` (`KOVAR_PUBLISH`); point HTTPS for `APP_URL` at it.
@@ -78,7 +80,7 @@ environment):
 The AI server config starts from `ai-server/opencode.json` in this repo: on the first start of a fresh
 `opencode-config` volume it is copied there and kovar merges in its own pieces (kovar-jobs MCP, job agent,
 skills). From then on edit it in the app (Settings → AI server) and press Restart; the repo file is only
-the seed. Keep secrets out of it — reference them as `{env:NAME}` and put NAME in `ai.env`.
+the seed. Keep secrets out of it — reference them as `{env:NAME}` and put NAME in `.env` (Dokploy → Environment).
 Provider logins persist in the `opencode-data` volume.
 
 > **Security:** with the AI on, the chat (and every job) can run any shell command on the mounted
