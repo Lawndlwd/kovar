@@ -237,3 +237,20 @@ export const EmailSendBody = z.object({
   contactIds: z.array(trimmed.min(1)).min(1).max(500),
   link: z.url().max(2000).optional(),
 })
+
+// Agents a member signs in (`kovar login`).
+
+/** An agent asks to sign in: what it says it is ("Claude Code · MacBook"). */
+export const DeviceStartBody = z.object({ client: trimmed.max(60).default('Agent') })
+
+/** An agent asks whether its member approved it. */
+export const DevicePollBody = z.object({ deviceCode: z.string().min(1).max(200) })
+
+/** The member approves an agent: its name, where it works, what it may do, for how long. */
+export const DeviceApproveBody = z.object({
+  name: trimmed.min(1, 'Give the agent a name').max(60),
+  studioId: z.string().min(1).nullable(),
+  access: z.enum(['agent', 'member', 'read']),
+  ai: z.boolean().default(false),
+  days: z.union([z.literal(1), z.literal(7), z.literal(30), z.literal(90)]),
+})

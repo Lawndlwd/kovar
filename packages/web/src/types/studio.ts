@@ -26,7 +26,7 @@ export type { ChannelInput, NumbersInput, SeriesInput, SprintInput, StageInput, 
 type Without<T, K extends keyof T> = Omit<T, K>
 
 /** A member's role, or an agent working with a key. */
-export type AccessRole = StudioRole | 'agent'
+export type AccessRole = StudioRole | 'agent' | 'reader'
 
 export type Channel = Without<DbChannel, 'studioId' | 'position'>
 

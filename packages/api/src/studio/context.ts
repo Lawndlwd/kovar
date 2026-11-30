@@ -1,18 +1,29 @@
 import type { DatabaseSync } from 'node:sqlite'
 
-import { PieceStore, type Role, StudioStore } from '@kovar/db'
+import { type AgentAccess, PieceStore, type Role, StudioStore } from '@kovar/db'
 import { httpError, notFound } from '@kovar/jobs'
 import type { Request } from 'express'
 
 import { announce } from '../events.js'
 import { wsOf } from '../workspace-param.js'
-import { type AccessRole, can, seesChannel, type StudioAction, studioRole } from './access.js'
+import { type AccessRole, can, connectionRole, seesChannel, type StudioAction, studioRole } from './access.js'
 
 /**
- * Who is making the request: a signed-in user (or the local user of insecure dev), or an agent
- * working with a key (`agent`: its id is its handle, and it only reaches `studioId`).
+ * Who is making the request: a signed-in user (or the local user of insecure dev), an agent
+ * working with a studio key (`agent`: its id is its handle, and it only reaches `studioId`), or an
+ * agent a member signed in (`connection`: it is that member, limited to `access` and, when set,
+ * `studioId`).
  */
-export type Actor = { id: string; name: string; role: Role; agent?: { studioId: string | null } }
+export type Actor = {
+  id: string
+  name: string
+  role: Role
+  agent?: { studioId: string | null }
+  connection?: { id: string; name: string; studioId: string | null; access: AgentAccess }
+}
+
+/** Whether the caller is an agent (a key, or signed in by a member), not the person at the keyboard. */
+export const isAgent = (actor: Actor) => actor.agent !== undefined || actor.connection !== undefined
 
 /** A route parameter, as a string. */
 export const param = (req: Request, name: string): string => {
@@ -38,11 +49,15 @@ export function studioContext(db: DatabaseSync, actorOf: (req: Request) => Actor
     if (!config) throw notFound('This workspace is not a studio yet')
     if (actor.agent && actor.agent.studioId !== null && actor.agent.studioId !== ws.name)
       throw httpError(403, "This key doesn't open this studio")
+    const via = actor.connection
+    if (via && via.studioId !== null && via.studioId !== ws.name)
+      throw httpError(403, "This agent's sign-in doesn't open this studio")
     const member = actor.agent ? undefined : studios.member(ws.name, actor.id)
-    const role: AccessRole | undefined = actor.agent ? 'agent' : studioRole(actor.role, member)
-    if (!role) throw httpError(403, 'You are not a member of this studio')
+    const own: AccessRole | undefined = actor.agent ? 'agent' : studioRole(actor.role, member)
+    if (!own) throw httpError(403, 'You are not a member of this studio')
+    const role = via && own !== 'agent' ? connectionRole(own, via.access) : own
     if (!can(role, action)) throw httpError(403, `Your role (${role}) can't do that here`)
-    const channels = role === 'owner' ? [] : (member?.channels ?? [])
+    const channels = own === 'owner' ? [] : (member?.channels ?? [])
     const changed = () => announce(ws.path, '.kovar/studio')
     return { ws, actor, config, role, channels, changed }
   }

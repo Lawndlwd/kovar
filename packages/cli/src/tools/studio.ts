@@ -1,10 +1,11 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 
-import { httpError } from '../../errors.js'
-import { studioCall, studioUpload } from '../../studio/client.js'
-import { workspaceArg } from '../args.js'
-import { safe } from '../format.js'
+import { httpError } from '../errors.js'
+import type { Method } from '../remote.js'
+import { type StudioTransport, studioCall, studioUpload } from '../studio-client.js'
+import { workspaceArg } from './args.js'
+import { safe } from './format.js'
 
 // A studio (videos, images, carousels, audio, text being made for social accounts) for agents: read
 // it, write pieces and their pages, comment, upload files, and record the numbers read with an analytics tool.
@@ -30,25 +31,29 @@ const Detail = z.looseObject({ pages: z.array(Page) })
 
 const pieceArg = z.string().describe('The piece: its key (e.g. "VID-12") or its id.')
 
-const piecesOf = async (ws: string) => z.array(Summary).parse(await studioCall('GET', ws, '/pieces'))
-
-/** The piece behind a key ("VID-12") or an id. */
-async function pieceId(ws: string, ref: string): Promise<string> {
-  const all = await piecesOf(ws)
-  const hit = all.find((p) => p.id === ref || p.key.toLowerCase() === ref.trim().toLowerCase())
-  if (!hit) throw httpError(404, `No piece "${ref}" in this studio`)
-  return hit.id
-}
-
-const config = async (ws: string) => Config.parse(await studioCall('GET', ws, '/'))
-
 const byName = <T extends { id: string; name: string }>(items: T[], name: string, what: string) => {
   const hit = items.find((x) => x.id === name || x.name.toLowerCase() === name.trim().toLowerCase())
   if (!hit) throw httpError(404, `No ${what} "${name}" (there is: ${items.map((x) => x.name).join(', ')})`)
   return hit
 }
 
-export function registerStudioTools(server: McpServer): void {
+/** The studio tools, reaching kovar through `studio` (asked on each call: a sign-in may come later). */
+export function registerStudioTools(server: McpServer, studio: () => StudioTransport): void {
+  const call = (method: Method, ws: string, route: string, body?: unknown) =>
+    studioCall(studio(), method, ws, route, body)
+
+  const piecesOf = async (ws: string) => z.array(Summary).parse(await call('GET', ws, '/pieces'))
+
+  /** The piece behind a key ("VID-12") or an id. */
+  async function pieceId(ws: string, ref: string): Promise<string> {
+    const all = await piecesOf(ws)
+    const hit = all.find((p) => p.id === ref || p.key.toLowerCase() === ref.trim().toLowerCase())
+    if (!hit) throw httpError(404, `No piece "${ref}" in this studio`)
+    return hit.id
+  }
+
+  const config = async (ws: string) => Config.parse(await call('GET', ws, '/'))
+
   server.registerTool(
     'studio_overview',
     {
@@ -99,7 +104,7 @@ export function registerStudioTools(server: McpServer): void {
         'One piece in full: its pages (brief, script…) with their text, comments and activity, posts and numbers, files.',
       inputSchema: { workspace: workspaceArg, piece: pieceArg },
     },
-    safe(async ({ workspace, piece }) => studioCall('GET', workspace, `/pieces/${await pieceId(workspace, piece)}`)),
+    safe(async ({ workspace, piece }) => call('GET', workspace, `/pieces/${await pieceId(workspace, piece)}`)),
   )
 
   server.registerTool(
@@ -118,7 +123,7 @@ export function registerStudioTools(server: McpServer): void {
       const c = await config(workspace)
       const s = c.series.find((x) => x.key.toLowerCase() === series.trim().toLowerCase())
       if (!s) throw httpError(404, `No series "${series}" (there is: ${c.series.map((x) => x.key).join(', ')})`)
-      return studioCall('POST', workspace, '/pieces', {
+      return call('POST', workspace, '/pieces', {
         seriesId: s.id,
         title,
         ...(description ? { description } : {}),
@@ -141,11 +146,11 @@ export function registerStudioTools(server: McpServer): void {
     },
     safe(async ({ workspace, piece, page, text, mode }) => {
       const id = await pieceId(workspace, piece)
-      const detail = Detail.parse(await studioCall('GET', workspace, `/pieces/${id}`))
+      const detail = Detail.parse(await call('GET', workspace, `/pieces/${id}`))
       const found = detail.pages.find((p) => p.name.toLowerCase() === page.trim().toLowerCase())
-      const target = found ?? Page.parse(await studioCall('POST', workspace, `/pieces/${id}/pages`, { name: page }))
+      const target = found ?? Page.parse(await call('POST', workspace, `/pieces/${id}/pages`, { name: page }))
       const body = mode === 'append' && target.body.trim() ? `${target.body.replace(/\s+$/, '')}\n\n${text}\n` : text
-      return studioCall('PUT', workspace, `/pieces/${id}/pages/${target.id}`, { body, baseVersion: target.version })
+      return call('PUT', workspace, `/pieces/${id}/pages/${target.id}`, { body, baseVersion: target.version })
     }),
   )
 
@@ -156,7 +161,7 @@ export function registerStudioTools(server: McpServer): void {
       inputSchema: { workspace: workspaceArg, piece: pieceArg, text: z.string() },
     },
     safe(async ({ workspace, piece, text }) =>
-      studioCall('POST', workspace, `/pieces/${await pieceId(workspace, piece)}/comments`, { text }),
+      call('POST', workspace, `/pieces/${await pieceId(workspace, piece)}/comments`, { text }),
     ),
   )
 
@@ -169,7 +174,7 @@ export function registerStudioTools(server: McpServer): void {
     },
     safe(async ({ workspace, piece, stage }) => {
       const s = byName((await config(workspace)).stages, stage, 'stage')
-      return studioCall('POST', workspace, `/pieces/${await pieceId(workspace, piece)}/move`, { stageId: s.id })
+      return call('POST', workspace, `/pieces/${await pieceId(workspace, piece)}/move`, { stageId: s.id })
     }),
   )
 
@@ -185,8 +190,37 @@ export function registerStudioTools(server: McpServer): void {
       },
     },
     safe(async ({ workspace, file, piece }) =>
-      studioUpload(workspace, file, piece ? await pieceId(workspace, piece) : undefined),
+      studioUpload(studio(), workspace, file, piece ? await pieceId(workspace, piece) : undefined),
     ),
+  )
+
+  server.registerTool(
+    'studio_inbox',
+    {
+      description:
+        'What waits for you in a studio: pieces to review or post (by role), mentions and other notes. Pass done to see what was cleared in the last 30 days.',
+      inputSchema: { workspace: workspaceArg, done: z.boolean().optional() },
+    },
+    safe(async ({ workspace, done }) => call('GET', workspace, done ? '/inbox?done=1' : '/inbox')),
+  )
+
+  server.registerTool(
+    'studio_sprints',
+    {
+      description: "A studio's sprints: what the team aims to make by when, and how far it got.",
+      inputSchema: { workspace: workspaceArg },
+    },
+    safe(async ({ workspace }) => call('GET', workspace, '/sprints')),
+  )
+
+  server.registerTool(
+    'studio_files',
+    {
+      description:
+        "The studio's Library: its files (cuts, covers, music…) and folders, with the pieces they belong to.",
+      inputSchema: { workspace: workspaceArg },
+    },
+    safe(async ({ workspace }) => call('GET', workspace, '/files')),
   )
 
   server.registerTool(
@@ -196,7 +230,7 @@ export function registerStudioTools(server: McpServer): void {
         "What people asked you: the pages and comments that mention you (@ai, or your key's handle) and that you have not answered yet (answer with studio_comment or by writing the page).",
       inputSchema: { workspace: workspaceArg },
     },
-    safe(async ({ workspace }) => studioCall('GET', workspace, '/mentions')),
+    safe(async ({ workspace }) => call('GET', workspace, '/mentions')),
   )
 
   server.registerTool(
@@ -206,7 +240,7 @@ export function registerStudioTools(server: McpServer): void {
         "Live posts whose numbers are due (at the studio's checkpoints, in hours after posting), with their links. Read each with an analytics tool you have (read-only tools only) and record it with studio_record_numbers.",
       inputSchema: { workspace: workspaceArg },
     },
-    safe(async ({ workspace }) => studioCall('GET', workspace, '/numbers/due')),
+    safe(async ({ workspace }) => call('GET', workspace, '/numbers/due')),
   )
 
   server.registerTool(
@@ -226,7 +260,7 @@ export function registerStudioTools(server: McpServer): void {
       },
     },
     safe(async ({ workspace, piece, postId, hours, views, likes, follows, source }) =>
-      studioCall(
+      call(
         'POST',
         workspace,
         `/pieces/${await pieceId(workspace, piece)}/posts/${encodeURIComponent(postId)}/numbers`,

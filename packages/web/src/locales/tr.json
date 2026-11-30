@@ -82,6 +82,45 @@
       "eGMacbook": "ör. MacBook",
       "createPasskey": "Geçiş anahtarı oluştur",
       "noPasskeyYet": "Kovar’ın henüz geçiş anahtarı yok. Sunucu başlarken günlüğüne tek kullanımlık bir <b>kurulum kodu</b> yazdı (bir saat geçerli; yenisi için sunucuyu yeniden başlatın). Bu çalışma alanını yalnızca o günlüğü okuyabilen biri sahiplenebilir."
+    },
+    "connectCodeForm": {
+      "theCode": "Terminalinizdeki kod",
+      "continue": "Devam",
+      "example": "BCDF-GHJK"
+    },
+    "connectForm": {
+      "letItWorkAsYou": "{client} sizin adınıza çalışsın mı?",
+      "code": "Kod",
+      "from": "Nereden",
+      "asked": "İstendi",
+      "onlyApprove": "Yalnızca kovar login komutunu az önce kendiniz çalıştırdıysanız ve terminaliniz aynı kodu gösteriyorsa onaylayın.",
+      "otherAddress": "Bu istek sizinkinden farklı bir adresten geldi. kovar login komutunu az önce kendiniz çalıştırmadıysanız reddedin.",
+      "name": "kovar içindeki adı",
+      "where": "Nerede çalışır",
+      "allMyStudios": "Tüm stüdyolarım",
+      "whatItMayDo": "Neler yapabilir",
+      "forHowLong": "Ne kadar süreyle",
+      "days": {
+        "one": "{count} gün",
+        "other": "{count} gün"
+      },
+      "aiMemoryAndJobs": "Yapay zekânın belleği ve görevleri",
+      "aiHint": "Ayrıca anıları okuyup ekleyebilir ve zamanlanmış görevleri görebilir.",
+      "approve": "Onayla",
+      "decline": "Reddet",
+      "revokeAnyTime": "Yazdığı her şey Ayarlar › Güvenlik altında adıyla görünür; orada istediğiniz zaman iptal edebilirsiniz."
+    },
+    "connectPage": {
+      "approved": "Onaylandı",
+      "declined": "Reddedildi",
+      "backToYourTerminal": "{name} oturum açtı: terminalinize dönün.",
+      "nothingWasShared": "Hiçbir şey paylaşılmadı. Ajan reddedildiğini öğrenir.",
+      "openKovar": "kovar'ı aç",
+      "connectAnAgent": "Bir ajan bağla",
+      "typeTheCode": "kovar login komutunun terminalinizde gösterdiği kodu yazın.",
+      "thisCodeHasExpired": "Bu kodun süresi doldu",
+      "codesWorkFor": "Bir kod 10 dakika boyunca, bir kez çalışır. Yeni bir kod için kovar login komutunu yeniden çalıştırın.",
+      "typeAnotherCode": "Başka bir kod yaz"
     }
   },
   "components": {
@@ -357,7 +396,8 @@
         "producer": "Yapımcı",
         "reviewer": "İnceleyici",
         "viewer": "İzleyici",
-        "agent": "Ajan (YZ, Claude Code)"
+        "agent": "Ajan (YZ, Claude Code)",
+        "reader": "Okuyucu (ajan, salt okunur)"
       },
       "platform": {
         "podcast": "Podcast",
@@ -489,6 +529,30 @@
       "alreadyHasPasskey": "Bu cihazda Kovar için zaten bir geçiş anahtarı var.",
       "browser": "Tarayıcı",
       "browserOnOs": "{os} üzerinde {browser}"
+    },
+    "agents": {
+      "access": {
+        "agent": "Ajan olarak",
+        "member": "Kendi rolümle",
+        "read": "Salt okunur"
+      },
+      "accessHint": {
+        "agent": "Okur, sayfa yazar, yorum yapar, dosya yükler ve parçaları bir incelemeye kadar ilerletir. Asla onaylamaz, paylaşmaz ya da ayarları değiştirmez.",
+        "member": "Rolünüzün izin verdiği her şey, sanki siz yapıyormuşsunuz gibi.",
+        "read": "Parçaları, sayfaları, yorumları ve dosyaları okur. Hiçbir şey yazmaz."
+      },
+      "did": {
+        "createdPiece": "Bir parça oluşturdu",
+        "addedPage": "Bir sayfa ekledi",
+        "wrotePage": "Bir sayfa yazdı",
+        "commented": "Yorum yaptı",
+        "moved": "Bir parçayı taşıdı",
+        "numbers": "Rakamları kaydetti",
+        "uploaded": "Bir dosya yükledi",
+        "remembered": "Bir anı sakladı",
+        "signedOut": "Oturumu kapattı"
+      },
+      "refused": "{what} (reddedildi: {status})"
     }
   },
   "home": {
@@ -508,7 +572,8 @@
       "stillQueuedAfter30": "30 sn sonra hâlâ sırada: zamanlayıcı çalışıyor mu?"
     },
     "useVoiceCall": {
-      "kovarCanTUse": "kovar mikrofonu kullanamıyor. Tarayıcıda izin verin."
+      "kovarCanTUse": "kovar mikrofonu kullanamıyor. Tarayıcıda izin verin.",
+      "callDropped": "Arama, kovar yanıt veremeden kesildi. Tekrar deneyin; devam ederse kovar'ın kaydına bakın."
     }
   },
   "jobs": {
@@ -958,7 +1023,9 @@
       "rolesLede": "Her rolün neler yapabileceği. Bazı kanallarla sınırlı bir üye yalnızca onları görür ve onlarda işlem yapar.",
       "connections": "Bağlantılar",
       "connectionsLede": "Gerçek rakamların, dosyaların ve ajanların nereden geldiği. Buradaki her bağlantı sosyal platformlara karşı salt okunurdur.",
-      "studioMembers": "Stüdyo üyeleri"
+      "studioMembers": "Stüdyo üyeleri",
+      "signedInAgents": "Oturum açmış ajanlar",
+      "signedInAgentsLede": "Üyelerin kovar login ile bağladığı ajanlar. Her biri üyesinin adına, onun izin verdiği ölçüde çalışır."
     },
     "contactsSection": {
       "search": "Kişi ara",
@@ -1095,6 +1162,25 @@
         "one": "{count} seçildi",
         "other": "{count} seçildi"
       }
+    },
+    "agentConnectionRow": {
+      "usedAgo": "{ago} kullanıldı",
+      "notUsedYet": "henüz kullanılmadı",
+      "revoke": "İptal et",
+      "factsUntil": "{facts} · {until} tarihine kadar",
+      "whatItDid": "Yaptıkları"
+    },
+    "agentConnectionsCard": {
+      "revokeName": "{name} iptal edilsin mi?",
+      "itStopsAtOnce": "Belirteci hemen çalışmayı bırakır. Yazdıkları kalır.",
+      "revoke": "İptal et",
+      "revoked": "Ajan iptal edildi",
+      "agents": "Ajanlar",
+      "signedInAsYou": "sizin adınıza oturum açmış",
+      "noAgentYet": "Sizin adınıza oturum açmış ajan yok.",
+      "allYourStudios": "tüm stüdyolarınız",
+      "ai": "yapay zekâ belleği ve görevleri",
+      "toConnect": "Claude Code ya da başka bir ajanı bağlamak için bir terminalde <code>{command}</code> çalıştırın ve burada onaylayın."
     }
   },
   "shell": {
@@ -2052,6 +2138,13 @@
         "doc": "BELGE",
         "file": "DOSYA"
       }
+    },
+    "studioConnections": {
+      "revokeName": "{member} adına çalışan {name} iptal edilsin mi?",
+      "itStopsEverywhere": "Belirteci her stüdyoda hemen çalışmayı bırakır. Yazdıkları kalır.",
+      "revoke": "İptal et",
+      "none": "Bu stüdyoya erişen oturum açmış ajan yok.",
+      "howToConnect": "Üyeler bir ajanı <code>{command}</code> ile bağlar: kopyalanacak anahtar yok, kovar içinde onaylarlar."
     }
   },
   "voice": {
@@ -2221,7 +2314,15 @@
     "theAiIsOff": "Yapay zekâ kapalı",
     "emailNotSetUpFillInMail": "E-posta ayarlanmamış: Ayarlar › Posta’yı doldurun",
     "tooManyEmailsToday": "Bu {count} e-posta; stüdyo bugün {left} tane daha gönderebilir (günde {limit})",
-    "aiDraftFailed": "Yapay zekâ taslağı yazamadı: {detail}"
+    "aiDraftFailed": "Yapay zekâ taslağı yazamadı: {detail}",
+    "tooManySignIns": "Çok fazla oturum açma, daha sonra yeniden deneyin",
+    "thisSignInHasEnded": "Bu oturum sona erdi: `kovar login` komutunu yeniden çalıştırın",
+    "thisCodeHasExpired": "Bu kodun süresi doldu ya da zaten kullanıldı",
+    "onlyOwnersGiveAi": "Bir ajana yapay zekânın belleğini ve görevlerini yalnızca kovar'ın sahipleri ve yöneticileri verebilir",
+    "unknownAgent": "Bilinmeyen ajan",
+    "agentSignInStudio": "Bu ajanın oturumu bu stüdyoyu açmıyor",
+    "agentNotGivenAi": "Bu ajana yapay zekânın belleği ve görevleri verilmedi",
+    "agentMayOnlyRead": "Bu ajan yalnızca okuyabilir"
   },
   "chat": {
     "chatAssistantMessage": {

@@ -1,6 +1,7 @@
 {
   "name": "kovar",
   "private": true,
+  "license": "AGPL-3.0-only",
   "version": "0.1.0",
   "packageManager": "pnpm@10.29.2",
   "engines": {
@@ -15,8 +16,8 @@
     "build": "turbo build",
     "typecheck": "turbo typecheck",
     "test": "turbo test",
-    "lint": "turbo build --filter=@kovar/db --filter=@kovar/jobs --output-logs=errors-only && oxlint",
-    "lint:fix": "turbo build --filter=@kovar/db --filter=@kovar/jobs --output-logs=errors-only && oxlint --fix",
+    "lint": "turbo build --filter=kovar-cli --filter=@kovar/db --filter=@kovar/jobs --output-logs=errors-only && oxlint",
+    "lint:fix": "turbo build --filter=kovar-cli --filter=@kovar/db --filter=@kovar/jobs --output-logs=errors-only && oxlint --fix",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "knip": "knip",

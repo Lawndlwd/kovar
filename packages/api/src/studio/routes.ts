@@ -1,7 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite'
 
 import {
-  AgentKeyStore,
   EventStore,
   FileStore,
   NotificationStore,
@@ -37,11 +36,13 @@ import { wsOf } from '../workspace-param.js'
 import { seesChannel } from './access.js'
 import { agentMayMove } from './agent-moves.js'
 import { agentRoutes } from './agent-routes.js'
-import { type Actor, param, studioContext } from './context.js'
+import { connectionRoutes } from './connection-routes.js'
+import { type Actor, isAgent, param, studioContext } from './context.js'
 import type { FileStorage } from './file-storage.js'
 import { filesRoutes } from './files-routes.js'
-import { AI_HANDLE, memberHandles, newMentions } from './mentions.js'
+import { newMentions } from './mentions.js'
 import { outreachRoutes } from './outreach-routes.js'
+import { studioPeople } from './people.js'
 import { checkPostLink } from './post-link.js'
 import { sprintsRoutes } from './sprints-routes.js'
 import { teamRoutes } from './team-routes.js'
@@ -64,6 +65,7 @@ export function studioRoutes(
   r.use(filesRoutes(db, actorOf, files.storage, files.maxUpload))
   r.use(sprintsRoutes(db, actorOf))
   r.use(teamRoutes(db, actorOf))
+  r.use(connectionRoutes(db, actorOf))
   r.use(agentRoutes(db, actorOf, files.checkpoints))
   r.use(outreachRoutes(db, actorOf, outreach.outbox, outreach.drafter))
   const studios = new StudioStore(db)
@@ -75,29 +77,10 @@ export function studioRoutes(
   const users = new UserStore(db)
   const library = new FileStore(db)
   const sprints = new SprintStore(db)
-  const agentKeys = new AgentKeyStore(db)
 
   const { ctx, pieceCtx } = studioContext(db, actorOf)
 
-  /** Members with their names and mention handles, and the studio's agents (each mentioned by its own handle). */
-  function people(studioId: string) {
-    const agents = [
-      ...new Map(agentKeys.list(studioId).map((k) => [k.handle, { handle: k.handle, name: k.name }])).values(),
-    ]
-    const all = users.list()
-    const members = studios.members(studioId).flatMap((m) => {
-      const u = all.find((x) => x.id === m.userId)
-      return u ? [{ userId: u.id, name: u.name, role: m.role, channels: m.channels }] : []
-    })
-    const owners = all
-      .filter((u) => (u.role === 'owner' || u.role === 'admin') && !members.some((m) => m.userId === u.id))
-      .map((u) => ({ userId: u.id, name: u.name, role: 'owner' as const, channels: [] }))
-    const everyone = [...members, ...owners]
-    const handles = memberHandles(everyone, [AI_HANDLE, ...agents.map((a) => a.handle)])
-    const handleOf = new Map([...handles].map(([handle, userId]) => [userId, handle]))
-    const list = everyone.map((m) => Object.assign(m, { handle: handleOf.get(m.userId) ?? '' }))
-    return { list, handles, agents }
-  }
+  const people = studioPeople(db)
 
   /** Tells each newly mentioned member (not the writer, and only if they can see the piece). */
   function notifyMentions(
@@ -149,7 +132,9 @@ export function studioRoutes(
     const actor = actorOf(req)
     if (!actor) throw httpError(401, 'Sign in required')
     const ws = await wsOf(req)
-    if (actor.agent || (actor.role !== 'owner' && actor.role !== 'admin'))
+    const asAgent =
+      actor.agent !== undefined || (actor.connection !== undefined && actor.connection.access !== 'member')
+    if (asAgent || (actor.role !== 'owner' && actor.role !== 'admin'))
       throw httpError(403, 'Only an owner or admin can start a studio')
     if (studios.get(ws.name)) throw httpError(409, 'This workspace is already a studio')
     const { name } = StudioBody.parse(req.body)
@@ -278,7 +263,7 @@ export function studioRoutes(
   r.post('/pieces/:id/move', async (req, res) => {
     const c = await pieceCtx(req, 'make')
     const { stageId } = StageMoveBody.parse(req.body)
-    if (c.actor.agent) agentMayMove(c.config.stages, c.piece.stageId, stageId)
+    if (c.role === 'agent') agentMayMove(c.config.stages, c.piece.stageId, stageId)
     const p = pieces.move(c.piece.id, stageId, c.actor.id)
     c.changed()
     res.json(summarize(p, c.config, posts.forPiece(p.id)))
@@ -433,7 +418,7 @@ export function studioRoutes(
     if (!post) throw notFound('Unknown post')
     if (post.state !== 'live') throw httpError(409, "This post isn't live yet")
     const { source, ...numbers } = NumbersBody.parse(req.body)
-    posts.setNumbers(post.id, numbers, c.actor.agent ? (source ?? 'agent') : 'manual')
+    posts.setNumbers(post.id, numbers, isAgent(c.actor) ? (source ?? 'agent') : 'manual')
     c.changed()
     res.status(201).json(posts.numbers([post.id]))
   })

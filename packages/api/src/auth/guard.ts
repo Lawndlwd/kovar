@@ -50,13 +50,26 @@ const isPublic = (path: string) => PUBLIC.has(path) || path.startsWith('/kovar/a
 const SAFE = new Set(['GET', 'HEAD', 'OPTIONS'])
 
 /**
- * A studio request carrying an agent key (Claude Code, a script): it has no session and no Origin,
- * and needs none. A browser never sends this header by itself, so it can't be forged cross-site;
- * the studio routes check the key itself (an unknown one gets 401).
+ * A request carrying an agent's token (Claude Code, a script): it has no session and no Origin, and
+ * needs none. A browser never sends this header by itself, so it can't be forged cross-site; the
+ * routes check the token itself (an unknown one gets 401). A studio key (`kvr_`) reaches its
+ * studio's routes; an agent a member signed in (`kva_`) also reaches /agent/me and /agent/logout,
+ * and the AI's memory and jobs (which let it in only when its member gave it them: agent/ai-scope).
  */
 const STUDIO_PATH = /^\/kovar\/api\/ws\/[^/]+\/studio(\/|$)/
-const isAgentCall = (path: string, h: IncomingHttpHeaders) =>
-  STUDIO_PATH.test(path) && (header(h, 'authorization') ?? '').startsWith('Bearer kvr_')
+const SIGNED_AGENT_PATH = /^\/kovar\/api\/(ws\/[^/]+\/(studio|memory|jobs)(\/|$)|memory(\/|$)|agent\/(me|logout)$)/
+const isAgentCall = (path: string, h: IncomingHttpHeaders) => {
+  const auth = header(h, 'authorization') ?? ''
+  if (auth.startsWith('Bearer kvr_')) return STUDIO_PATH.test(path)
+  return auth.startsWith('Bearer kva_') && SIGNED_AGENT_PATH.test(path)
+}
+
+/**
+ * An agent starting its sign-in, and asking how it went (agent/routes.ts): no session yet, and no
+ * browser (a terminal sends no Origin). A browser's POST always has an Origin, so a page elsewhere
+ * can't start one in someone's name; with an Origin, the usual same-origin rule applies.
+ */
+const AGENT_SIGN_IN = new Set(['/kovar/api/agent/device', '/kovar/api/agent/token'])
 
 type Refusal = { status: number; error: string }
 export type Verdict = { ok: true; session: Session | null } | ({ ok: false } & Refusal)
@@ -98,6 +111,8 @@ export async function check(
     return { ok: false, status: 403, error: 'Cloudflare Access is required' }
 
   if (!upgrade && isAgentCall(path, h)) return { ok: true, session: null }
+  if (!upgrade && method === 'POST' && AGENT_SIGN_IN.has(path) && header(h, 'origin') === undefined)
+    return { ok: true, session: null }
 
   const site = header(h, 'sec-fetch-site')
   const topLevelVisit =

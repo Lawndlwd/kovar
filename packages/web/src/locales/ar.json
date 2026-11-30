@@ -82,6 +82,49 @@
       "eGMacbook": "مثال: MacBook",
       "createPasskey": "إنشاء مفتاح المرور",
       "noPasskeyYet": "لا يملك Kovar مفتاح مرور بعد. طبع الخادم عند تشغيله <b>رمز إعداد</b> لمرة واحدة في سجله (صالح لساعة واحدة؛ أعد تشغيله للحصول على رمز جديد). لا يستطيع المطالبة بمساحة العمل هذه إلا من يقرأ ذلك السجل."
+    },
+    "connectCodeForm": {
+      "theCode": "الرمز الظاهر في الطرفية",
+      "continue": "متابعة",
+      "example": "BCDF-GHJK"
+    },
+    "connectForm": {
+      "letItWorkAsYou": "هل تسمح لـ {client} بالعمل باسمك؟",
+      "code": "الرمز",
+      "from": "من",
+      "asked": "طُلب",
+      "onlyApprove": "وافق فقط إذا كنت قد شغّلت kovar login بنفسك للتو وكانت الطرفية تعرض الرمز نفسه.",
+      "otherAddress": "جاء هذا الطلب من عنوان غير عنوانك. إن لم تشغّل kovar login بنفسك للتو، فارفضه.",
+      "name": "اسمه في kovar",
+      "where": "أين يعمل",
+      "allMyStudios": "كل استوديوهاتي",
+      "whatItMayDo": "ما يمكنه فعله",
+      "forHowLong": "لأي مدة",
+      "days": {
+        "zero": "{count} يوم",
+        "one": "يوم واحد",
+        "two": "يومان",
+        "few": "{count} أيام",
+        "many": "{count} يومًا",
+        "other": "{count} يوم"
+      },
+      "aiMemoryAndJobs": "ذاكرة الذكاء الاصطناعي ومهامه",
+      "aiHint": "يمكنه أيضًا قراءة الذكريات وإضافتها ورؤية المهام المجدولة.",
+      "approve": "موافقة",
+      "decline": "رفض",
+      "revokeAnyTime": "كل ما يكتبه يظهر باسمه في الإعدادات › الأمان، حيث يمكنك إلغاؤه في أي وقت."
+    },
+    "connectPage": {
+      "approved": "تمت الموافقة",
+      "declined": "تم الرفض",
+      "backToYourTerminal": "سجّل {name} الدخول: عد إلى الطرفية.",
+      "nothingWasShared": "لم تتم مشاركة أي شيء. سيعلم الوكيل أنه رُفض.",
+      "openKovar": "افتح kovar",
+      "connectAnAgent": "ربط وكيل",
+      "typeTheCode": "اكتب الرمز الذي يعرضه kovar login في الطرفية.",
+      "thisCodeHasExpired": "انتهت صلاحية هذا الرمز",
+      "codesWorkFor": "يعمل الرمز 10 دقائق ومرة واحدة. شغّل kovar login مجددًا للحصول على رمز جديد.",
+      "typeAnotherCode": "اكتب رمزًا آخر"
     }
   },
   "components": {
@@ -357,7 +400,8 @@
         "producer": "منتج",
         "reviewer": "مراجِع",
         "viewer": "مشاهد",
-        "agent": "وكيل (ذكاء اصطناعي، Claude Code)"
+        "agent": "وكيل (ذكاء اصطناعي، Claude Code)",
+        "reader": "قارئ (وكيل، قراءة فقط)"
       },
       "platform": {
         "podcast": "بودكاست",
@@ -494,6 +538,30 @@
       "alreadyHasPasskey": "لدى هذا الجهاز مفتاح مرور لـ Kovar بالفعل.",
       "browser": "المتصفح",
       "browserOnOs": "{browser} على {os}"
+    },
+    "agents": {
+      "access": {
+        "agent": "كوكيل",
+        "member": "بدوري",
+        "read": "قراءة فقط"
+      },
+      "accessHint": {
+        "agent": "يقرأ ويكتب الصفحات ويعلّق ويرفع الملفات وينقل القطع حتى المراجعة. لا يوافق أبدًا ولا ينشر ولا يغيّر الإعدادات.",
+        "member": "كل ما يسمح به دورك، كما لو كنت تفعله بنفسك.",
+        "read": "يقرأ القطع والصفحات والتعليقات والملفات. لا يكتب شيئًا."
+      },
+      "did": {
+        "createdPiece": "أنشأ قطعة",
+        "addedPage": "أضاف صفحة",
+        "wrotePage": "كتب صفحة",
+        "commented": "علّق",
+        "moved": "نقل قطعة",
+        "numbers": "سجّل الأرقام",
+        "uploaded": "رفع ملفًا",
+        "remembered": "حفظ ذكرى",
+        "signedOut": "سجّل الخروج"
+      },
+      "refused": "{what} (مرفوض: {status})"
     }
   },
   "home": {
@@ -513,7 +581,8 @@
       "stillQueuedAfter30": "ما زال في الانتظار بعد 30 ث: هل المجدول يعمل؟"
     },
     "useVoiceCall": {
-      "kovarCanTUse": "لا يستطيع kovar استخدام الميكروفون. اسمح به في المتصفح."
+      "kovarCanTUse": "لا يستطيع kovar استخدام الميكروفون. اسمح به في المتصفح.",
+      "callDropped": "انقطعت المكالمة قبل أن يجيب kovar. حاول مرة أخرى؛ وإذا تكرر ذلك، راجع سجل kovar."
     }
   },
   "jobs": {
@@ -963,7 +1032,9 @@
       "rolesLede": "ما يستطيعه كل دور. العضو المقصور على بعض القنوات لا يرى ولا يعمل إلا عليها.",
       "connections": "الاتصالات",
       "connectionsLede": "من أين تأتي الأرقام الحقيقية والملفات والوكلاء. كل اتصال هنا للقراءة فقط تجاه المنصات الاجتماعية.",
-      "studioMembers": "أعضاء الاستوديو"
+      "studioMembers": "أعضاء الاستوديو",
+      "signedInAgents": "الوكلاء المسجّلون",
+      "signedInAgentsLede": "وكلاء ربطهم الأعضاء عبر kovar login. يعمل كل منهم باسم عضوه، ضمن ما سمح به."
     },
     "contactsSection": {
       "search": "ابحث في جهات الاتصال",
@@ -1136,6 +1207,25 @@
         "many": "اختير {count}",
         "other": "اختير {count}"
       }
+    },
+    "agentConnectionRow": {
+      "usedAgo": "استُخدم {ago}",
+      "notUsedYet": "لم يُستخدم بعد",
+      "revoke": "إلغاء",
+      "factsUntil": "{facts} · حتى {until}",
+      "whatItDid": "ما فعله"
+    },
+    "agentConnectionsCard": {
+      "revokeName": "إلغاء {name}؟",
+      "itStopsAtOnce": "يتوقف رمزه عن العمل فورًا. يبقى ما كتبه.",
+      "revoke": "إلغاء",
+      "revoked": "أُلغي الوكيل",
+      "agents": "الوكلاء",
+      "signedInAsYou": "مسجّلون باسمك",
+      "noAgentYet": "لا يوجد وكيل مسجّل باسمك.",
+      "allYourStudios": "كل استوديوهاتك",
+      "ai": "ذاكرة الذكاء الاصطناعي ومهامه",
+      "toConnect": "لربط Claude Code أو وكيل آخر، شغّل <code>{command}</code> في الطرفية ثم وافق عليه هنا."
     }
   },
   "shell": {
@@ -2114,6 +2204,13 @@
         "doc": "مستند",
         "file": "ملف"
       }
+    },
+    "studioConnections": {
+      "revokeName": "إلغاء {name} الذي يعمل باسم {member}؟",
+      "itStopsEverywhere": "يتوقف رمزه عن العمل فورًا في كل الاستوديوهات. يبقى ما كتبه.",
+      "revoke": "إلغاء",
+      "none": "لا يصل أي وكيل مسجّل إلى هذا الاستوديو.",
+      "howToConnect": "يربط الأعضاء وكيلًا عبر <code>{command}</code>: لا مفتاح لنسخه، يوافقون عليه في kovar."
     }
   },
   "voice": {
@@ -2283,7 +2380,15 @@
     "theAiIsOff": "الذكاء الاصطناعي متوقف",
     "emailNotSetUpFillInMail": "البريد الإلكتروني غير مُعد: املأ الإعدادات › البريد",
     "tooManyEmailsToday": "هذه {count} رسالة؛ يمكن للاستوديو إرسال {left} أخرى اليوم ({limit} في اليوم)",
-    "aiDraftFailed": "لم يتمكن الذكاء الاصطناعي من كتابة المسودة: {detail}"
+    "aiDraftFailed": "لم يتمكن الذكاء الاصطناعي من كتابة المسودة: {detail}",
+    "tooManySignIns": "محاولات تسجيل دخول كثيرة، حاول لاحقًا",
+    "thisSignInHasEnded": "انتهى تسجيل الدخول هذا: شغّل `kovar login` مجددًا",
+    "thisCodeHasExpired": "انتهت صلاحية هذا الرمز أو استُخدم من قبل",
+    "onlyOwnersGiveAi": "وحدهم مالكو kovar ومسؤولوه يمكنهم منح وكيل ذاكرة الذكاء الاصطناعي ومهامه",
+    "unknownAgent": "وكيل غير معروف",
+    "agentSignInStudio": "تسجيل دخول هذا الوكيل لا يفتح هذا الاستوديو",
+    "agentNotGivenAi": "لم يُمنح هذا الوكيل ذاكرة الذكاء الاصطناعي ومهامه",
+    "agentMayOnlyRead": "يمكن لهذا الوكيل القراءة فقط"
   },
   "chat": {
     "chatAssistantMessage": {

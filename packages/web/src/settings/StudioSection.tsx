@@ -8,6 +8,7 @@ import { ConnectionsSettings } from '../studio/ConnectionsSettings'
 import { PipelineSettings } from '../studio/PipelineSettings'
 import { SeriesSettings } from '../studio/SeriesSettings'
 import { StorageInfo } from '../studio/StorageInfo'
+import { StudioConnections } from '../studio/StudioConnections'
 import { StudioNameForm } from '../studio/StudioNameForm'
 import type { StudioData } from '../types/studio'
 import { SettingsSubhead } from './SettingsSubhead'
@@ -40,6 +41,11 @@ export function StudioSection({
       return (
         <>
           <AgentsSettings ws={ws} />
+          <SettingsSubhead
+            title={t('settings.settingsSectionBody.signedInAgents')}
+            lede={t('settings.settingsSectionBody.signedInAgentsLede')}
+          />
+          <StudioConnections ws={ws} />
           <SettingsSubhead
             title={t('settings.settingsSectionBody.connections')}
             lede={t('settings.settingsSectionBody.connectionsLede')}

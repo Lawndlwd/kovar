@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { safe } from 'kovar-cli'
 
 import { internalCall } from '../../connections/index.js'
-import { safe } from '../format.js'
 
 // Read-only on purpose: who is in the team is decided by people in Settings, never by the AI.
 

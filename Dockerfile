@@ -5,6 +5,7 @@ FROM node:24-bookworm-slim AS base
 RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+COPY packages/cli/package.json packages/cli/
 COPY packages/db/package.json packages/db/
 COPY packages/jobs/package.json packages/jobs/
 COPY packages/api/package.json packages/api/
@@ -29,6 +30,7 @@ RUN npm install -g "@opencode/cli@${OPENCODE_VERSION}" && npm cache clean --forc
 
 WORKDIR /app
 COPY --from=deps /app ./
+COPY --from=build /app/packages/cli/dist packages/cli/dist
 COPY --from=build /app/packages/db/dist packages/db/dist
 COPY --from=build /app/packages/jobs/dist packages/jobs/dist
 COPY --from=build /app/packages/api/dist packages/api/dist

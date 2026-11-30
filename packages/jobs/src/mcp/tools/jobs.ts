@@ -1,4 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { safe, workspaceArg } from 'kovar-cli'
 import { z } from 'zod'
 
 import { defaultTimezone } from '../../helpers/dates.js'
@@ -14,8 +15,7 @@ import {
 } from '../../job-file.js'
 import { readRuns } from '../../runs.js'
 import { listWorkspaces, resolveWorkspace } from '../../workspaces.js'
-import { workspaceArg } from '../args.js'
-import { definedOnly, describeJob, safe } from '../format.js'
+import { definedOnly, describeJob } from '../format.js'
 
 const jobFields = {
   schedule: z

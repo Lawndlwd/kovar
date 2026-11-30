@@ -32,10 +32,6 @@ const SettingsSchema = z
     NTFY_TOPIC: text,
     NTFY_TOKEN: text,
     NOTIFY_WEBHOOK_URL: url,
-    KOVAR_URL: url,
-    KOVAR_AGENT_KEY: text,
-    CF_ACCESS_CLIENT_ID: text,
-    CF_ACCESS_CLIENT_SECRET: text,
   })
   .refine((s) => !s.NTFY_TOPIC || s.NTFY_URL, {
     message: 'NTFY_TOPIC needs NTFY_URL (your ntfy server, e.g. https://ntfy.sh)',
@@ -59,8 +55,6 @@ export type Settings = {
     ntfy?: { url: string; topic: string; token?: string | undefined } | undefined
     webhook?: string | undefined
   }
-  /** An agent working from outside kovar (Claude Code on a computer): its address and key. */
-  agent?: { url: string; key: string; access?: { clientId: string; clientSecret: string } | undefined } | undefined
 }
 
 const strip = (u: string) => u.replace(/\/+$/, '')
@@ -86,17 +80,6 @@ export function readSettings(env: NodeJS.ProcessEnv = process.env): Settings {
         e.NTFY_URL && e.NTFY_TOPIC ? { url: strip(e.NTFY_URL), topic: e.NTFY_TOPIC, token: e.NTFY_TOKEN } : undefined,
       webhook: e.NOTIFY_WEBHOOK_URL,
     },
-    agent:
-      e.KOVAR_URL && e.KOVAR_AGENT_KEY
-        ? {
-            url: strip(e.KOVAR_URL),
-            key: e.KOVAR_AGENT_KEY,
-            access:
-              e.CF_ACCESS_CLIENT_ID && e.CF_ACCESS_CLIENT_SECRET
-                ? { clientId: e.CF_ACCESS_CLIENT_ID, clientSecret: e.CF_ACCESS_CLIENT_SECRET }
-                : undefined,
-          }
-        : undefined,
   }
 }
 

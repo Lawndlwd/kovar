@@ -204,6 +204,17 @@ export class StudioStore {
     return r ? { id: r.id, name: r.name, createdAt: r.created_at } : undefined
   }
 
+  /** Every studio, by name. */
+  list(): Studio[] {
+    return (
+      this.db.prepare('SELECT * FROM studios ORDER BY name COLLATE NOCASE').all() as Array<{
+        id: string
+        name: string
+        created_at: number
+      }>
+    ).map((r) => ({ id: r.id, name: r.name, createdAt: r.created_at }))
+  }
+
   rename(id: string, name: string): void {
     this.db.prepare('UPDATE studios SET name = ? WHERE id = ?').run(name, id)
   }

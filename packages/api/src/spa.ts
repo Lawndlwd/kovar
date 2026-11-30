@@ -4,11 +4,12 @@ import path from 'node:path'
 import type { NextFunction, Request, Response } from 'express'
 
 /**
- * The app's own pages (index.html): home, sign-in, invite, workspaces. The one list: the gate
- * (auth/guard.ts) sends a signed-out visitor of any of these to the sign-in page.
+ * The app's own pages (index.html): home, sign-in, invite, approving an agent (`kovar login`),
+ * workspaces. The one list: the gate (auth/guard.ts) sends a signed-out visitor of any of these to
+ * the sign-in page.
  */
 export const isAppPage = (p: string) =>
-  p === '/' || p === '/login' || p.startsWith('/invite/') || p === '/w' || p.startsWith('/w/')
+  p === '/' || p === '/login' || p.startsWith('/invite/') || p === '/connect' || p === '/w' || p.startsWith('/w/')
 
 /**
  * What the browser may reach on the AI server through kovar: its API only (the chat talks to it).

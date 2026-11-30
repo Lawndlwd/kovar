@@ -7,6 +7,7 @@ import type {
 
 import { encodePath } from './helpers/paths'
 import { serverMessage } from './i18n/t'
+import type { AgentConnection, AgentGrant, AgentRequest, StudioConnection } from './types/agents'
 import type { AuthSession, AuthStatus, InviteInput, Passkey, User } from './types/auth'
 import type { ChatSessionSummary } from './types/chat'
 import type { JobRow, RunRecord } from './types/jobs'
@@ -67,6 +68,8 @@ const errorText = (body: unknown): string | undefined =>
     : undefined
 
 const AUTH = '/kovar/api/auth'
+/** Agents you sign in (`kovar login`). */
+const AGENT = '/kovar/api/agent'
 
 /** Signed out (or the session ended): go to the sign-in page, then come back here. */
 function signInAgain() {
@@ -115,6 +118,12 @@ export const api = {
     req<Passkey>(`${AUTH}/passkeys/verify`, json('POST', { response, name })),
   removePasskey: (id: string) => req<void>(`${AUTH}/passkeys/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   authSessions: () => req<AuthSession[]>(`${AUTH}/sessions`),
+  agentRequest: (code: string) => req<AgentRequest>(`${AGENT}/requests/${encodeURIComponent(code)}`),
+  approveAgent: (code: string, grant: AgentGrant) =>
+    req<unknown>(`${AGENT}/requests/${encodeURIComponent(code)}/approve`, json('POST', grant)),
+  denyAgent: (code: string) => req<void>(`${AGENT}/requests/${encodeURIComponent(code)}/deny`, json('POST', {})),
+  myAgents: () => req<AgentConnection[]>(`${AGENT}/connections`),
+  revokeMyAgent: (id: string) => req<void>(`${AGENT}/connections/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   revokeSession: (id: string) => req<void>(`${AUTH}/sessions/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   revokeOtherSessions: () => req<{ revoked: number }>(`${AUTH}/sessions/revoke-others`, json('POST', {})),
   newRecoveryCodes: () => req<{ recoveryCodes: string[] }>(`${AUTH}/recovery-codes`, json('POST', {})),
@@ -317,6 +326,9 @@ export const api = {
     req<{ key: AgentKey; token: string }>(`${ws(w)}/studio/agents`, json('POST', { name, handle })),
   revokeAgentKey: (w: string, id: string) =>
     req<void>(`${ws(w)}/studio/agents/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  studioConnections: (w: string) => req<StudioConnection[]>(`${ws(w)}/studio/connections`),
+  revokeStudioConnection: (w: string, id: string) =>
+    req<void>(`${ws(w)}/studio/connections/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   addNumbers: (w: string, pieceId: string, postId: string, body: NumbersInput) =>
     req<unknown>(`${piecePath(w, pieceId)}/posts/${encodeURIComponent(postId)}/numbers`, json('POST', body)),
   studioStats: (w: string) => req<PostStats[]>(`${ws(w)}/studio/stats`),

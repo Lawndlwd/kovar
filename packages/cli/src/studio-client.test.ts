@@ -4,7 +4,8 @@ import path from 'node:path'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { mimeOf, studioCall, studioName, studioUpload } from './client.js'
+import { remote } from './remote.js'
+import { mimeOf, remoteStudio, studioCall, studioName, studioUpload } from './studio-client.js'
 
 type Call = { url: string; method: string; headers: Record<string, string>; body: unknown }
 
@@ -42,12 +43,13 @@ describe('the studio client', () => {
       { body: [{ id: 'p1' }] },
       { status: 403, body: { error: "Your role (agent) can't do that here" } },
     ])
-    expect(await studioCall('GET', '/Users/me/prodaction', '/pieces')).toEqual([{ id: 'p1' }])
+    const t = remoteStudio(remote() ?? { url: '', headers: {} })
+    expect(await studioCall(t, 'GET', '/Users/me/prodaction', '/pieces')).toEqual([{ id: 'p1' }])
     expect(calls[0]).toMatchObject({
       url: 'https://kovar.example.net/kovar/api/ws/prodaction/studio/pieces',
       headers: { Authorization: 'Bearer kvr_abc', 'CF-Access-Client-Id': 'id', 'CF-Access-Client-Secret': 'secret' },
     })
-    await expect(studioCall('POST', 'prodaction', '/pieces/p1/approve', {})).rejects.toThrow("can't do that")
+    await expect(studioCall(t, 'POST', 'prodaction', '/pieces/p1/approve', {})).rejects.toThrow("can't do that")
   })
 
   it('uploads a local file where kovar says, then has kovar check it', async () => {
@@ -67,7 +69,10 @@ describe('the studio client', () => {
       {},
       { body: { id: 'f1', state: 'ready' } },
     ])
-    expect(await studioUpload('prod', file, 'p1')).toEqual({ id: 'f1', state: 'ready' })
+    expect(await studioUpload(remoteStudio(remote() ?? { url: '', headers: {} }), 'prod', file, 'p1')).toEqual({
+      id: 'f1',
+      state: 'ready',
+    })
     expect(calls.map((c) => `${c.method} ${c.url}`)).toEqual([
       'POST https://kovar.example.net/kovar/api/ws/prod/studio/files',
       'PUT https://s3.example/b/cut?sig',
