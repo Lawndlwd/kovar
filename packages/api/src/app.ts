@@ -6,7 +6,11 @@ import { ChatSessionStore, MailStore, SettingsStore } from '@kovar/db'
 import { createWorkspace, defaultTimezone, listWorkspaces, type OpencodeClient } from '@kovar/jobs'
 import express, { type Request } from 'express'
 
-import { guard, userOf } from './auth/guard.js'
+import { aiScope } from './agent/ai-scope.js'
+import { agentAudit } from './agent/audit.js'
+import { agentRoutes } from './agent/routes.js'
+import { signedAgents } from './agent/signed-agent.js'
+import { clientIp, guard, userOf } from './auth/guard.js'
 import { pageCsp, securityHeaders } from './auth/headers.js'
 import { authRoutes } from './auth/routes.js'
 import type { Auth } from './auth/service.js'
@@ -143,6 +147,26 @@ export function createApp(opts: AppOptions) {
   const peopleDb = auth?.db ?? opts.devStudio?.db
   const chats = peopleDb ? new ChatSessionStore(peopleDb) : undefined
   const personOf = (req: Request) => (auth ? userOf(auth, req)?.id : opts.devStudio?.actor.id)
+  /** The signed-in person (a session; in insecure dev, the local user), never an agent's token. */
+  const person = (req: Request): Actor | undefined => {
+    if (!auth) return opts.devStudio?.actor
+    const u = userOf(auth, req)
+    return u ? { id: u.id, name: u.name, role: u.role } : undefined
+  }
+  // Agents a member signs in (`kovar login`): their sign-in, and the audit of every write they make.
+  const agentOf = peopleDb ? signedAgents(peopleDb) : () => undefined
+  if (peopleDb) {
+    app.use(agentAudit(peopleDb, agentOf))
+    app.use(
+      `${API}/agent`,
+      agentRoutes(peopleDb, {
+        personOf: person,
+        agentOf,
+        ipOf: (req) => (auth ? clientIp(auth, req) : (req.socket.remoteAddress ?? 'unknown')),
+        ai: features.ai,
+      }),
+    )
+  }
   // "Write with AI" for a studio's email templates.
   const drafter =
     features.ai && opts.opencodeClient
@@ -155,8 +179,8 @@ export function createApp(opts: AppOptions) {
 
   // The AI's parts: its memory, the chat, jobs and its config. Without the AI they don't exist.
   if (features.ai) {
-    app.use(`${API}/memory`, globalMemoryRoutes(opts.workspacesRoot))
-    app.use(`${API}/ws/:ws/memory`, workspaceMemoryRoutes(opts.workspacesRoot))
+    app.use(`${API}/memory`, aiScope(agentOf), globalMemoryRoutes(opts.workspacesRoot))
+    app.use(`${API}/ws/:ws/memory`, aiScope(agentOf), workspaceMemoryRoutes(opts.workspacesRoot))
     app.use(`${API}/ws/:ws/chat`, chatRoutes(opts.opencodeClient, chats, personOf))
   }
   const library = opts.library ?? diskStorage(path.resolve(opts.workspacesRoot, '../media'))
@@ -168,15 +192,7 @@ export function createApp(opts: AppOptions) {
   if (auth)
     app.use(
       `${API}/ws/:ws/studio`,
-      studioRoutes(
-        auth.db,
-        studioActor(auth.db, (req) => {
-          const u = userOf(auth, req)
-          return u ? { id: u.id, name: u.name, role: u.role } : undefined
-        }),
-        files,
-        { outbox, drafter },
-      ),
+      studioRoutes(auth.db, studioActor(auth.db, person, agentOf), files, { outbox, drafter }),
     )
   else if (opts.devStudio) {
     const { db, actor } = opts.devStudio
@@ -184,13 +200,13 @@ export function createApp(opts: AppOptions) {
       `${API}/ws/:ws/studio`,
       studioRoutes(
         db,
-        studioActor(db, () => actor),
+        studioActor(db, () => actor, agentOf),
         files,
         { drafter },
       ),
     )
   }
-  if (features.ai) app.use(`${API}/ws/:ws/jobs`, jobsRoutes())
+  if (features.ai) app.use(`${API}/ws/:ws/jobs`, aiScope(agentOf), jobsRoutes())
   app.get(`${API}/ws/:ws/events`, createEventsHandler())
   if (features.ai && opts.opencodeConfigPath)
     app.use(

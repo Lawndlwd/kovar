@@ -15,7 +15,6 @@ const server = import.meta.glob<string>(
     '!../../../*/src/**/*.test.ts',
     // What only the AI reads: its tools' answers and the studio client it drives.
     '!../../../jobs/src/mcp/**',
-    '!../../../jobs/src/studio/client.ts',
     '!../../../jobs/src/connections/client.ts',
     '!../../../jobs/src/opencode.ts',
     '!../../../api/src/voice/agents.ts',

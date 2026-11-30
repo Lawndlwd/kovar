@@ -1390,6 +1390,12 @@ a.dash-card:hover{border-color:var(--ink-2)}
 .input.join-input{height:46px;padding:0 14px;border-style:dashed;border-radius:10px;font-size:15px;font-weight:500}
 .btn.join-go{height:50px;border-radius:10px;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;width:100%}
 .btn.join-alt{align-self:flex-start;height:44px;padding:0 16px;border-radius:10px;border:1px dashed var(--sage-3);font-family:var(--f-mono);font-size:12px;background:transparent}
+.join.connect{overflow-y:auto}
+.connect-code{font-family:var(--f-mono);font-size:20px;font-weight:600;letter-spacing:.12em}
+.input.connect-code-input{font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.connect-ai{align-items:flex-start}
+.agent-conn{padding:var(--sp-2) 0;border-bottom:1px dashed var(--line)}
+.agent-conn-log{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--sp-1);font-size:13px}
 
 /* ── New studio · setup (NewStudio.dc.html) ── */
 .setup{display:flex;flex-direction:column;min-height:100%;flex:1;min-width:0}

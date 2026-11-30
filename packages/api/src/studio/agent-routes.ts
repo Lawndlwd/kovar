@@ -7,6 +7,7 @@ import { DEFAULT_FEATURES } from '../settings.js'
 import { seesChannel } from './access.js'
 import { type Actor, studioContext } from './context.js'
 import { mentionedHandles } from './mentions.js'
+import { studioPeople } from './people.js'
 import { summarize } from './view.js'
 
 const HOUR = 3_600_000
@@ -28,6 +29,7 @@ export function agentRoutes(
   const pages = new PageStore(db)
   const events = new EventStore(db)
   const posts = new PostStore(db)
+  const people = studioPeople(db)
 
   /** The pieces the caller sees, not dropped. */
   const visible = (studioId: string, channels: string[]) =>
@@ -35,26 +37,28 @@ export function agentRoutes(
 
   r.get('/mentions', async (req, res) => {
     const c = await ctx(req, 'read')
-    const handle = c.actor.id
+    // A key's agent is mentioned by its handle; a member (or an agent acting as them) by theirs.
+    const self = c.actor.id
+    const handle = c.actor.agent ? self : (people(c.ws.name).list.find((m) => m.userId === self)?.handle ?? self)
     const out = []
     for (const p of visible(c.ws.name, c.channels)) {
       const evs = events.forPiece(p.id)
       const ps = pages.forPiece(p.id)
       const answered = (at: number) =>
-        evs.some((e) => e.userId === handle && e.createdAt >= at) ||
-        ps.some((pg) => pg.updatedBy === handle && pg.updatedAt >= at)
+        evs.some((e) => e.userId === self && e.createdAt >= at) ||
+        ps.some((pg) => pg.updatedBy === self && pg.updatedAt >= at)
       const line = (text: string) =>
         text
           .split('\n')
           .find((l) => l.includes(`@${handle}`))
           ?.trim() ?? ''
       for (const pg of ps)
-        if (mentionedHandles(pg.body).includes(handle) && pg.updatedBy !== handle && !answered(pg.updatedAt))
+        if (mentionedHandles(pg.body).includes(handle) && pg.updatedBy !== self && !answered(pg.updatedAt))
           out.push({ pieceId: p.id, title: p.title, where: `page ${pg.name}`, text: line(pg.body), at: pg.updatedAt })
       for (const e of evs)
         if (
           e.kind === 'comment' &&
-          e.userId !== handle &&
+          e.userId !== self &&
           mentionedHandles(e.text).includes(handle) &&
           !answered(e.createdAt)
         )

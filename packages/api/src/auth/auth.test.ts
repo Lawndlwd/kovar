@@ -524,3 +524,108 @@ describe('AuthStore', () => {
     }
   })
 })
+
+/** A request from an agent's terminal: no Origin, no cookie, its token when it has one. */
+const agent = (method: 'get' | 'post' | 'patch', url: string, token?: string) => {
+  const r = request(appSrv)[method](url).set('Host', HOST)
+  return token ? r.set('Authorization', `Bearer ${token}`) : r
+}
+
+/** The agent asks for a code, its member approves it with `grant`, the agent collects its token. */
+async function signInAgent(session: string[], grant: Record<string, unknown> = {}) {
+  const started = await agent('post', '/kovar/api/agent/device').send({ client: 'Claude Code · Mac' })
+  expect(started.status).toBe(200)
+  const { deviceCode, userCode } = started.body
+  const pending = await agent('post', '/kovar/api/agent/token').send({ deviceCode })
+  expect(pending.body).toEqual({ error: 'authorization_pending' })
+  const seen = await get(`/kovar/api/agent/requests/${userCode}`, session)
+  expect(seen.body).toMatchObject({ client: 'Claude Code · Mac', studios: [{ id: 'Production', role: 'owner' }] })
+  const approved = await post(
+    `/kovar/api/agent/requests/${userCode}/approve`,
+    { name: 'Claude Code · Mac', studioId: 'Production', access: 'agent', days: 30, ...grant },
+    session,
+  )
+  expect(approved.status).toBe(201)
+  now += 5000
+  const done = await agent('post', '/kovar/api/agent/token').send({ deviceCode })
+  expect(done.status).toBe(200)
+  return { token: String(done.body.token), id: String(done.body.connection.id) }
+}
+
+describe('signing an agent in (kovar login)', () => {
+  beforeEach(() => {
+    mkdirSync(path.join(dir, 'Production'))
+  })
+
+  it('lets a member approve an agent, which then works as them within what they granted', async () => {
+    const session = await ownerWithStudio()
+    const { token } = await signInAgent(session)
+    const me = await agent('get', '/kovar/api/agent/me', token)
+    expect(me.body).toMatchObject({ user: { role: 'owner' }, studios: [{ id: 'Production', role: 'agent' }] })
+    const studio = await agent('get', '/kovar/api/ws/Production/studio/', token)
+    expect(studio.status).toBe(200)
+    expect(studio.body.me).toMatchObject({ role: 'agent' })
+    // An owner's agent may not change settings, and nothing outside the studio is open to it.
+    expect((await agent('patch', '/kovar/api/ws/Production/studio/', token).send({ name: 'X' })).status).toBe(403)
+    expect((await agent('get', '/kovar/api/workspaces', token)).status).toBe(401)
+    expect((await agent('get', '/kovar/api/agent/connections', token)).status).toBe(401)
+    // The refused write is in the audit, shown in Settings.
+    const mine = await get('/kovar/api/agent/connections', session)
+    expect(mine.body[0].activity).toMatchObject([
+      { method: 'PATCH', path: '/kovar/api/ws/Production/studio/', status: 403, studioId: 'Production' },
+    ])
+  })
+
+  it('stops the token once its member revokes it, or the agent logs out', async () => {
+    const session = await ownerWithStudio()
+    const a = await signInAgent(session)
+    const del = await request(appSrv)
+      .delete(`/kovar/api/agent/connections/${a.id}`)
+      .set('Host', HOST)
+      .set('Origin', ORIGIN)
+      .set('Cookie', session)
+    expect(del.status).toBe(204)
+    expect((await agent('get', '/kovar/api/ws/Production/studio/', a.token)).status).toBe(401)
+
+    const b = await signInAgent(session)
+    expect((await agent('post', '/kovar/api/agent/logout', b.token)).status).toBe(204)
+    expect((await agent('get', '/kovar/api/agent/me', b.token)).status).toBe(401)
+  })
+
+  it('lets a studio manager see and revoke the agents that reach their studio', async () => {
+    const session = await ownerWithStudio()
+    const a = await signInAgent(session, { access: 'read' })
+    const list = await get('/kovar/api/ws/Production/studio/connections', session)
+    expect(list.body).toMatchObject([{ id: a.id, role: 'reader', member: { name: expect.any(String) } }])
+    // A read-only agent can't comment, let alone see who else is connected.
+    expect((await agent('get', '/kovar/api/ws/Production/studio/connections', a.token)).status).toBe(403)
+    const del = await request(appSrv)
+      .delete(`/kovar/api/ws/Production/studio/connections/${a.id}`)
+      .set('Host', HOST)
+      .set('Origin', ORIGIN)
+      .set('Cookie', session)
+    expect(del.status).toBe(204)
+    expect((await agent('get', '/kovar/api/agent/me', a.token)).status).toBe(401)
+  })
+
+  it('refuses a sign-in started by a page elsewhere, and approving without a session', async () => {
+    const fromPage = await agent('post', '/kovar/api/agent/device').set('Origin', 'https://evil.test').send({})
+    expect(fromPage.status).toBe(403)
+    const started = await agent('post', '/kovar/api/agent/device').send({})
+    const approve = await agent('post', `/kovar/api/agent/requests/${started.body.userCode}/approve`).send({
+      name: 'x',
+      studioId: null,
+      access: 'member',
+      days: 1,
+    })
+    expect(approve.status).toBe(403)
+  })
+
+  it("keeps the AI's memory and jobs closed unless the member gave them", async () => {
+    const session = await ownerWithStudio()
+    const { token } = await signInAgent(session)
+    expect((await agent('get', '/kovar/api/ws/Production/memory', token)).status).toBe(403)
+    const withAi = await signInAgent(session, { ai: true })
+    expect((await agent('get', '/kovar/api/ws/Production/memory', withAi.token)).status).toBe(200)
+  })
+})

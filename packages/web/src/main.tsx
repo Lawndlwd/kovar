@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 
 import { ApiError } from './api'
+import { ConnectPage } from './auth/ConnectPage'
 import { InvitePage } from './auth/InvitePage'
 import { LoginPage } from './auth/LoginPage'
 import { DialogProvider } from './components/Dialog'
@@ -46,6 +47,7 @@ createRoot(root).render(
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/invite/:code" element={<InvitePage />} />
+              <Route path="/connect" element={<ConnectPage />} />
               <Route path="/w/:ws" element={<Layout />}>
                 {workspaceViews()}
                 {/* Chat is rendered by Layout (always mounted) so its state survives navigation. */}

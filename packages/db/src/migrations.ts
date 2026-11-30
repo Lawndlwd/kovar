@@ -1,5 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite'
 
+import { AGENT_CONNECTIONS_SCHEMA } from './agent-connections-schema.js'
 import { CHAT_SESSIONS_SCHEMA } from './chat-sessions.js'
 import { MAIL_SCHEMA } from './mail-schema.js'
 import { OUTREACH_SCHEMA } from './outreach-schema.js'
@@ -95,6 +96,10 @@ export const MIGRATIONS: Migration[] = [
   // Emails to people outside the studio: its contacts, its templates and what was sent.
   (db) => {
     db.exec(OUTREACH_SCHEMA)
+  },
+  // Agents a member signs in with a code (`kovar login`): their connections, codes and audit.
+  (db) => {
+    db.exec(AGENT_CONNECTIONS_SCHEMA)
   },
 ]
 

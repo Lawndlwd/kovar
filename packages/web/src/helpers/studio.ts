@@ -24,6 +24,7 @@ export const ALLOWED: Record<AccessRole, readonly StudioAction[]> = {
   reviewer: ['read', 'comment', 'review'],
   viewer: ['read', 'comment'],
   agent: ['read', 'comment', 'make', 'numbers'],
+  reader: ['read'],
 }
 
 export const canDo = (role: AccessRole, action: StudioAction) => ALLOWED[role].includes(action)
@@ -35,6 +36,7 @@ export const ROLE_LABEL: Record<AccessRole, string> = {
   reviewer: t('helpers.studio.role.reviewer'),
   viewer: t('helpers.studio.role.viewer'),
   agent: t('helpers.studio.role.agent'),
+  reader: t('helpers.studio.role.reader'),
 }
 
 /** Platforms offered when setting up a channel (KOVAR_PLATFORMS); any other name can be typed. */

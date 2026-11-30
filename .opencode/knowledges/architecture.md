@@ -12,15 +12,22 @@ TypeScript 7, ESM everywhere.
   studios: `studios.ts` (channels, series, stages, members), `pieces.ts` (pieces and how they move
   through the pipeline: approve, send back, running numbers), `piece-pages.ts` (markdown pages,
   versioned saves), `piece-events.ts` (activity, comments), `posts.ts` (posts and their numbers),
-  `notifications.ts` (Inbox), `files.ts` (Library rows), `sprints.ts`, `agent-keys.ts`. Domain types
+  `notifications.ts` (Inbox), `files.ts` (Library rows), `sprints.ts`, `agent-keys.ts`,
+  `agent-connections.ts` (agents members sign in: codes, hashed tokens, audit). Domain types
   in `studio-types.ts`. Every store is a class over a `DatabaseSync`, with tests next to it.
 - `packages/jobs` — the AI's side, no HTTP: workspaces (`workspaces.ts`, `safeResolve`), scheduled
   jobs (`job-file.ts`, `runs.ts`, `scheduler.ts`), the AI's memory (`memory/`, files under
   `.kovar/memory`), the opencode client and plugin (`opencode.ts`, `opencode-plugin/server.ts`),
   and the MCP servers: `mcp.ts` (jobs, team, studio tools for opencode's AI) and `studio-mcp.ts`
-  (studio tools alone, for Claude Code with a key). Tools in `mcp/tools/*`; they reach kovar
-  through `connections/client.ts` (the api's internal port) or `studio/client.ts` (internal port, or
-  the public address with an agent key). Errors carry an HTTP status (`errors.ts`).
+  (studio tools alone, for Claude Code with a key). Tools in `mcp/tools/*` (the studio tools come
+  from `kovar-cli`); they reach kovar through `connections/client.ts` (the api's internal port) or
+  `studio/transport.ts` (internal port, or the public address with a studio key). Errors carry an
+  HTTP status (`errors.ts`).
+- `packages/cli` — `kovar-cli`, published on its own (depends on nothing of kovar's): the `kovar`
+  command for agents outside kovar. `kovar login` (the device flow: `device-login.ts`, the sign-in kept
+  in `credentials.ts`), `whoami`, `logout`, and `kovar mcp`, which serves the studio tools
+  (`tools/studio.ts`, also used by `@kovar/jobs`) and the account tools over the public address
+  (`remote.ts`). See docs/agents.md.
 - `packages/api` — Express 5. `studio/` is the product: `routes.ts` (studio, settings, pieces,
   pages, review, comments, posts, Inbox) plus `files-routes.ts` (Library), `sprints-routes.ts`,
   `team-routes.ts` (members, agent keys), `agent-routes.ts` (mentions, numbers due, stats);
@@ -81,7 +88,8 @@ web (TanStack Query) ──► api /ws/:ws/studio ──► @kovar/db (SQLite) �
 ## Settings and optional parts
 
 Every setting comes from the environment through `packages/jobs/src/settings.ts` (shared by the api,
-the scheduler, the MCP servers) and `packages/api/src/settings.ts` (the api's own), each typed with zod
+the scheduler, the MCP servers), `packages/api/src/settings.ts` (the api's own) and
+`packages/cli/src/settings.ts` (the `kovar` command's), each typed with zod
 and defaulted; `.env.example` lists them all. The AI is on when `OPENCODE_PASSWORD` is set: without it
 the api registers no AI routes (chat, memory, jobs, opencode), opens no internal port and no voice, and
 `GET /kovar/api/config.js` tells the browser (`window.__KOVAR__`, read by `web/src/helpers/features.ts`)

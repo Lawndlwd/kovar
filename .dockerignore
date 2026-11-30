@@ -11,3 +11,4 @@ data
 *.log
 ai-server/dev.sh
 ai.env
+docs

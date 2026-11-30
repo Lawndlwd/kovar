@@ -32,7 +32,8 @@ These are rules for working **on this repository's code**. They are not about th
     errors written in the web app go through `t('…')` (or `<Trans>` for markup inside a sentence), never
     as literals; `i18n/hardcodedText.test.ts` fails on them. See `.opencode/knowledges/i18n.md`.
 12. **Nothing deployment-specific in code.** Every setting is read in `packages/jobs/src/settings.ts`
-    (shared) or `packages/api/src/settings.ts`, typed and checked, with its default, and listed in
+    (shared), `packages/api/src/settings.ts` or `packages/cli/src/settings.ts` (the published `kovar`
+    command, which can't depend on the others), typed and checked, with its default, and listed in
     `.env.example` (`api/src/settings.test.ts` fails otherwise); never `process.env` elsewhere. No
     host, domain, provider or person is built in. The web app reads what's on (the AI, the voice,
     platforms, checkpoints) from `helpers/features.ts`; AI parts render only when `FEATURES.ai`.
@@ -64,7 +65,8 @@ pnpm lint:fix       # oxlint --fix, then fix the rest by hand
 pnpm test           # vitest in every package (turbo)
 pnpm build          # tsc (api, jobs) + vite (web)
 pnpm dev            # api + web + scheduler; `pnpm dev:opencode` for the AI server
-pnpm dev:preview    # a throwaway copy on :5174: no sign-in, its own database
+pnpm dev:preview    # a throwaway copy on :5174: no sign-in, its own database (and AI server on
+                    # :4196 when .env has OPENCODE_PASSWORD)
 ```
 
 ## Leak guard

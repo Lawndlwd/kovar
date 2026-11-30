@@ -25,3 +25,12 @@ export { SettingsStore } from './settings.js'
 export { type Contact, ContactStore } from './contacts.js'
 export { type EmailTemplate, EmailTemplateStore } from './email-templates.js'
 export { type EmailSend, EmailSendStore } from './email-sends.js'
+export {
+  type AgentAccess,
+  type AgentActivity,
+  type AgentConnection,
+  AgentConnectionStore,
+  CONNECTION_TOKEN_PREFIX,
+  DEVICE_POLL_SECONDS,
+  type DeviceRequest,
+} from './agent-connections.js'

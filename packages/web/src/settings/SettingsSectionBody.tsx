@@ -9,6 +9,7 @@ import { t } from '../i18n/t'
 import { MembersSettings } from '../studio/MembersSettings'
 import { RolesSettings } from '../studio/RolesSettings'
 import type { StudioData } from '../types/studio'
+import { AgentConnectionsCard } from './AgentConnectionsCard'
 import { ContactsSection } from './ContactsSection'
 import { EmailsSection } from './EmailsSection'
 import { GeneralSection } from './GeneralSection'
@@ -38,7 +39,12 @@ export function SettingsSectionBody({
     case 'general':
       return <GeneralSection />
     case 'security':
-      return <SecurityPanel />
+      return (
+        <>
+          <SecurityPanel />
+          <AgentConnectionsCard />
+        </>
+      )
     case 'people':
       return (
         <>

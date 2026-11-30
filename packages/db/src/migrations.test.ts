@@ -14,6 +14,9 @@ const tables = (db: DatabaseSync): unknown[] =>
     .map((r) => r.name)
 
 const KEPT = [
+  'agent_activity',
+  'agent_connections',
+  'agent_device_codes',
   'agent_keys',
   'channels',
   'chat_sessions',

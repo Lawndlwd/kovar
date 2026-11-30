@@ -82,6 +82,45 @@
       "eGMacbook": "e.g. MacBook",
       "createPasskey": "Create passkey",
       "noPasskeyYet": "Kovar has no passkey yet. The server printed a one-time <b>setup code</b> in its log when it started (valid one hour; restart it for a new one). Only someone who can read that log can claim this workspace."
+    },
+    "connectCodeForm": {
+      "theCode": "The code in your terminal",
+      "continue": "Continue",
+      "example": "BCDF-GHJK"
+    },
+    "connectForm": {
+      "letItWorkAsYou": "Let {client} work as you?",
+      "code": "Code",
+      "from": "From",
+      "asked": "Asked",
+      "onlyApprove": "Approve only if you just ran kovar login yourself and your terminal shows this same code.",
+      "otherAddress": "This request came from another address than yours. If you did not run kovar login yourself just now, decline it.",
+      "name": "Its name in kovar",
+      "where": "Where it works",
+      "allMyStudios": "All my studios",
+      "whatItMayDo": "What it may do",
+      "forHowLong": "For how long",
+      "days": {
+        "one": "{count} day",
+        "other": "{count} days"
+      },
+      "aiMemoryAndJobs": "The AI's memory and jobs",
+      "aiHint": "It can also read and add memories and see scheduled jobs.",
+      "approve": "Approve",
+      "decline": "Decline",
+      "revokeAnyTime": "Everything it writes is shown under its name in Settings › Security, where you can revoke it at any time."
+    },
+    "connectPage": {
+      "approved": "Approved",
+      "declined": "Declined",
+      "backToYourTerminal": "{name} is signed in: go back to your terminal.",
+      "nothingWasShared": "Nothing was shared. The agent learns it was declined.",
+      "openKovar": "Open kovar",
+      "connectAnAgent": "Connect an agent",
+      "typeTheCode": "Type the code that kovar login shows in your terminal.",
+      "thisCodeHasExpired": "This code has expired",
+      "codesWorkFor": "A code works for 10 minutes, once. Run kovar login again for a new one.",
+      "typeAnotherCode": "Type another code"
     }
   },
   "components": {
@@ -357,7 +396,8 @@
         "producer": "Producer",
         "reviewer": "Reviewer",
         "viewer": "Viewer",
-        "agent": "Agent (AI, Claude Code)"
+        "agent": "Agent (AI, Claude Code)",
+        "reader": "Reader (agent, read only)"
       },
       "platform": {
         "podcast": "Podcast",
@@ -489,6 +529,30 @@
       "alreadyHasPasskey": "This device already has a passkey for Kovar.",
       "browser": "Browser",
       "browserOnOs": "{browser} on {os}"
+    },
+    "agents": {
+      "access": {
+        "agent": "As an agent",
+        "member": "With my role",
+        "read": "Read only"
+      },
+      "accessHint": {
+        "agent": "Reads, writes pages, comments, uploads and moves pieces up to a review. Never approves, posts or changes settings.",
+        "member": "Everything your role allows, as you would do it yourself.",
+        "read": "Reads pieces, pages, comments and files. Writes nothing."
+      },
+      "did": {
+        "createdPiece": "Created a piece",
+        "addedPage": "Added a page",
+        "wrotePage": "Wrote a page",
+        "commented": "Commented",
+        "moved": "Moved a piece",
+        "numbers": "Recorded numbers",
+        "uploaded": "Uploaded a file",
+        "remembered": "Kept a memory",
+        "signedOut": "Signed out"
+      },
+      "refused": "{what} (refused: {status})"
     }
   },
   "home": {
@@ -508,7 +572,8 @@
       "stillQueuedAfter30": "Still queued after 30 s: is the scheduler running?"
     },
     "useVoiceCall": {
-      "kovarCanTUse": "kovar can't use the microphone. Allow it in the browser."
+      "kovarCanTUse": "kovar can't use the microphone. Allow it in the browser.",
+      "callDropped": "The call was cut off before kovar could answer. Try again; if it keeps happening, check kovar's log."
     }
   },
   "jobs": {
@@ -958,7 +1023,9 @@
       "rolesLede": "What each role may do. A member limited to some channels only ever sees and acts on those.",
       "connections": "Connections",
       "connectionsLede": "Where real numbers, files and agents come from. Every connection here is read-only toward the social platforms.",
-      "studioMembers": "Studio members"
+      "studioMembers": "Studio members",
+      "signedInAgents": "Signed-in agents",
+      "signedInAgentsLede": "Agents members connected with kovar login. Each acts as its member, within what they allowed."
     },
     "contactsSection": {
       "search": "Search contacts",
@@ -1099,6 +1166,25 @@
         "one": "{count} picked",
         "other": "{count} picked"
       }
+    },
+    "agentConnectionRow": {
+      "usedAgo": "used {ago}",
+      "notUsedYet": "not used yet",
+      "revoke": "Revoke",
+      "factsUntil": "{facts} · until {until}",
+      "whatItDid": "What it did"
+    },
+    "agentConnectionsCard": {
+      "revokeName": "Revoke {name}?",
+      "itStopsAtOnce": "Its token stops working at once. What it wrote stays.",
+      "revoke": "Revoke",
+      "revoked": "Agent revoked",
+      "agents": "Agents",
+      "signedInAsYou": "signed in as you",
+      "noAgentYet": "No agent is signed in as you.",
+      "allYourStudios": "all your studios",
+      "ai": "AI memory and jobs",
+      "toConnect": "To connect Claude Code or another agent, run <code>{command}</code> in a terminal and approve it here."
     }
   },
   "shell": {
@@ -2056,6 +2142,13 @@
         "doc": "DOC",
         "file": "FILE"
       }
+    },
+    "studioConnections": {
+      "revokeName": "Revoke {name}, which acts as {member}?",
+      "itStopsEverywhere": "Its token stops working at once, in every studio. What it wrote stays.",
+      "revoke": "Revoke",
+      "none": "No signed-in agent reaches this studio.",
+      "howToConnect": "Members connect an agent with <code>{command}</code>: no key to copy, they approve it in kovar."
     }
   },
   "voice": {
@@ -2225,7 +2318,15 @@
     "theAiIsOff": "The AI is off",
     "emailNotSetUpFillInMail": "Email isn’t set up: fill in Settings › Mail",
     "tooManyEmailsToday": "That’s {count} emails; the studio can send {left} more today ({limit} a day)",
-    "aiDraftFailed": "The AI couldn’t write the draft: {detail}"
+    "aiDraftFailed": "The AI couldn’t write the draft: {detail}",
+    "tooManySignIns": "Too many sign-ins, try again later",
+    "thisSignInHasEnded": "This sign-in has ended: run `kovar login` again",
+    "thisCodeHasExpired": "This code has expired or was already used",
+    "onlyOwnersGiveAi": "Only kovar's owners and admins can give an agent the AI's memory and jobs",
+    "unknownAgent": "Unknown agent",
+    "agentSignInStudio": "This agent's sign-in doesn't open this studio",
+    "agentNotGivenAi": "This agent wasn't given the AI's memory and jobs",
+    "agentMayOnlyRead": "This agent may only read"
   },
   "chat": {
     "chatAssistantMessage": {

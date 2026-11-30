@@ -1,6 +1,7 @@
 {
   "name": "@kovar/api",
   "private": true,
+  "license": "AGPL-3.0-only",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
@@ -23,6 +24,7 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "kovar-cli": "workspace:*",
     "@types/express": "^5.0.6",
     "@types/node": "^24.0.0",
     "@types/nodemailer": "^8.0.2",

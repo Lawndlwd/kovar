@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { SETTING_NAMES } from '@kovar/jobs'
+import { CLI_SETTING_NAMES } from 'kovar-cli'
 import { describe, expect, it } from 'vitest'
 
 import { API_SETTING_NAMES, DEFAULT_FEATURES, readApiSettings } from './settings.js'
@@ -64,7 +65,7 @@ describe('.env.example', () => {
   ])
   /** Set by the image itself. */
   const IMAGE = new Set(['NODE_ENV'])
-  const read = new Set([...SETTING_NAMES, ...API_SETTING_NAMES])
+  const read = new Set([...SETTING_NAMES, ...API_SETTING_NAMES, ...CLI_SETTING_NAMES])
 
   it('lists every setting kovar reads', () => {
     expect([...read].filter((n) => !listed.has(n) && !IMAGE.has(n))).toEqual([])
