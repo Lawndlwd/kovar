@@ -3,6 +3,13 @@ import { readFileSync } from 'node:fs'
 
 import type { NextFunction, Request, Response } from 'express'
 
+/**
+ * What the browser may hand a page. The voice call needs the microphone on kovar's own pages
+ * (`self`): `microphone=()` refused it to every page, so the mic closed again the moment it opened.
+ * Frames from elsewhere still get nothing.
+ */
+export const PERMISSIONS_POLICY = 'camera=(), microphone=(self), geolocation=(), payment=(), usb=()'
+
 /** Browser hardening on every response (the app, its API, and opencode's pages through the proxy). */
 export function securityHeaders(https: boolean) {
   return (_req: Request, res: Response, next: NextFunction) => {
@@ -11,7 +18,7 @@ export function securityHeaders(https: boolean) {
     res.setHeader('Referrer-Policy', 'no-referrer')
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin')
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
-    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()')
+    res.setHeader('Permissions-Policy', PERMISSIONS_POLICY)
     if (https) res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains')
     next()
   }

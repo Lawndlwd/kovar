@@ -4,7 +4,17 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { pageCsp } from './headers.js'
+import { PERMISSIONS_POLICY, pageCsp } from './headers.js'
+
+const allowed = (feature: string) => PERMISSIONS_POLICY.split(', ').find((p) => p.startsWith(`${feature}=`))
+
+describe('PERMISSIONS_POLICY', () => {
+  it("lets kovar's own pages use the microphone (the voice call), and nothing else", () => {
+    expect(allowed('microphone')).toBe('microphone=(self)')
+    expect(allowed('camera')).toBe('camera=()')
+    expect(allowed('geolocation')).toBe('geolocation=()')
+  })
+})
 
 async function indexHtml(): Promise<string> {
   const file = path.join(await mkdtemp(path.join(tmpdir(), 'csp-')), 'index.html')

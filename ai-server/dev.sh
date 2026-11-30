@@ -3,17 +3,22 @@
 # ai-server/opencode.json, with kovar's MCP server + skills merged in. Your personal
 # ~/.config/opencode is not read or touched (XDG_CONFIG_HOME points inside data/).
 # Usage: pnpm dev:opencode   (after `pnpm build` so packages/jobs/dist exists)
+# KOVAR_OPENCODE_DIR moves that folder (default data/opencode/config): pnpm dev:preview runs a second
+# server with its own copy, see packages/api/dev-preview.sh.
 set -e
 cd "$(dirname "$0")/.."  # the repo root
-: "${WORKSPACES_ROOT:=$PWD/data/workspaces}"
-export WORKSPACES_ROOT
 
-# Provider keys and other values used as {env:…} in the config.
+# Provider keys and other values used as {env:…} in the config. What the caller already set wins over
+# .env, so pnpm dev:preview can point its own server at its own api and port.
 if [ -f .env ]; then
+  given="$(export -p)"
   set -a
   . ./.env
   set +a
+  eval "$given"
 fi
+: "${WORKSPACES_ROOT:=$PWD/data/workspaces}"
+export WORKSPACES_ROOT
 
 # opencode v2 always asks for a password (HTTP Basic, user "opencode"); without one it makes up a new
 # one each start and the app and scheduler are refused. They read the same value from .env.
@@ -23,7 +28,7 @@ if [ -z "${OPENCODE_PASSWORD:-}" ]; then
 fi
 export OPENCODE_PASSWORD
 
-export XDG_CONFIG_HOME="$PWD/data/opencode/config"
+export XDG_CONFIG_HOME="${KOVAR_OPENCODE_DIR:-$PWD/data/opencode/config}"
 # The server runs inside this repo (data/workspaces): without this it would walk up and load the
 # repo's own coding rules (AGENTS.md, CLAUDE.md, .opencode/) into the product's AI. Docker has no
 # such parent folder.

@@ -97,6 +97,17 @@ export function startCall(socket: WebSocket, opts: CallOptions): Call {
       }
       if (e.type === 'state' && e.state !== 'listening') lastActivity = Date.now()
       send(e)
+      // The person sees why on the call; the log keeps it too, or a failing voice leaves no trace.
+      if (e.type === 'error')
+        console.error(
+          JSON.stringify({
+            level: 'error',
+            area: 'voice',
+            reason: e.reason,
+            message: e.message,
+            workspace: where.workspace,
+          }),
+        )
       if (e.type === 'error' || (e.type === 'state' && e.state === 'closed')) finish()
     },
   })

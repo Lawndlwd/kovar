@@ -92,8 +92,16 @@ export function useVoiceCall(ws: string) {
       setView((v) => voiceReduce(v, e))
     })
     socket.addEventListener('close', () => {
-      if (live.current === l) close()
-      setView((v) => (v.status === 'closed' ? v : { ...v, status: 'closed', tools: [] }))
+      // Still the live call: they didn't hang up, so the socket closed under it (refused, or cut).
+      const dropped = live.current === l
+      if (dropped) close()
+      // A call that ends on its own says so first ('closed', 'ended' or an error); without that, say it
+      // was cut off, or the panel would vanish with no reason.
+      setView((v) =>
+        v.status === 'closed'
+          ? v
+          : { ...v, status: 'closed', tools: [], ...(dropped ? { error: t('hooks.useVoiceCall.callDropped') } : {}) },
+      )
     })
   }
 
