@@ -17,7 +17,8 @@ export function Segmented<T extends string>({
   label: string
   variant?: 'pills' | 'joined' | 'tabs'
 }) {
-  const box = variant === 'joined' ? 'seg-joined' : variant === 'tabs' ? 'seg-tabs' : 'row g6'
+  // A choice never breaks its own words (.pill is nowrap); short on room, the pills wrap whole.
+  const box = variant === 'joined' ? 'seg-joined' : variant === 'tabs' ? 'seg-tabs' : 'row g6 wrap'
   return (
     <div className={box} role="tablist" aria-label={label}>
       {options.map((o) => (

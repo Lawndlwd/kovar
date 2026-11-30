@@ -11,6 +11,19 @@ if [ "$(id -u)" = 0 ]; then
       find "$dir" -xdev \! -user node -exec chown node:node {} + 2>/dev/null || true
     fi
   done
+  # The AI server gets the whole environment (docker-compose.yml), so any provider's key reaches it.
+  # kovar's own settings are none of its business: they go here, while still root, so no process
+  # `node` can read (the AI's shell runs as `node`) ever holds them.
+  if [ "${1:-api}" = opencode ]; then
+    for name in $(env | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p'); do
+      case "$name" in
+        KOVAR_INTERNAL_TOKEN | KOVAR_API_INTERNAL_URL) ;;
+        KOVAR_* | CF_* | CLOUDFLARE_* | COMPOSE_* | GEMINI_API_KEY | WORKSPACES_HOST_DIR | APP_NAME | DOCKER_CONFIG)
+          unset "$name"
+          ;;
+      esac
+    done
+  fi
   exec gosu node "$0" "$@"
 fi
 

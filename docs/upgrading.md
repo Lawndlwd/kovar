@@ -2,11 +2,15 @@
 
 Notes for moving an existing deployment to a newer version. Back to the [README](../README.md).
 
+**One environment.** `ai.env` is gone: AI provider keys go in the same `.env` (Dokploy →
+Environment) as every other setting. Move its lines there, then delete it. The AI container reads
+that file, minus kovar's own settings (`KOVAR_*`, `CF_*`, `CLOUDFLARE_*`, `GEMINI_API_KEY`).
+
 
 **Optional parts and settings.** The AI and the Cloudflare tunnel are now optional Compose profiles.
 An existing deployment keeps its setup by adding `COMPOSE_PROFILES=ai,tunnel` to its environment.
 AI provider keys (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, any custom one…) are no longer passed by
-name: put them in `ai.env` next to `docker-compose.yml`, which only the AI container reads. `NTFY_URL` has no default any more: set it
+name: put them in `.env` (see "One environment" above). `NTFY_URL` has no default any more: set it
 (e.g. `https://ntfy.sh`) next to `NTFY_TOPIC`. Without a bucket, Docker keeps Library files in the
 `kovar-data` volume (`KOVAR_MEDIA_DIR`), no longer inside the container. Every setting is in
 `.env.example`.

@@ -94,7 +94,8 @@ and defaulted; `.env.example` lists them all. The AI is on when `OPENCODE_PASSWO
 the api registers no AI routes (chat, memory, jobs, opencode), opens no internal port and no voice, and
 `GET /kovar/api/config.js` tells the browser (`window.__KOVAR__`, read by `web/src/helpers/features.ts`)
 so the AI's views, menus and shortcuts never render. Docker Compose makes the AI (`ai`) and the
-Cloudflare tunnel (`tunnel`) optional profiles; provider keys live in `ai.env`, read only by opencode.
+Cloudflare tunnel (`tunnel`) optional profiles; every setting, provider keys included, lives in the one `.env` (Dokploy → Environment); the
+opencode container reads it minus kovar's own settings (`docker/entrypoint.sh`).
 
 ## The chat
 

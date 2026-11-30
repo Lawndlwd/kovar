@@ -88,11 +88,13 @@ services:
     expose:
       - "4096"
     networks: [default]
-    # Your AI providers' keys, whichever you use (Anthropic, OpenAI, OpenRouter, a company gateway…),
-    # as NAME=value lines in ai.env next to this file: only this container gets them. Reference them
-    # as {env:NAME} in the AI server's config (Settings → AI server).
+    # Every setting lives in one place: the environment next to this file (.env, or Dokploy →
+    # Environment, which Dokploy writes there). This container reads all of it, so any AI provider's
+    # key reaches it by name (ANTHROPIC_API_KEY, OPENROUTER_API_KEY, or your own referenced as
+    # {env:NAME} in Settings → AI server). kovar's own settings, its bucket keys and the voice's key
+    # among them, are taken out on start (docker/entrypoint.sh).
     env_file:
-      - path: ai.env
+      - path: .env
         required: false
     environment:
       <<: *env
